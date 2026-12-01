@@ -29,6 +29,8 @@ overrides:
   # Security floor for ESLint's minimatch (dev tooling). It applies only to the
   # vulnerable range; drop it once no consumer asks for one.
   "minimatch@>=7 <11.0.1": ^11.0.1
+  # GHSA-ghv9-86vm-4v8m: ESLint still asks for cross-spawn 7.0.
+  "cross-spawn@>=7.0.0 <7.1.0": ^7.1.2
 
 auditConfig:
   ignoreGhsas:
