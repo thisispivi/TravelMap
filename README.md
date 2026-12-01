@@ -1,9 +1,5 @@
 <div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./logos/logo_dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="./logos/logo_light.png">
-    <img alt="Travel Map logo" src="./logos/logo_dark.png" height="75">
-  </picture>
+  <img alt="TravelMap banner" src="./logos/readme-banner.png" width="100%">
 </div>
 
 # [Travel Map](https://map.pivi.dev/)
