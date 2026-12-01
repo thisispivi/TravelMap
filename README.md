@@ -325,3 +325,8 @@ See [ARCHITECTURE.md](./ARCHITECTURE.md) for how the pieces fit together.
   [SIL Open Font License](https://openfontlicense.org/).
 - Airline and transport company logos you add to `data/` remain the
   trademarks of their owners.
+
+## License
+
+[MIT](./LICENSE). Country flags keep their own CC BY 4.0 license, as
+[Credits](#credits) describes.
