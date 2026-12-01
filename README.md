@@ -87,6 +87,16 @@ from the included local `media/` directory or from a CDN such as BunnyCDN. See
 
 ## How it works
 
+```mermaid
+flowchart LR
+    Editor["Local editor"] --> Data[("data/ JSON documents")]
+    Editor --> Media["media/ or CDN"]
+    Data --> Build["pnpm build"]
+    Build --> Site["Static site"]
+    Media --> Site
+    Site --> Host["Static host, GitHub Pages, or Docker"]
+```
+
 1. Run the editor locally and describe your trips, places, and site settings.
 2. The editor stores your content as portable JSON documents under `data/`.
 3. Travel Map validates and compiles those documents into the public app.
@@ -121,6 +131,20 @@ trip. Changes autosave into `data/` and appear in the public app after a reload.
 
 The [Travel Map user guide](./docs/GUIDE.md) has the full first-run
 walkthrough.
+
+### Commands
+
+Run them from the repository root.
+
+| Command             | What it does                                               |
+| ------------------- | ---------------------------------------------------------- |
+| `pnpm dev`          | Starts the public app and the editor                       |
+| `pnpm editor`       | Starts only the editor                                     |
+| `pnpm check`        | Types, lint, formatting, tests, unused code, and the audit |
+| `pnpm build`        | Production build of every workspace project                |
+| `pnpm lint:fix`     | Fixes lint errors                                          |
+| `pnpm format`       | Fixes formatting                                           |
+| `pnpm deploy:pages` | Publishes the released site to GitHub Pages                |
 
 ### Data and backups
 
