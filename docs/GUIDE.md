@@ -21,7 +21,7 @@ it is built.
 
 ## 1. First-time setup
 
-You need Node 22.22+ and pnpm 11.18+. To process photos you also need
+You need Node 22.22+ and pnpm 12.21+. To process photos you also need
 Python 3.11+ and ffmpeg (ffmpeg is used only for video thumbnails).
 
 ```bash

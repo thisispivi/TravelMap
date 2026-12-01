@@ -37,5 +37,5 @@ value when it is absent. Keep trip cover images under `/Trips/...`.
 of the site's Settings page is written into the app rather than read from here.
 
 Replace the favicon binaries in `apps/travel-map/public/` and
-`packages/ui/src/assets/Logo.svg` to change the brand assets. The accent colours
+`packages/ui/src/assets/icons/Logo.svg` to change the brand assets. The accent colours
 are design tokens in `packages/ui/src/styles/_variables.scss`.
