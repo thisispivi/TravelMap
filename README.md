@@ -297,7 +297,23 @@ See [ARCHITECTURE.md](./ARCHITECTURE.md) for how the pieces fit together.
 
 ## Credits
 
-Country flags are from [Twemoji](https://github.com/jdecked/twemoji) (v17.0.3),
-© Twitter, Inc and other contributors, licensed under
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Only their file names
-were changed.
+- Country flags are from [Twemoji](https://github.com/jdecked/twemoji) (v17.0.3),
+  © Twitter, Inc and other contributors, licensed under
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Only their file
+  names were changed.
+- Country borders are from [Natural Earth](https://www.naturalearthdata.com/)
+  (public domain), via the 1:50m TopoJSON of
+  [world-atlas](https://github.com/topojson/world-atlas).
+- The editor's city search uses
+  [all-the-cities](https://github.com/zeke/all-the-cities), built from
+  [GeoNames](https://www.geonames.org/) data licensed under
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Time zones are resolved with [tz-lookup](https://github.com/darkskyapp/tz-lookup-oss).
+- The map is rendered with [MapLibre GL JS](https://maplibre.org/).
+- Icons are from [Lucide](https://lucide.dev/), licensed under the
+  [ISC License](https://lucide.dev/license).
+- The interface font is [Google Sans Flex](https://fonts.google.com/specimen/Google+Sans+Flex),
+  served by Google Fonts under the
+  [SIL Open Font License](https://openfontlicense.org/).
+- Airline and transport company logos you add to `data/` remain the
+  trademarks of their owners.
