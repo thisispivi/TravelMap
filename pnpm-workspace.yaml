@@ -26,6 +26,7 @@ trustPolicyExclude:
   - semver@6.3.1
 
 overrides:
+  "terser@>=5.0.0 <5.51.3": ^5.51.3
   # Security floor for ESLint's minimatch (dev tooling). It applies only to the
   # vulnerable range; drop it once no consumer asks for one.
   "minimatch@>=7 <11.0.1": ^11.0.1
