@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { mkdir, mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
 import { createServer, type Server } from "node:http";
 import { tmpdir } from "node:os";
@@ -6,6 +7,7 @@ import { join } from "node:path";
 import sharp from "sharp";
 import { createServer as createViteServer, type ViteDevServer } from "vite";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { z } from "zod";
 
 import {
   bunnyUrl,
@@ -99,6 +101,45 @@ describe("bunnyUrl", () => {
       ),
     ).toBe("https://ny.storage.bunnycdn.com/zone/a/b.webp");
   });
+
+  /*
+   * The Python uploader's tests read the same cases, so a file uploaded either
+   * way lands at the same address.
+   */
+  const sharedCases = z
+    .array(
+      z.strictObject({
+        basePath: z.string(),
+        city: z.string(),
+        country: z.string(),
+        file: z.string(),
+        region: z.string(),
+        url: z.string(),
+      }),
+    )
+    .parse(
+      JSON.parse(
+        readFileSync(
+          new URL(
+            "../../../scripts/uploader/fixtures/bunny-urls.json",
+            import.meta.url,
+          ),
+          "utf8",
+        ),
+      ),
+    );
+
+  it.each(sharedCases)(
+    "writes $file in $city where the Python uploader does",
+    ({ basePath, city, country, file, region, url }) => {
+      expect(
+        bunnyUrl(
+          { basePath, key: "k", region, zone: "test-zone" },
+          `${country}/${city}/${file}`,
+        ),
+      ).toBe(url);
+    },
+  );
 });
 
 /*
@@ -191,28 +232,92 @@ describe("upload endpoint", () => {
     await rm(root, { force: true, recursive: true });
   });
 
-  it("turns a photo into two WEBPs in local media and returns its gallery entry", async () => {
+  /**
+   * Uploads a generated JPEG of one colour to the local media folder.
+   * @param {string} colour - The photo's fill
+   * @returns {Promise<Response>} The endpoint's answer
+   */
+  async function uploadPhoto(colour: string): Promise<Response> {
     const photo = await sharp({
-      create: { background: "#cc6633", channels: 3, height: 300, width: 400 },
+      create: { background: colour, channels: 3, height: 300, width: 400 },
     })
       .jpeg()
       .toBuffer();
-    const response = await fetch(
+    return fetch(
       `${origin}/__media/upload?country=Italy&city=Rome&target=local&name=IMG_1.jpg`,
       { body: new Uint8Array(photo), method: "POST" },
     );
+  }
 
-    expect(await response.json()).toEqual({
+  it("turns a photo into two WEBPs in local media and returns its gallery entry", async () => {
+    const entry = await (await uploadPhoto("#cc6633")).json();
+
+    expect(entry).toEqual({
       height: 3,
-      original: "/Travels/Italy/Rome/IMG_1c.webp",
-      thumbnail: "/Travels/Italy/Rome/IMG_1t.webp",
+      original: expect.stringMatching(
+        /^\/Travels\/Italy\/Rome\/IMG_1-[0-9a-f]{8}c\.webp$/,
+      ),
+      thumbnail: expect.stringMatching(
+        /^\/Travels\/Italy\/Rome\/IMG_1-[0-9a-f]{8}t\.webp$/,
+      ),
       width: 4,
     });
     expect(
       (
         await readdir(join(root, "media", "Travels", "Italy", "Rome"))
       ).toSorted(),
-    ).toEqual(["IMG_1c.webp", "IMG_1t.webp"]);
+    ).toEqual(
+      [entry.original, entry.thumbnail].map((path: string) =>
+        path.split("/").pop(),
+      ),
+    );
+  });
+
+  it("stores a changed photo beside the pair the manifest still points to", async () => {
+    const first = await (await uploadPhoto("#cc6633")).json();
+    const again = await (await uploadPhoto("#cc6633")).json();
+    const changed = await (await uploadPhoto("#3366cc")).json();
+    const files = await readdir(
+      join(root, "media", "Travels", "Italy", "Rome"),
+    );
+
+    expect(again).toEqual(first);
+    expect(changed.original).not.toBe(first.original);
+    expect(files).toHaveLength(4);
+  });
+
+  it("turns away uploads beyond the conversions it runs at once and frees them on cancel", async () => {
+    /*
+     * Each request stays open in receiveFile until its body ends, so these hold
+     * every conversion slot while the next upload arrives.
+     */
+    const held = Array.from({ length: 3 }, () => {
+      const body = new TransformStream<Uint8Array, Uint8Array>();
+      const writer = body.writable.getWriter();
+      void writer.write(new Uint8Array([1]));
+      const cancel = new AbortController();
+      /* Node needs `duplex` to stream a body, and the DOM typings omit it. */
+      const init: RequestInit & { duplex: "half" } = {
+        body: body.readable,
+        duplex: "half",
+        method: "POST",
+        signal: cancel.signal,
+      };
+      const answer = fetch(
+        `${origin}/__media/upload?country=Italy&city=Rome&target=local&name=a.jpg`,
+        init,
+      ).catch(() => undefined);
+      return { answer, cancel };
+    });
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    const refused = await uploadPhoto("#cc6633");
+
+    for (const { cancel } of held) cancel.abort();
+    await Promise.all(held.map(({ answer }) => answer));
+    await new Promise((resolve) => setTimeout(resolve, 200));
+
+    expect(refused.status).toBe(429);
+    expect((await uploadPhoto("#cc6633")).status).toBe(200);
   });
 
   it("refuses a folder name that would leave the media directory", async () => {

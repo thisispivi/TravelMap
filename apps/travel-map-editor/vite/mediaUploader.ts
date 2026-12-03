@@ -1,5 +1,5 @@
 import { execFile } from "node:child_process";
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { createWriteStream, existsSync } from "node:fs";
 import { readFile, rm, stat } from "node:fs/promises";
 import type { IncomingMessage } from "node:http";
@@ -37,6 +37,15 @@ const IMAGE_EXTENSIONS = new Set([
   ".avif",
 ]);
 const VIDEO_EXTENSIONS = new Set([".mp4", ".mov", ".avi", ".mkv", ".flv"]);
+/*
+ * The editor sends three files at a time; more than that is a second tab or a
+ * script, and each one holds up to 300 MB of temporary disk while it converts.
+ */
+const MAX_CONVERSIONS = 3;
+/* Grabbing one frame takes seconds; a file that stalls ffmpeg longer is broken. */
+const FFMPEG_TIMEOUT_MS = 2 * 60 * 1000;
+/* A thumbnail or a 1.5 MB WEBP; a PUT still open after this has stalled. */
+const BUNNY_PUT_TIMEOUT_MS = 2 * 60 * 1000;
 const DEFAULT_MEDIA_ROOT = "/Travels";
 
 /**
@@ -275,7 +284,7 @@ async function receiveFile(request: IncomingMessage): Promise<string> {
  */
 async function hasFfmpeg(): Promise<boolean> {
   try {
-    await run("ffmpeg", ["-version"]);
+    await run("ffmpeg", ["-version"], { timeout: 10_000 });
     return true;
   } catch {
     return false;
@@ -285,16 +294,22 @@ async function hasFfmpeg(): Promise<boolean> {
 /**
  * Turns an upload into its gallery files and its manifest entry: a photo
  * becomes a full-size and a thumbnail WEBP; a video becomes a thumbnail of its
- * first frame and an entry waiting for its YouTube id.
+ * first frame and an entry waiting for its YouTube id. The file names carry a
+ * hash of what they hold, so a new version never overwrites the pair the
+ * manifest still points to: if one write fails, the old pair stays whole, and
+ * the manifest moves to the new one only once the author saves the entry this
+ * upload returns.
  * @param {string} file - The received temporary file
  * @param {string} name - The original file name
  * @param {UploadSettings} settings - Encoding settings
+ * @param {AbortSignal} signal - Aborted when the author cancels the upload
  * @returns {Promise<{ files: { name: string; content: Buffer }[]; ratio: { width: number; height: number }; isVideo: boolean }>} Files to store, the reduced ratio, and whether it was a video
  */
 async function processUpload(
   file: string,
   name: string,
   settings: UploadSettings,
+  signal: AbortSignal,
 ): Promise<{
   files: { name: string; content: Buffer }[];
   ratio: { width: number; height: number };
@@ -303,29 +318,33 @@ async function processUpload(
   const extension = extname(name).toLowerCase();
   const stem = safeStem(name);
 
+  /**
+   * Names a set of outputs after their combined content.
+   * @param {Buffer[]} contents - The encoded outputs, in a fixed order
+   * @returns {string} The stem with a short content hash
+   */
+  const versioned = (contents: Buffer[]): string => {
+    const hash = createHash("sha256");
+    for (const content of contents) hash.update(content);
+    return `${stem}-${hash.digest("hex").slice(0, 8)}`;
+  };
+
   if (VIDEO_EXTENSIONS.has(extension)) {
     if (!(await hasFfmpeg()))
       throw new RequestError("Install ffmpeg to upload videos.");
     const frame = `${file}.png`;
     try {
-      await run("ffmpeg", [
-        "-y",
-        "-loglevel",
-        "error",
-        "-i",
-        file,
-        "-frames:v",
-        "1",
-        frame,
-      ]);
+      await run(
+        "ffmpeg",
+        ["-y", "-loglevel", "error", "-i", file, "-frames:v", "1", frame],
+        { killSignal: "SIGKILL", signal, timeout: FFMPEG_TIMEOUT_MS },
+      );
       const source = await readFile(frame);
       const { height = 1, width = 1 } = await sharp(source).metadata();
+      const thumbnail = await encodeWithinSize(source, settings.thumbnail);
       return {
         files: [
-          {
-            content: await encodeWithinSize(source, settings.thumbnail),
-            name: `${stem}t.webp`,
-          },
+          { content: thumbnail, name: `${versioned([thumbnail])}t.webp` },
         ],
         isVideo: true,
         ratio: reduceRatio(width, height),
@@ -348,16 +367,13 @@ async function processUpload(
   } = await sharp(source).metadata();
   /* EXIF orientations 5–8 are quarter turns, so the stored ratio swaps. */
   const isTurned = orientation >= 5;
+  const compressed = await encodeWithinSize(source, settings.compressed);
+  const thumbnail = await encodeWithinSize(source, settings.thumbnail);
+  const version = versioned([compressed, thumbnail]);
   return {
     files: [
-      {
-        content: await encodeWithinSize(source, settings.compressed),
-        name: `${stem}c.webp`,
-      },
-      {
-        content: await encodeWithinSize(source, settings.thumbnail),
-        name: `${stem}t.webp`,
-      },
+      { content: compressed, name: `${version}c.webp` },
+      { content: thumbnail, name: `${version}t.webp` },
     ],
     isVideo: false,
     ratio: isTurned ? reduceRatio(height, width) : reduceRatio(width, height),
@@ -374,6 +390,7 @@ async function processUpload(
  */
 export function mediaUploader(repoRoot: string, dataRoot: string): Plugin {
   let settings: UploadSettings = readSettings({});
+  let conversions = 0;
 
   /**
    * Reads the media root the site configuration names.
@@ -438,6 +455,12 @@ export function mediaUploader(repoRoot: string, dataRoot: string): Plugin {
           return;
         }
         let file: string | undefined;
+        let isCounted = false;
+        /* An author who cancels closes the request; stop converting and storing. */
+        const cancelled = new AbortController();
+        response.on("close", () => {
+          if (!response.writableFinished) cancelled.abort();
+        });
         try {
           assertLocalRequest(request);
           const query = UploadQuerySchema.parse(
@@ -447,6 +470,13 @@ export function mediaUploader(repoRoot: string, dataRoot: string): Plugin {
           );
           if (query.target === "bunny" && !settings.bunny)
             throw new RequestError("Bunny Storage is not configured.");
+          if (conversions >= MAX_CONVERSIONS)
+            throw new RequestError(
+              "Other uploads are still being processed. Try again shortly.",
+              429,
+            );
+          conversions += 1;
+          isCounted = true;
           file = await receiveFile(request);
           if ((await stat(file)).size === 0)
             throw new RequestError("The file is empty.");
@@ -455,7 +485,9 @@ export function mediaUploader(repoRoot: string, dataRoot: string): Plugin {
             file,
             query.name,
             settings,
+            cancelled.signal,
           );
+          cancelled.signal.throwIfAborted();
           const root = await mediaRoot();
           const folder = `${query.country}/${query.city}`;
           /*
@@ -475,8 +507,19 @@ export function mediaUploader(repoRoot: string, dataRoot: string): Plugin {
                     },
                     method: "PUT",
                     redirect: "error",
+                    signal: AbortSignal.any([
+                      cancelled.signal,
+                      AbortSignal.timeout(BUNNY_PUT_TIMEOUT_MS),
+                    ]),
                   },
-                );
+                ).catch((error: unknown) => {
+                  if (error instanceof Error && error.name === "TimeoutError")
+                    throw new RequestError(
+                      "Bunny Storage did not answer in time.",
+                      504,
+                    );
+                  throw error;
+                });
                 if (!upload.ok)
                   throw new RequestError(
                     `Bunny Storage rejected the upload (HTTP ${upload.status}).`,
@@ -511,6 +554,7 @@ export function mediaUploader(repoRoot: string, dataRoot: string): Plugin {
         } catch (error) {
           sendError(response, error, "The file could not be processed.");
         } finally {
+          if (isCounted) conversions -= 1;
           if (file) await rm(file, { force: true });
         }
       });
