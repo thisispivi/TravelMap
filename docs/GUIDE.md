@@ -21,8 +21,7 @@ it is built.
 
 ## 1. First-time setup
 
-You need Node 22.22+ and pnpm 12.21+. To process photos you also need
-Python 3.11+ and ffmpeg (ffmpeg is used only for video thumbnails).
+You need Node 22.22+ and pnpm 12.21+. Video thumbnails also need ffmpeg.
 
 ```bash
 pnpm install
@@ -165,13 +164,16 @@ the wonders you tick, never a visit to the city alone.
 
 ### Future trips
 
-A trip whose start date is in the future counts as planned:
+A trip ships with the site only once it has ended: a build leaves out every
+trip whose last day is today or later, so a trip you are on, or one you plan,
+never tells visitors where you are or that you are away. It appears with the
+first build after you are back. To list cities you plan to visit, add them to
+`futureCityIds` in the site settings; they show under **Places → Future**
+without any dates.
 
-- it does not appear in the site's trip list, timeline, or statistics
-- its cities do appear under **Places → Future**
-
-You do not mark a trip as future. The start date decides it, and the trip stops
-being future once that date passes.
+To preview planned and ongoing trips on the dev server, set
+`VITE_SHOW_FUTURE_TRIPS="true"` in `apps/travel-map/env/.env`. It has no effect
+on a build.
 
 ## 6. Adding photos
 
@@ -197,78 +199,6 @@ CDN_STORAGE_ZONE_REGION=""
 CDN_STORAGE_ZONE_API_KEY="your-storage-api-key"
 CDN_BASE_STORAGE_PATH="Travels"
 ```
-
-### Using the Python uploader
-
-The uploader script still works. It takes two steps: process the photos, then
-attach them to a stay.
-
-### One-time uploader setup
-
-```bash
-cd scripts/uploader
-python -m venv venv
-venv/Scripts/activate      # macOS or Linux: source venv/bin/activate
-pip install -r requirements.txt
-cp env/example.env env/.env
-```
-
-Open `env/.env` and adjust the image size limits if you like. Fill in the
-`CDN_*` values only if you plan to upload to BunnyCDN; leave them alone for
-local hosting.
-
-### Step 1: process the photos
-
-Put the original photos in a folder named after the city, numbered in the order
-you want them shown:
-
-```text
-scripts/uploader/photos/Rome/
-├── 001.jpg
-├── 002.jpg
-└── 003.mp4
-```
-
-Then, from `scripts/uploader/`:
-
-```bash
-python main.py -c Rome -C Italy --local
-```
-
-- `-c` is the folder name under `photos/`
-- `-C` is the country's folder under `photos/` and on the CDN, written out in
-  words such as `Italy`
-- `--local` keeps everything on your machine. Leave it off to upload to
-  BunnyCDN instead.
-
-Each photo becomes two WEBP files, a full-size one and a thumbnail. Videos get
-a thumbnail taken from their first frame. The result:
-
-| Where                        | What                                       |
-| ---------------------------- | ------------------------------------------ |
-| `media/Travels/Italy/Rome/`  | The optimized image files (with `--local`) |
-| `scripts/uploader/Rome.json` | A list describing them, for step 2         |
-
-### Step 2: attach them to a stay
-
-1. In the editor, open the trip and click the stop the photos belong to.
-2. Next to **Photo manifest**, click **Import…**.
-3. Paste the contents of `scripts/uploader/Rome.json`, or pick the file.
-4. Click **Review**.
-
-The editor works out the filename and location from the stop's city and dates,
-so you never name the file yourself. The review step shows:
-
-- how many photos it found, and exactly where it will save them
-- a warning if a file already exists there, with the choice to **Replace** or
-  cancel
-- a box for a YouTube video ID on each entry that is a video
-
-Confirm, and the stop is linked to its photos. The gallery works immediately.
-
-A video you leave without an ID is saved and flagged for you to finish later.
-It stays out of the published gallery until it has one, so visitors never see
-an empty player.
 
 ## 7. Choosing where photos are served from
 
@@ -414,6 +344,3 @@ Run these from the repository root unless noted.
 | `pnpm --filter travel-map preview`                | Preview the built site locally                             |
 | `pnpm deploy:pages`                               | Publish to GitHub Pages                                    |
 | `docker compose -f docker/compose.yml up --build` | Run the built site plus your photos                        |
-| `python main.py -c <City> -C <Country> --local`   | Process photos locally (from `scripts/uploader/`)          |
-| `python main.py -c <City> -C <Country>`           | Process photos and upload to BunnyCDN                      |
-| `python main.py --help`                           | Uploader options                                           |

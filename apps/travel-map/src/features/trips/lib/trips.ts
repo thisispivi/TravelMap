@@ -1,33 +1,14 @@
 import { Trip } from "@travelmap/core";
 
 import { futureTrips, visitedTrips } from "@/data/world";
-import { env } from "@/shared/lib/env";
 
 /*
- * A trip still under way is left out until it ends, so the list never shows
- * an itinerary that is only half true. Planned trips can be previewed in
- * development.
+ * The build already left out every trip that had not ended (see
+ * `vite/publishedTrips.ts`), so the list shows all that remain.
  */
-const SHOW_FUTURE_TRIPS = env.DEV && env.VITE_SHOW_FUTURE_TRIPS;
-
-/**
- * Reports whether a trip ends after today.
- * @param {Trip} trip - The trip
- * @param {Date} today - The reference day
- * @returns {boolean} Whether its last day is still ahead
- */
-function endsAfter(trip: Trip, today: Date): boolean {
-  const end = new Date(trip.eDate);
-  end.setHours(0, 0, 0, 0);
-  const day = new Date(today);
-  day.setHours(0, 0, 0, 0);
-  return end.getTime() > day.getTime();
-}
 
 /** The trips the list shows. */
-export const browsableTrips: Trip[] = [...visitedTrips, ...futureTrips].filter(
-  (trip) => SHOW_FUTURE_TRIPS || !endsAfter(trip, new Date()),
-);
+export const browsableTrips: Trip[] = [...visitedTrips, ...futureTrips];
 
 /**
  * The trips that started in one year.

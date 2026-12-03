@@ -102,10 +102,7 @@ describe("bunnyUrl", () => {
     ).toBe("https://ny.storage.bunnycdn.com/zone/a/b.webp");
   });
 
-  /*
-   * The Python uploader's tests read the same cases, so a file uploaded either
-   * way lands at the same address.
-   */
+  /* Addresses that existing galleries already point at; they must not move. */
   const sharedCases = z
     .array(
       z.strictObject({
@@ -120,17 +117,14 @@ describe("bunnyUrl", () => {
     .parse(
       JSON.parse(
         readFileSync(
-          new URL(
-            "../../../scripts/uploader/fixtures/bunny-urls.json",
-            import.meta.url,
-          ),
+          new URL("./bunny-urls.fixture.json", import.meta.url),
           "utf8",
         ),
       ),
     );
 
   it.each(sharedCases)(
-    "writes $file in $city where the Python uploader does",
+    "writes $file in $city where existing galleries expect it",
     ({ basePath, city, country, file, region, url }) => {
       expect(
         bunnyUrl(

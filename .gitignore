@@ -35,15 +35,12 @@ Thumbs.db
 .env
 .env.*
 !.env.example
-!/scripts/uploader/env/example.env
-/scripts/uploader/photos/*
-!/scripts/uploader/photos/.gitignore
-/scripts/uploader/*.json
-
-# Python virtual environments and bytecode caches.
-.venv/
-venv/
-__pycache__/
+# The retired Python uploader's local files (its .env, venv, photos), if still on disk.
+/scripts/uploader/
 
 # Full-size stamp drawings waiting for `pnpm --filter travel-map emblems`.
 /apps/travel-map/emblem-originals/
+
+# Design sources (PSD, AI) stay on the designer's disk, not in git.
+*.psd
+*.ai
