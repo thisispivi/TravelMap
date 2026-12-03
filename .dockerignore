@@ -2,11 +2,8 @@
 **/dist
 apps/travel-map/emblem-originals
 .git
+scripts/uploader
 .venv
-**/__pycache__
-scripts/uploader/venv
-scripts/uploader/photos
-scripts/uploader/results
 media
 .data-snapshots
 **/.env

@@ -26,24 +26,6 @@ updates:
       - dependency-name: typescript
         update-types: ["version-update:semver-major"]
 
-  - package-ecosystem: pip
-    directory: /scripts/uploader
-    schedule:
-      interval: weekly
-    cooldown:
-      default-days: 3
-    commit-message:
-      prefix: chore
-      include: scope
-    groups:
-      security:
-        applies-to: security-updates
-        patterns: ["*"]
-      dependencies:
-        applies-to: version-updates
-        patterns: ["*"]
-        update-types: [minor, patch]
-
   - package-ecosystem: docker
     directory: /docker
     schedule:

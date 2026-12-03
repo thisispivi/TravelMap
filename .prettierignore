@@ -8,16 +8,13 @@ data/
 media/
 apps/travel-map/public/
 apps/travel-map-editor/public/
-scripts/uploader/photos/
+scripts/uploader/
+# A local virtual environment left from the retired Python uploader.
+.venv/
 
 # Editor-integration hook scripts follow their host tool's conventions.
 apps/travel-map/.claude/
 apps/travel-map/.cursor/
-
-# Python virtual environments and caches are local, reproducible state.
-.venv/
-**/venv/
-**/__pycache__/
 
 # Session worktrees are separate checkouts that format themselves.
 .claude/worktrees/
