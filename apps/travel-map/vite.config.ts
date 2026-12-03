@@ -127,7 +127,7 @@ export default defineConfig(
     ],
     base: "/",
     define: buildInfoDefine(import.meta.dirname),
-    server: { watch: { usePolling: true }, host: true },
+    server: { watch: { usePolling: true } },
     build: {
       target: "esnext",
       chunkSizeWarningLimit: 800,

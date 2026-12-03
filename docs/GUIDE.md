@@ -45,6 +45,10 @@ pnpm dev
 | <http://localhost:5173> | The site, which is what visitors see   |
 | <http://localhost:5174> | The editor, where you add your content |
 
+Both listen on this computer only. To open the site from a phone on the same
+network, run `pnpm --filter travel-map dev:lan` instead; it serves your
+unfinished data and local media to every device on that network.
+
 To start only the editor:
 
 ```bash
