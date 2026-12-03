@@ -1019,8 +1019,9 @@ exist instead of rolling it over")` earns its place; `it("works")` does not.
 Every named function, local handler, class, method, type alias, interface,
 and enum gets a JSDoc block, regardless of whether it's exported. Inline
 anonymous callbacks are the only exception. Components use the fuller form
-with `@param` (typed, even though TS already types them, for the hover
-tooltip) and `@returns`:
+with `@param` and `@returns`. The `{Type}` in braces is optional: TypeScript
+already states it, so existing blocks keep theirs and new ones may leave it
+out:
 
 ```tsx
 /**
@@ -1067,8 +1068,10 @@ Spacing rules (enforced by `eslint-plugin-jsdoc` and this repo's custom
 - Use `-` between a `@param`/`@property` name and its description.
 - Keep JSDoc type names consistent with direct imports; never qualify with
   `React.*`.
-- Every named function documents each parameter and its return value; use
-  `@returns {void}` for functions that intentionally return nothing.
+- Every named function documents each parameter and any value it returns. A
+  function that returns nothing, or a promise of nothing, needs no `@returns`.
+  Spend the words on what a signature cannot say: what a trust boundary
+  rejects, what a failure throws or leaves behind.
 - Every object-shaped type/interface documents every field with `@property`.
   Unions and primitive aliases use the mandatory single-line form above, with
   no invented properties.
