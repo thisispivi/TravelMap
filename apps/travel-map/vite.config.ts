@@ -7,6 +7,7 @@ import { qrcode } from "vite-plugin-qrcode";
 
 import { buildInfoDefine } from "./vite/buildInfo.ts";
 import { photoIndex } from "./vite/photoIndex.ts";
+import { publishedTrips } from "./vite/publishedTrips.ts";
 import { siteBranding } from "./vite/siteBranding.ts";
 
 /*
@@ -122,6 +123,7 @@ export default defineConfig(
     plugins: [
       qrcode(),
       photoIndex(),
+      publishedTrips(),
       siteBranding(siteConfig),
       mediaServer(resolve(import.meta.dirname, "../../media")),
     ],

@@ -9,7 +9,7 @@ TypeScript, and MapLibre. It has two parts: an interactive public website, and
 a local visual editor where you create trips, manage places, attach photos,
 validate the data, and prepare the static site for the web.
 
-![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB) ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white) ![Vite](https://img.shields.io/badge/vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white) ![React Router](https://img.shields.io/badge/react_router-CA4245.svg?style=for-the-badge&logo=reactrouter&logoColor=white) ![MapLibre](https://img.shields.io/badge/maplibre-396CB2.svg?style=for-the-badge&logo=maplibre&logoColor=white) ![Framer Motion](https://img.shields.io/badge/framer_motion-0055FF.svg?style=for-the-badge&logo=framer&logoColor=white) ![i18next](https://img.shields.io/badge/i18next-26A69A.svg?style=for-the-badge&logo=i18next&logoColor=white) ![Lucide](https://img.shields.io/badge/lucide-F56565.svg?style=for-the-badge&logo=lucide&logoColor=white) ![Zod](https://img.shields.io/badge/zod-3E67B1.svg?style=for-the-badge&logo=zod&logoColor=white) ![Sass](https://img.shields.io/badge/sass-CC6699.svg?style=for-the-badge&logo=sass&logoColor=white) ![Python](https://img.shields.io/badge/python-3670A0.svg?style=for-the-badge&logo=python&logoColor=ffdd54) ![Vitest](https://img.shields.io/badge/vitest-6E9F18.svg?style=for-the-badge&logo=vitest&logoColor=white) ![ESLint](https://img.shields.io/badge/eslint-4B3263.svg?style=for-the-badge&logo=eslint&logoColor=white) ![Prettier](https://img.shields.io/badge/prettier-F7B93E.svg?style=for-the-badge&logo=prettier&logoColor=black) ![Knip](https://img.shields.io/badge/knip-F56E0F.svg?style=for-the-badge) ![Husky](https://img.shields.io/badge/husky-42B983.svg?style=for-the-badge) ![pnpm](https://img.shields.io/badge/pnpm-%23F69220.svg?style=for-the-badge&logo=pnpm&logoColor=white) ![Node.js](https://img.shields.io/badge/node.js-6DA55F.svg?style=for-the-badge&logo=node.js&logoColor=white) ![Docker](https://img.shields.io/badge/docker-2496ED.svg?style=for-the-badge&logo=docker&logoColor=white) ![Nginx](https://img.shields.io/badge/nginx-009639.svg?style=for-the-badge&logo=nginx&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/github_actions-2088FF.svg?style=for-the-badge&logo=githubactions&logoColor=white) ![GitHub Pages](https://img.shields.io/badge/github_pages-222222.svg?style=for-the-badge&logo=github&logoColor=white)
+![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB) ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white) ![Vite](https://img.shields.io/badge/vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white) ![React Router](https://img.shields.io/badge/react_router-CA4245.svg?style=for-the-badge&logo=reactrouter&logoColor=white) ![MapLibre](https://img.shields.io/badge/maplibre-396CB2.svg?style=for-the-badge&logo=maplibre&logoColor=white) ![Framer Motion](https://img.shields.io/badge/framer_motion-0055FF.svg?style=for-the-badge&logo=framer&logoColor=white) ![i18next](https://img.shields.io/badge/i18next-26A69A.svg?style=for-the-badge&logo=i18next&logoColor=white) ![Lucide](https://img.shields.io/badge/lucide-F56565.svg?style=for-the-badge&logo=lucide&logoColor=white) ![Zod](https://img.shields.io/badge/zod-3E67B1.svg?style=for-the-badge&logo=zod&logoColor=white) ![Sass](https://img.shields.io/badge/sass-CC6699.svg?style=for-the-badge&logo=sass&logoColor=white) ![Vitest](https://img.shields.io/badge/vitest-6E9F18.svg?style=for-the-badge&logo=vitest&logoColor=white) ![ESLint](https://img.shields.io/badge/eslint-4B3263.svg?style=for-the-badge&logo=eslint&logoColor=white) ![Prettier](https://img.shields.io/badge/prettier-F7B93E.svg?style=for-the-badge&logo=prettier&logoColor=black) ![Knip](https://img.shields.io/badge/knip-F56E0F.svg?style=for-the-badge) ![Husky](https://img.shields.io/badge/husky-42B983.svg?style=for-the-badge) ![pnpm](https://img.shields.io/badge/pnpm-%23F69220.svg?style=for-the-badge&logo=pnpm&logoColor=white) ![Node.js](https://img.shields.io/badge/node.js-6DA55F.svg?style=for-the-badge&logo=node.js&logoColor=white) ![Docker](https://img.shields.io/badge/docker-2496ED.svg?style=for-the-badge&logo=docker&logoColor=white) ![Nginx](https://img.shields.io/badge/nginx-009639.svg?style=for-the-badge&logo=nginx&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/github_actions-2088FF.svg?style=for-the-badge&logo=githubactions&logoColor=white) ![GitHub Pages](https://img.shields.io/badge/github_pages-222222.svg?style=for-the-badge&logo=github&logoColor=white)
 
 The [live demo](https://map.pivi.dev/) shows one completed map. A fresh clone
 starts empty, with no trips, places, or media. The [user guide](./docs/GUIDE.md)
@@ -29,9 +29,8 @@ covers the full setup and authoring workflow.
   light/dark themes.
 - **Internationalization**: i18next and react-i18next with English and Italian
   interfaces and support for additional authored locales.
-- **Media tools**: the editor's built-in uploader (sharp), or the standalone
-  Python uploader (Pillow); optional ffmpeg video thumbnails, local media
-  output, and optional BunnyCDN uploads.
+- **Media tools**: the editor's built-in uploader (sharp), optional ffmpeg
+  video thumbnails, local media output, and optional BunnyCDN uploads.
 - **Build system**: Vite, TypeScript, pnpm workspaces, and Node.js 22.
 - **Hosting**: Static files, GitHub Pages, or Docker with Nginx.
 - **Quality**: ESLint, Prettier, Vitest, Knip, React Doctor, and
@@ -74,8 +73,7 @@ choose to host.
 ### Media
 
 The editor's **Upload photos** button encodes photos and video thumbnails for
-the web and adds them to the trip's gallery. The standalone Python uploader in
-`scripts/uploader/` does the same from the command line. Media can be served
+the web and adds them to the trip's gallery. Media can be served
 from the included local `media/` directory or from a CDN such as BunnyCDN. See
 [Adding photos](./docs/GUIDE.md#6-adding-photos) for the full workflow.
 
@@ -165,14 +163,6 @@ pnpm build
 analysis (knip) across every workspace project, plus React Doctor for both apps
 and the dependency vulnerability audit. Git hooks run staged-file checks before
 commits and the full suite before pushes, and CI repeats the same checks.
-
-For uploader changes, run these from `scripts/uploader/` with its virtual
-environment active:
-
-```bash
-python -m compileall -q .
-python -m unittest discover -p "test_*.py"
-```
 
 ### Runtime validation
 
@@ -276,7 +266,6 @@ Every pull request that changes code bumps the version in
 | [Add photos](./docs/GUIDE.md#6-adding-photos)      | Photo processing, manifests, local media, and CDN uploads                                 |
 | [Site settings](./docs/GUIDE.md#9-site-settings)   | Branding, languages, map defaults, city roles, and statistics                             |
 | [Dataset reference](./data/README.md)              | The portable files created by the editor and how they are organized                       |
-| [Uploader reference](./scripts/uploader/README.md) | Image processing, video thumbnails, and BunnyCDN configuration                            |
 | [Editor notes](./apps/travel-map-editor/README.md) | Editor architecture and behavior for contributors                                         |
 | [Coding guidelines](./CODING_GUIDELINES.md)        | The canonical coding standard, and what `pnpm check` enforces automatically               |
 
@@ -294,7 +283,6 @@ See [ARCHITECTURE.md](./ARCHITECTURE.md) for how the pieces fit together.
 │   └── ui/                  Shared components, styles, map and Vite preset
 ├── data/                    Your authored content (gitignored)
 ├── media/                   Your self-hosted media (gitignored)
-├── scripts/uploader/        Photo and video preparation tools
 ├── docker/                  Nginx image and Compose configuration
 └── docs/                    User documentation
 ```

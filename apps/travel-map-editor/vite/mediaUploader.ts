@@ -59,8 +59,7 @@ function blankAsUnset(value: unknown): unknown {
 }
 
 /**
- * Reads one whole-number encoding setting, in the same units the Python
- * uploader's `example.env` used so an existing configuration carries over.
+ * Reads one whole-number encoding setting: a size in KB or an edge in pixels.
  * @param {number} fallback - Value used when the variable is blank or absent
  * @returns {z.ZodType<number>} Schema for the setting
  */
@@ -186,13 +185,12 @@ export function safeStem(name: string): string {
 }
 
 /**
- * Encodes one WEBP variant, stepping quality down from 100 until the file
- * fits the size window — the same rule the Python uploader followed, so a
- * gallery made either way looks the same. A small source is kept at full
- * quality instead of being crushed to reach a minimum it can never hit.
- * @param {Buffer} source - The decoded-orientation source bytes
- * @param {VariantSettings} settings - Size window and resolution
- * @returns {Promise<Buffer>} The encoded WEBP
+ * Encodes one WEBP variant at the highest quality, in steps of 5, whose file
+ * fits under the size window's maximum. A small source is kept at full quality
+ * instead of being crushed to reach a minimum it can never hit.
+ * @param source - The decoded-orientation source bytes
+ * @param settings - Size window and resolution
+ * @returns The encoded WEBP
  */
 export async function encodeWithinSize(
   source: Buffer,
@@ -204,15 +202,37 @@ export async function encodeWithinSize(
       fit: "inside",
       withoutEnlargement: true,
     });
-  let encoded = await resized.clone().webp({ quality: 100 }).toBuffer();
-  if (source.byteLength / 1024 < settings.minKb) return encoded;
 
-  for (let quality = 100; quality > 5; quality -= 5) {
-    encoded = await resized.clone().webp({ quality }).toBuffer();
-    const kb = encoded.byteLength / 1024;
-    if (kb <= settings.maxKb || kb < settings.minKb) break;
+  /**
+   * Encodes the resized image at one quality.
+   * @param quality - WEBP quality, 1 to 100
+   * @returns The encoded bytes
+   */
+  const encode = (quality: number): Promise<Buffer> =>
+    resized.clone().webp({ quality }).toBuffer();
+  const full = await encode(100);
+  if (
+    source.byteLength / 1024 < settings.minKb ||
+    full.byteLength / 1024 <= settings.maxKb
+  )
+    return full;
+
+  /*
+   * The file shrinks as quality drops, so a binary search over qualities 10 to
+   * 95 finds the highest that fits in about five encodes instead of eighteen.
+   */
+  let low = 2;
+  let high = 19;
+  let fitting: Buffer | undefined;
+  while (low <= high) {
+    const step = Math.floor((low + high) / 2);
+    const encoded = await encode(step * 5);
+    if (encoded.byteLength / 1024 <= settings.maxKb) {
+      fitting = encoded;
+      low = step + 1;
+    } else high = step - 1;
   }
-  return encoded;
+  return fitting ?? encode(10);
 }
 
 /**

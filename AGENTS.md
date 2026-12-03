@@ -18,8 +18,7 @@ drift apart.
 - `apps/travel-map-editor/` contains the companion authoring tool for `data/` content.
 - `packages/core/` contains `@travelmap/core`, the shared domain model used by both apps.
 - `packages/ui/` contains `@travelmap/ui`, the components, styles, i18n, map base, and Vite preset both apps share.
-- `scripts/uploader/` contains the typed Python media uploader.
-- `logos/` contains source and exported brand assets.
+- `logos/` contains exported brand assets; the PSD and AI sources are kept out of git.
 
 ## Required verification
 
@@ -29,10 +28,7 @@ workspace project, plus the React Doctor scan of both apps. Also run `pnpm build
 when behavior, dependencies, configuration, routing, or production output can be
 affected.
 
-For uploader changes, run `python -m compileall -q scripts/uploader` and
-`python -m unittest discover -s scripts/uploader -p "test_*.py"` from the
-repository root, using the uploader's virtual environment. Never use real
-credentials or upload media merely to verify a code change.
+Never use real credentials or upload media merely to verify a code change.
 
 Inspect every changed file before finishing and resolve all guideline
 violations introduced or exposed by the change.

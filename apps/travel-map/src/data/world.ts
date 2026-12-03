@@ -27,9 +27,16 @@ function values(modules: Record<string, { default: unknown }>): unknown[] {
 const cities = values(
   import.meta.glob("../../../../data/cities/*/*/*.json", { eager: true }),
 );
+/*
+ * The `published-trip` plugin answers `null` for a trip that has not ended, so
+ * its itinerary never reaches the bundle; only the build decides what ships.
+ */
 const trips = values(
-  import.meta.glob("../../../../data/trips/*.json", { eager: true }),
-);
+  import.meta.glob("../../../../data/trips/*.json", {
+    eager: true,
+    query: "?published-trip",
+  }),
+).filter((trip) => trip !== null);
 const config = import.meta.glob<{ default: unknown }>(
   "../../../../data/site.config.json",
   { eager: true },
