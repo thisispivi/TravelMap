@@ -29,16 +29,19 @@ export function sliceRange<
 
 /**
  * Resolves a visit's photos from its loaded manifest: its range, without the
- * videos still waiting for a YouTube id, which would render an empty embed.
+ * videos still waiting for a YouTube id, which would render an empty embed,
+ * and without the `null` the public site ships in place of such an entry.
  * The result has exactly `gallery.count` entries when the manifest is the one
  * the count was taken from.
- * @param {Image[]} images - The validated manifest
+ * @param {readonly (Image | null)[]} images - The validated manifest
  * @param {Gallery} gallery - The visit's part of it
  * @returns {PublishedImage[]} The publishable photos, in authored order
  */
 export function galleryPhotos(
-  images: Image[],
+  images: readonly (Image | null)[],
   gallery: Gallery,
 ): PublishedImage[] {
-  return sliceRange(images, gallery.range).filter(hasSource);
+  return sliceRange(images, gallery.range).filter(
+    (image): image is PublishedImage => image !== null && hasSource(image),
+  );
 }
