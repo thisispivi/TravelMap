@@ -6,7 +6,6 @@ returns metadata used in the exported JSON.
 """
 
 import json
-import logging
 import os
 import shutil
 import subprocess
@@ -18,6 +17,7 @@ from typing import Any, Mapping, Optional, TypedDict
 from PIL import Image, ImageOps
 
 from lib.image import TravelImage
+from lib.logging import resolve_logger
 from lib.storage import upload_file
 from lib.paths import (
     build_cdn_city_path,
@@ -59,18 +59,13 @@ class TravelVideo:
         self.city_folder_path = city_folder_path
         self.results_city_folder_path = results_city_folder_path
 
-    @staticmethod
-    def _get_logger(logger: Optional[Logger]) -> Logger:
-        """Return the provided logger, or a module-scoped default logger."""
-        return logger or logging.getLogger(__name__)
-
     def _get_cdn_full_path(self, filename: str) -> str:
         """Build a public CDN path for a derived filename inside the city folder."""
         return build_cdn_city_path(self.args, filename)
 
     def extract_first_frame(self, logger: Optional[Logger] = None) -> Optional[str]:
         """Extract the first frame using ffmpeg and return the image path."""
-        logger = self._get_logger(logger)
+        logger = resolve_logger(logger, __name__)
 
         video_path = os.path.join(self.city_folder_path, self.filename)
         if not os.path.exists(video_path):
@@ -119,7 +114,7 @@ class TravelVideo:
         Best-effort extraction of the media creation time (when the video was taken)
         from embedded metadata via ffprobe. Returns a raw timestamp string.
         """
-        logger = self._get_logger(logger)
+        logger = resolve_logger(logger, __name__)
 
         ffprobe_path = shutil.which("ffprobe")
         if not ffprobe_path:
@@ -192,7 +187,7 @@ class TravelVideo:
         self, logger: Optional[Logger] = None
     ) -> Optional[str]:
         """Return the embedded video date, falling back to filesystem metadata."""
-        logger = self._get_logger(logger)
+        logger = resolve_logger(logger, __name__)
         video_path = os.path.join(self.city_folder_path, self.filename)
 
         raw_ct = self._probe_creation_time(video_path, logger)
@@ -218,7 +213,7 @@ class TravelVideo:
         self, frame_path: str, logger: Optional[Logger] = None
     ) -> Optional[VideoInfo]:
         """Compress an extracted frame and return its exported video metadata."""
-        logger = self._get_logger(logger)
+        logger = resolve_logger(logger, __name__)
 
         base_filename = os.path.splitext(self.filename)[0]
         thumbnail_output_path = os.path.join(
@@ -265,7 +260,7 @@ class TravelVideo:
 
     def upload_to_bunny_cdn(self, logger: Optional[Logger] = None) -> None:
         """Upload the generated thumbnail WEBP (`*t.webp`) to BunnyCDN Storage."""
-        logger = self._get_logger(logger)
+        logger = resolve_logger(logger, __name__)
 
         base_filename = os.path.splitext(self.filename)[0]
         upload_file(self.args, self.results_city_folder_path, f"{base_filename}t.webp")
@@ -273,7 +268,7 @@ class TravelVideo:
 
     def copy_to_media(self, logger: Optional[Logger] = None) -> None:
         """Copy the generated video thumbnail into local media."""
-        logger = self._get_logger(logger)
+        logger = resolve_logger(logger, __name__)
         media_dir = str(self.args["media_dir"])
         base_filename = os.path.splitext(self.filename)[0]
         filename = f"{base_filename}t.webp"
@@ -286,7 +281,7 @@ class TravelVideo:
 
     def run(self, logger: Optional[Logger] = None) -> Optional[VideoInfo]:
         """Run the full video pipeline and return the JSON-ready metadata."""
-        logger = self._get_logger(logger)
+        logger = resolve_logger(logger, __name__)
 
         frame_path = self.extract_first_frame(logger)
         if not frame_path:
