@@ -1,0 +1,26 @@
+[
+  {
+    "basePath": "Travels",
+    "city": "Cefalù",
+    "country": "Italy",
+    "file": "001c.webp",
+    "region": "",
+    "url": "https://storage.bunnycdn.com/test-zone/Travels/Italy/Cefal%C3%B9/001c.webp"
+  },
+  {
+    "basePath": "Travels",
+    "city": "Rome",
+    "country": "Italy",
+    "file": "001t.webp",
+    "region": "de",
+    "url": "https://storage.bunnycdn.com/test-zone/Travels/Italy/Rome/001t.webp"
+  },
+  {
+    "basePath": "",
+    "city": "New York",
+    "country": "United States",
+    "file": "IMG 1t.webp",
+    "region": "ny",
+    "url": "https://ny.storage.bunnycdn.com/test-zone/United%20States/New%20York/IMG%201t.webp"
+  }
+]

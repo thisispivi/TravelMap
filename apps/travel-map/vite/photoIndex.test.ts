@@ -68,3 +68,37 @@ describe("photoIndex", () => {
     ).rejects.toThrow(/broken\.json/);
   });
 });
+
+describe("photo manifest", () => {
+  it("ships nothing of an unfinished entry but keeps its position", async () => {
+    const photo = {
+      alt: "Harbour",
+      height: 2,
+      original: "/a.webp",
+      thumbnail: "/t.webp",
+      width: 3,
+    };
+    const draft = {
+      alt: "DRAFT-MARKER",
+      height: 9,
+      original: "",
+      thumbnail: "/draft-marker.webp",
+      width: 16,
+      youtube: true,
+    };
+    writeFileSync(
+      join(dir, "album.json"),
+      JSON.stringify([photo, draft, photo]),
+    );
+    const module = await server.ssrLoadModule("/album.json?photo-manifest");
+    const shipped = await server.transformRequest(
+      "/album.json?photo-manifest",
+      {
+        ssr: true,
+      },
+    );
+
+    expect(module.default).toEqual([photo, null, photo]);
+    expect(shipped?.code).not.toMatch(/draft-marker/i);
+  });
+});

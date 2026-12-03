@@ -39,12 +39,20 @@ export const photoIndex: Record<string, unknown> = byManifestKey(
   }),
 );
 
-/* Every full manifest is its own chunk, fetched only by the album that shows it. */
+/*
+ * Every manifest is its own chunk, fetched only by the album that shows it. The
+ * `photo-manifest` plugin query ships only published entries' public fields and
+ * leaves `null` where an unfinished one stands.
+ */
 const manifests = byManifestKey(
   import.meta.glob<unknown>("../../../../data/photos/**/*.json", {
     import: "default",
+    query: "?photo-manifest",
   }),
 );
+
+/** The shape of a shipped manifest: an entry, or `null` for an unfinished one. */
+const ShippedManifestSchema = ImageSchema.nullable().array();
 
 /*
  * The lightbox re-runs its album's loader on every photo it moves to, so a
@@ -52,21 +60,21 @@ const manifests = byManifestKey(
  * is forgotten, so a dropped connection or a chunk replaced by a newer deploy
  * is retried on the next visit rather than failing until a reload.
  */
-const loaded = new Map<string, Promise<Image[]>>();
+const loaded = new Map<string, Promise<(Image | null)[]>>();
 
 /**
  * Loads and validates the manifest a gallery points into. A lazily loaded
  * manifest never passed through `buildWorld`, so this is its trust boundary.
  * @param {string} path - The manifest key
- * @returns {Promise<Image[]>} The manifest, or nothing for a key with no file
+ * @returns {Promise<(Image | null)[]>} The manifest, or nothing for a key with no file
  */
-function loadManifest(path: string): Promise<Image[]> {
+function loadManifest(path: string): Promise<(Image | null)[]> {
   let manifest = loaded.get(path);
   if (!manifest) {
     const load = manifests[path];
     manifest = load
       ? load().then(
-          (value) => ImageSchema.array().parse(value),
+          (value) => ShippedManifestSchema.parse(value),
           (error: unknown) => {
             loaded.delete(path);
             throw error;

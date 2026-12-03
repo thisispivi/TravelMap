@@ -16,6 +16,7 @@ from lib.config import build_media_dir, read_media_root
 from lib.env import get_env
 from lib.export import export_json
 from lib.image import TravelImage
+from lib.logging import resolve_logger
 from lib.paths import build_base_storage_path, setup_paths
 from lib.storage import upload_file
 from lib.video import TravelVideo
@@ -112,6 +113,24 @@ class UploaderTests(unittest.TestCase):
                     upload_file(self.args, str(self.photos), "001.png")
                 self.assertEqual(put.call_args.kwargs["timeout"], (10, 60))
                 self.assertFalse(put.call_args.kwargs["allow_redirects"])
+
+    def test_an_injected_logger_is_used_and_a_missing_one_falls_back(self) -> None:
+        """Callers that pass their own logger keep it; others get the module's logger."""
+        injected = logging.getLogger("injected")
+        self.assertIs(resolve_logger(injected, "lib.image"), injected)
+        self.assertIs(resolve_logger(None, "lib.image"), logging.getLogger("lib.image"))
+
+    def test_storage_urls_match_the_editor_uploader(self) -> None:
+        """Both uploaders write a file to the same Bunny URL; the editor's tests read these cases too."""
+        cases = json.loads((Path(__file__).parent / "fixtures" / "bunny-urls.json").read_text(encoding="utf-8"))
+        for case in cases:
+            with self.subTest(url=case["url"]), patch("lib.storage.requests.put") as put:
+                put.return_value.__enter__.return_value.status_code = 201
+                (self.photos / case["file"]).write_bytes(b"x")
+                args = {**self.args, "CDN_BASE_STORAGE_PATH": case["basePath"], "CDN_STORAGE_ZONE_REGION": case["region"],
+                        "city": case["city"], "country": case["country"]}
+                upload_file(args, str(self.photos), case["file"])
+                self.assertEqual(put.call_args.args[0], case["url"])
 
     def test_image_and_video_upload_failures_propagate(self) -> None:
         """Neither pipeline may publish metadata after a failed transfer."""

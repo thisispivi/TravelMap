@@ -17,7 +17,6 @@ Expected `args` keys (strings unless noted):
 - THUMBNAIL_MIN_SIZE, THUMBNAIL_MAX_SIZE, THUMBNAIL_RESOLUTION (ints in string form)
 """
 
-import logging
 import os
 import shutil
 from logging import Logger
@@ -26,6 +25,7 @@ from typing import Any, Mapping, Optional, Tuple, TypedDict
 
 from PIL import Image, ImageOps
 
+from lib.logging import resolve_logger
 from lib.storage import upload_file
 from lib.paths import (
     build_cdn_city_path,
@@ -64,11 +64,6 @@ class TravelImage:
         self.args = args
         self.city_folder_path = city_folder_path
         self.results_city_folder_path = results_city_folder_path
-
-    @staticmethod
-    def _get_logger(logger: Optional[Logger]) -> Logger:
-        """Return the provided logger, or a module-scoped default logger."""
-        return logger or logging.getLogger(__name__)
 
     @staticmethod
     def _file_size_kb(path: str) -> float:
@@ -114,7 +109,7 @@ class TravelImage:
         Returns:
             A tuple of (final file size in KB, final WEBP quality), or `None` on error.
         """
-        logger = TravelImage._get_logger(logger)
+        logger = resolve_logger(logger, __name__)
 
         try:
             image = ImageOps.exif_transpose(image)
@@ -160,7 +155,7 @@ class TravelImage:
         Used when the original is already below the minimum size threshold; we still
         must *encode* to WEBP (not copy bytes) so the output extension matches content.
         """
-        logger = TravelImage._get_logger(logger)
+        logger = resolve_logger(logger, __name__)
 
         try:
             image = ImageOps.exif_transpose(image)
@@ -191,7 +186,7 @@ class TravelImage:
         Encode WEBP at high quality for small inputs, otherwise target the size range.
         A failed encode must stop publication even if an older output still exists.
         """
-        logger = self._get_logger(logger)
+        logger = resolve_logger(logger, __name__)
         output_file = os.path.basename(output_path)
 
         if original_size_kb < min_size_kb:
@@ -244,7 +239,7 @@ class TravelImage:
         Returns:
             ImageInfo on success, otherwise `None` (and logs the error).
         """
-        logger = self._get_logger(logger)
+        logger = resolve_logger(logger, __name__)
 
         input_path = os.path.join(self.city_folder_path, self.filename)
         base_filename = os.path.splitext(self.filename)[0]
@@ -320,7 +315,7 @@ class TravelImage:
         Assumes `compress()` has already produced the output files in
         `results_city_folder_path`.
         """
-        logger = self._get_logger(logger)
+        logger = resolve_logger(logger, __name__)
         base_filename = os.path.splitext(self.filename)[0]
         for suffix in ("c.webp", "t.webp"):
             upload_file(self.args, self.results_city_folder_path, f"{base_filename}{suffix}")
@@ -328,7 +323,7 @@ class TravelImage:
 
     def copy_to_media(self, logger: Optional[Logger] = None) -> None:
         """Copy the derived compressed image and thumbnail into local media."""
-        logger = self._get_logger(logger)
+        logger = resolve_logger(logger, __name__)
         media_dir = str(self.args["media_dir"])
         base_filename = os.path.splitext(self.filename)[0]
         os.makedirs(media_dir, exist_ok=True)

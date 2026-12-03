@@ -75,6 +75,11 @@ logging.Logger.progress = progress
 logging.Logger.photo = photo
 
 
+def resolve_logger(logger, name):
+    """Return the injected logger, or the named module's default logger when none was passed."""
+    return logger or logging.getLogger(name)
+
+
 def get_custom_logger():
     """Return a configured root logger with the uploader formatter attached."""
     logger = logging.getLogger()

@@ -13,3 +13,5 @@ __pycache__
 *.zip
 *.rar
 *.heic
+# The cases both uploaders test against; not media.
+!fixtures/*.json

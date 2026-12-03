@@ -1,7 +1,7 @@
 {
   "name": "travel-map",
   "private": true,
-  "version": "1.4.3",
+  "version": "1.4.4",
   "type": "module",
   "homepage": "https://map.pivi.dev",
   "packageManager": "pnpm@12.21.0",
@@ -12,6 +12,7 @@
   "scripts": {
     "build": "tsc && vite build",
     "dev": "vite",
+    "dev:lan": "vite --host",
     "emblems": "node scripts/emblems.ts",
     "knip": "knip",
     "lint": "eslint . --report-unused-disable-directives --max-warnings=0",
