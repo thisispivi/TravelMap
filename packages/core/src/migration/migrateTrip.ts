@@ -256,7 +256,7 @@ export function migrateTrip(raw: unknown): MigratedTrip {
           seen.sDate.slice(0, 10),
         ),
       );
-      const date = [...dates].toSorted()[0]!;
+      const date = [...dates].toSorted()[0];
       if (dates.size > 1)
         notes.push(
           `A day trip from ${stay.cityId} spans ${[...dates].join(", ")}; filed it under ${date}.`,

@@ -61,7 +61,7 @@ export function MapShell(): ReactNode {
       navigation instanceof PerformanceNavigationTiming &&
       navigation.type === "reload";
     if (isInitialRoute && (isRefresh || mapOnly !== true))
-      navigate("/trips", { replace: true });
+      void navigate("/trips", { replace: true });
   }, [location, navigate]);
 
   const mapInteractionContextValue: MapInteractionContextValue = {

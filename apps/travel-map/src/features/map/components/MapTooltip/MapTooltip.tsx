@@ -119,7 +119,7 @@ export function MapTooltip({
             className="map-tooltip__photos"
             onClick={() => {
               onClose();
-              navigate(`/gallery/place/${encodeURIComponent(city.id)}`, {
+              void navigate(`/gallery/place/${encodeURIComponent(city.id)}`, {
                 state: { fromPath: location.pathname },
               });
             }}

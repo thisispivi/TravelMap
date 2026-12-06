@@ -59,7 +59,7 @@ async function prepareSlide(
 ): Promise<Slide | null> {
   for (let tried = 0; tried < order.length; tried++) {
     const position = (from + tried) % order.length;
-    const { section, index } = order[position]!;
+    const { section, index } = order[position];
     try {
       const photo = (await loadGallery(section.gallery))[index];
       if (!photo || photo.youtube) continue;
@@ -123,7 +123,7 @@ function KioskSlideshow({ settings }: KioskSlideshowProps): ReactNode {
       }
       setSlide(ready);
       next = prepareSlide(order, ready.position + 1);
-      timer = window.setTimeout(advance, photoMs);
+      timer = window.setTimeout(() => void advance(), photoMs);
     }
 
     void advance();

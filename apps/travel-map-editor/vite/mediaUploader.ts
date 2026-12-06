@@ -564,11 +564,11 @@ export function mediaUploader(repoRoot: string, dataRoot: string): Plugin {
            */
           const url = (name: string): string => `${root}/${folder}/${name}`;
           const image: Image = isVideo
-            ? { ...ratio, thumbnail: url(files[0]!.name), youtube: true }
+            ? { ...ratio, thumbnail: url(files[0].name), youtube: true }
             : {
                 ...ratio,
-                original: url(files[0]!.name),
-                thumbnail: url(files[1]!.name),
+                original: url(files[0].name),
+                thumbnail: url(files[1].name),
               };
           sendJson(response, 200, image);
         } catch (error) {

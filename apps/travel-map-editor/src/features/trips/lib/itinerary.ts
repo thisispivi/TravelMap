@@ -244,7 +244,7 @@ export function addPlaceTo(
       const kept = returns ? outing.legs.slice(0, -1) : outing.legs;
       const fromId = kept.at(-1)?.toId ?? stay.cityId;
       const leg = newLeg(fromId, toId, coordinates);
-      return { ...outing, legs: [...kept, leg, ...(returns ? [last!] : [])] };
+      return { ...outing, legs: [...kept, leg, ...(returns ? [last] : [])] };
     }),
   }));
 }
@@ -397,7 +397,7 @@ export function chainOrigins(
       ? step.cityId
       : currentCityId({ ...trip, steps: trip.steps.slice(0, at.index) });
   return legs.map((_leg, position) =>
-    position === 0 ? start : legs[position - 1]!.toId,
+    position === 0 ? start : legs[position - 1].toId,
   );
 }
 

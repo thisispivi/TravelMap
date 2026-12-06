@@ -128,7 +128,7 @@ export function AppNav({ responsive }: AppNavProps): ReactNode {
       return;
     }
     setIsPanelOpen(true);
-    navigate(tab.path);
+    void navigate(tab.path);
   };
 
   return (
@@ -143,13 +143,13 @@ export function AppNav({ responsive }: AppNavProps): ReactNode {
         label: t(`nav.${id}`),
       }))}
       logoLabel={t("goHome")}
-      onLogo={() => navigate("/", { state: { mapOnly: true } })}
+      onLogo={() => void navigate("/", { state: { mapOnly: true } })}
       onSelect={handleSelectTab}
       settings={{
         href: `#${SETTINGS_TAB.path}`,
         isActive: activeTab === "settings",
         label: t("nav.settings"),
-        onSelect: () => navigate(SETTINGS_TAB.path),
+        onSelect: () => void navigate(SETTINGS_TAB.path),
       }}
     />
   );

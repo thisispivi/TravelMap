@@ -1,4 +1,4 @@
-import { CityJson, SiteConfig, TripJson } from "@travelmap/core";
+import { CityJson, TripJson } from "@travelmap/core";
 import { describe, expect, it } from "vitest";
 
 import type { DataFile, DatasetSnapshot } from "@/data/store";
@@ -29,7 +29,7 @@ const dataset = {
     file,
   ),
   /* The grouping never reads the configuration, so an empty one stands in. */
-  config: file({} as SiteConfig),
+  config: file({}),
   photos: [],
   trips: [
     file<TripJson>({

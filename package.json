@@ -20,8 +20,6 @@
     "deploy:pages": "pnpm --filter travel-map deploy:pages"
   },
   "devDependencies": {
-    "@eslint/compat": "^2.1.1",
-    "@eslint/eslintrc": "^3.3.7",
     "@eslint/js": "^10.0.1",
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.74.0",

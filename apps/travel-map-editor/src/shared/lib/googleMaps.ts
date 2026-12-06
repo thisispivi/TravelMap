@@ -25,7 +25,7 @@ function parseName(input: string): string | undefined {
   const match = /\/place\/([^/@?]+)/.exec(input);
   if (!match) return undefined;
   try {
-    const name = decodeURIComponent(match[1]!).replace(/\+/g, " ").trim();
+    const name = decodeURIComponent(match[1]).replace(/\+/g, " ").trim();
     return name || undefined;
   } catch {
     return undefined;

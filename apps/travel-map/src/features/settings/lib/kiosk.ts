@@ -180,7 +180,7 @@ export function buildSlideOrder(
   /* Fisher–Yates: every order equally likely. */
   for (let last = positions.length - 1; last > 0; last--) {
     const pick = Math.floor(random() * (last + 1));
-    [positions[last], positions[pick]] = [positions[pick]!, positions[last]!];
+    [positions[last], positions[pick]] = [positions[pick], positions[last]];
   }
   return positions;
 }

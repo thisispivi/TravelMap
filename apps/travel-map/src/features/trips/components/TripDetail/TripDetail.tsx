@@ -89,7 +89,7 @@ export function TripDetail(): ReactNode {
             className="trip-detail__back"
             onClick={() => {
               setSelectedTrip(null);
-              navigate("/trips");
+              void navigate("/trips");
             }}
             type="button"
           >

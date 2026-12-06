@@ -32,13 +32,13 @@ describe("galleryPhotos", () => {
     };
 
     expect(
-      galleryPhotos([photos[0]!, unfinishedVideo], { count: 1, path: "p" }),
+      galleryPhotos([photos[0], unfinishedVideo], { count: 1, path: "p" }),
     ).toEqual([photos[0]]);
   });
 
   it("counts a shipped placeholder as a position in the visit's range", () => {
     expect(
-      galleryPhotos([photos[0]!, null, photos[2]!], {
+      galleryPhotos([photos[0], null, photos[2]], {
         count: 1,
         path: "p",
         range: { from: 2 },

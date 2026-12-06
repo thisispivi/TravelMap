@@ -47,7 +47,7 @@ export function JournalSwitcher({
         label={t("nav.journal")}
         onChange={(id) => {
           const page = JOURNAL_PAGES.find((candidate) => candidate.id === id);
-          if (page) navigate(page.path);
+          if (page) void navigate(page.path);
         }}
         options={JOURNAL_PAGES.map(({ id }) => ({
           label: t(`nav.${id}`),

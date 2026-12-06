@@ -75,7 +75,7 @@ const [trip] = buildWorld({
 }).trips;
 
 describe("buildItinerary", () => {
-  const items = buildItinerary(trip!);
+  const items = buildItinerary(trip);
 
   it("reads start, getting there, the stay, going home, and end", () => {
     expect(items.map((item) => item.kind)).toEqual([
@@ -127,7 +127,7 @@ describe("buildItinerary", () => {
 
 describe("totalsOf", () => {
   it("counts nights slept in a stay, not nights in transit", () => {
-    expect(totalsOf(trip!).nights).toBe(4);
+    expect(totalsOf(trip).nights).toBe(4);
   });
 });
 
