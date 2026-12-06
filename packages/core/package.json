@@ -10,11 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "exports": {
-    ".": "./src/index.ts",
-    "./classes/Ferry": "./src/classes/Ferry.ts",
-    "./classes/Flight": "./src/classes/Flight.ts",
-    "./classes/City": "./src/classes/City.ts",
-    "./typings/Travel": "./src/typings/Travel.ts"
+    ".": "./src/index.ts"
   },
   "dependencies": {
     "remeda": "^2.62.4",

@@ -1,4 +1,4 @@
-import { TravelType } from "@travelmap/core/typings/Travel";
+import { TravelType } from "@travelmap/core";
 import { describe, expect, it } from "vitest";
 
 import { getDonutSegments, getFlightTypeStats } from "./flightTypes";

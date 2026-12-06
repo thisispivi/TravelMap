@@ -1,5 +1,4 @@
-import { Flight } from "@travelmap/core";
-import { TravelType } from "@travelmap/core/typings/Travel";
+import { Flight, TravelType } from "@travelmap/core";
 
 /** What a flight type's segment is sized by. */
 export type FlightMeasure = "count" | "km";
