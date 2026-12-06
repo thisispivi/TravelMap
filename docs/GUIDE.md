@@ -257,7 +257,7 @@ The editor's **Settings** screen holds every global setting:
 | Lived cities                           | Places you have lived. Like layovers, these are kept out of visited places and statistics, as their own category |
 | Future cities                          | Places to show as planned even without a trip for them yet                                                       |
 | Media root                             | The path prefix written into new photo lists (default `/Travels`)                                                |
-| Map defaults                           | Starting zoom, centre, and marker sizes                                                                          |
+| Map defaults                           | Starting zoom and centre, and how close the map zooms on a chosen city                                           |
 | UNESCO sites                           | Site names for each country you have places in, shown in statistics                                              |
 
 ## 10. Fixing validation problems

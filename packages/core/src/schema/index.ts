@@ -1,3 +1,4 @@
+import { omit } from "remeda";
 import { z } from "zod";
 
 import { COUNTRIES } from "../countries/catalogue.ts";
@@ -56,19 +57,11 @@ export const CoordinatesSchema = z.tuple([
   finiteNumberSchema.min(-90).max(90),
 ]);
 
-/** Marker scale overrides accepted in city documents. */
-export const MarkerSizesSchema = z.strictObject({
-  defaultScale: finiteNumberSchema.positive(),
-  maxScale: finiteNumberSchema.positive(),
-  minScale: finiteNumberSchema.positive(),
-});
-
 /** Serializable city data authored in the forkable dataset. */
 export const CityJsonSchema = z.strictObject({
   backgroundImages: z.array(z.string().trim().min(1)).optional(),
   coordinates: CoordinatesSchema,
   countryId: idSchema,
-  customMarkerSizes: MarkerSizesSchema.optional(),
   id: idSchema,
   isLived: z.boolean().optional(),
   minMarkerScale: finiteNumberSchema.positive().optional(),
@@ -275,43 +268,54 @@ export const CompanySchema = z.strictObject({
   name: z.string().trim().min(1),
 });
 
-/** Fork-owned site, map, media, and classification settings. */
-export const SiteConfigSchema = z.strictObject({
-  companies: z.record(z.string().min(1), CompanySchema).optional(),
-  futureCityIds: z.array(idSchema).optional(),
-  homeCityId: idSchema.nullable().optional(),
-  /* Off unless set: only a site shown on a display needs the kiosk settings. */
-  kioskMode: z.boolean().optional(),
-  livedCityIds: z.array(idSchema).optional(),
-  locales: z.array(z.string().trim().min(1)).optional(),
-  map: z
-    .strictObject({
-      defaultCenter: CoordinatesSchema,
-      defaultMaxZoom: finiteNumberSchema.positive(),
-      defaultMinZoom: finiteNumberSchema.nonnegative(),
-      defaultZoom: finiteNumberSchema.nonnegative(),
-      hoveredCityZoom: finiteNumberSchema.positive(),
-      marker: MarkerSizesSchema,
-    })
-    .optional(),
-  media: z.strictObject({ root: z.string().trim().min(1) }).optional(),
-  /* The country whose passport the site's passport page is made in. */
-  nationality: CountryCodeSchema.optional(),
-  site: z
-    .strictObject({
-      author: z.string().optional(),
-      description: z.string().optional(),
-      domain: z.string().optional(),
-      keywords: z.array(z.string()).optional(),
-      name: z.string().trim().min(1).optional(),
-    })
-    .optional(),
-  trips: z
-    .strictObject({ groupByCitiesCutoffYear: finiteNumberSchema.int() })
-    .optional(),
-  /* World Heritage sites seen, listed under each country's code. */
-  unescoSites: z.record(CountryCodeSchema, z.array(z.string())).optional(),
+/*
+ * Settings the site once read and no longer does. Older configurations still
+ * carry them, so they are accepted and dropped: those files keep loading, and
+ * the editor's next save leaves them out.
+ */
+const retiredSetting = z.unknown().optional();
+
+/** The page metadata a fork gives its site. */
+export const SiteMetadataSchema = z.strictObject({
+  author: z.string().optional(),
+  description: z.string().optional(),
+  domain: z.string().optional(),
+  keywords: z.array(z.string()).optional(),
+  name: z.string().trim().min(1).optional(),
 });
+
+/** Fork-owned site, map, media, and classification settings. */
+export const SiteConfigSchema = z
+  .strictObject({
+    companies: z.record(z.string().min(1), CompanySchema).optional(),
+    futureCityIds: z.array(idSchema).optional(),
+    homeCityId: idSchema.nullable().optional(),
+    /* Off unless set: only a site shown on a display needs the kiosk settings. */
+    kioskMode: z.boolean().optional(),
+    livedCityIds: z.array(idSchema).optional(),
+    locales: z.array(z.string().trim().min(1)).optional(),
+    map: z
+      .strictObject({
+        defaultCenter: CoordinatesSchema,
+        defaultMaxZoom: retiredSetting,
+        defaultMinZoom: retiredSetting,
+        defaultZoom: finiteNumberSchema.nonnegative(),
+        hoveredCityZoom: finiteNumberSchema.positive(),
+        marker: retiredSetting,
+      })
+      .transform((map) =>
+        omit(map, ["defaultMaxZoom", "defaultMinZoom", "marker"]),
+      )
+      .optional(),
+    media: z.strictObject({ root: z.string().trim().min(1) }).optional(),
+    /* The country whose passport the site's passport page is made in. */
+    nationality: CountryCodeSchema.optional(),
+    site: SiteMetadataSchema.optional(),
+    trips: retiredSetting,
+    /* World Heritage sites seen, listed under each country's code. */
+    unescoSites: z.record(CountryCodeSchema, z.array(z.string())).optional(),
+  })
+  .transform((config) => omit(config, ["trips"]));
 
 /*
  * A photo manifest reduced to what the world graph needs: one character per
@@ -377,9 +381,6 @@ export type PublishedImage = Image & { original: string };
 export function hasSource(image: Image): image is PublishedImage {
   return (image.original ?? "") !== "";
 }
-
-/** Min, max, and default map marker scales. */
-export type MarkerSizes = z.infer<typeof MarkerSizesSchema>;
 
 /** Transport modes supported by authored itinerary legs. */
 export type TransportMode = z.infer<typeof TransportModeSchema>;

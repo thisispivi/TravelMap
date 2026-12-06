@@ -1,6 +1,7 @@
 import type { Plugin } from "vite";
+import { z } from "zod";
 
-import { SiteConfigSchema } from "../../../packages/core/src/schema/index.ts";
+import { SiteMetadataSchema } from "../../../packages/core/src/schema/index.ts";
 
 /**
  * Encodes metadata for both HTML text and quoted attribute contexts.
@@ -22,8 +23,8 @@ function escapeHtml(value: string): string {
  * @returns {Plugin} Vite HTML and bundle asset plugin
  */
 export function siteBranding(config: unknown): Plugin {
-  const configuredSite = SiteConfigSchema.pick({ site: true })
-    .loose()
+  const configuredSite = z
+    .looseObject({ site: SiteMetadataSchema.optional() })
     .parse(config).site;
   const site = {
     name: "Travel Map",
