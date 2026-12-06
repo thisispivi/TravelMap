@@ -278,6 +278,7 @@
     "recoveryFound": "Trovate modifiche non salvate del {{at}} in questo browser.",
     "restore": "Ripristina",
     "discard": "Scarta",
+    "draftBackupFailed": "Questo browser non può conservare una copia delle modifiche non salvate. Le modifiche vengono comunque salvate su disco.",
     "summary": "{{places}} posti, {{nights}} notti",
     "more": "Altre azioni",
     "noIssues": "Nessun problema",

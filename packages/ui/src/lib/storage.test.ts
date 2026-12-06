@@ -3,7 +3,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   createStoredChoice,
   getWithExpiry,
+  readStoredJson,
   readStoredString,
+  removeStoredItem,
   setWithExpiry,
   writeStoredString,
 } from "./storage";
@@ -81,7 +83,21 @@ describe("plain string storage", () => {
     vi.stubGlobal("localStorage", { getItem: blocked, setItem: blocked });
 
     expect(readStoredString("design")).toBeNull();
-    expect(() => writeStoredString("design", "phosphor")).not.toThrow();
+    expect(writeStoredString("design", "phosphor")).toBe(false);
+    expect(readStoredJson("design")).toBeUndefined();
+    expect(() => removeStoredItem("design")).not.toThrow();
+    expect(() => setWithExpiry("flag", true, 1_000)).not.toThrow();
+    expect(getWithExpiry("flag")).toBeNull();
+  });
+
+  it("reads stored JSON, and text that is not JSON as nothing", () => {
+    entries.clear();
+    vi.stubGlobal("localStorage", localStorageStub);
+    writeStoredString("kiosk", '{"wasEnabled":true}');
+    writeStoredString("broken", "{not json");
+
+    expect(readStoredJson("kiosk")).toEqual({ wasEnabled: true });
+    expect(readStoredJson("broken")).toBeUndefined();
   });
 
   it("reads back what it wrote", () => {
