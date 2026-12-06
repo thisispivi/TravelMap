@@ -1,6 +1,12 @@
 import "./useAnchoredMenu.scss";
 
-import { RefObject, useEffect, useLayoutEffect, useState } from "react";
+import {
+  CSSProperties,
+  RefObject,
+  useEffect,
+  useLayoutEffect,
+  useState,
+} from "react";
 
 import { fitVertically } from "../lib/anchor";
 import { remToPx } from "../lib/rem";
@@ -19,6 +25,23 @@ export interface MenuPosition {
   placement: "top" | "bottom";
   top: number;
   width: number;
+}
+
+/**
+ * Turns a menu position into the fixed-position style that draws it, opening
+ * upwards from its bottom edge when the menu sits above the anchor.
+ * @param {MenuPosition} position - Where the menu goes
+ * @returns {CSSProperties} The menu's inline style
+ */
+export function anchoredMenuStyle(position: MenuPosition): CSSProperties {
+  const isAbove = position.placement === "top";
+  return {
+    bottom: isAbove ? window.innerHeight - position.top : undefined,
+    left: position.left,
+    maxHeight: position.maxHeight,
+    top: isAbove ? undefined : position.top,
+    width: position.width,
+  };
 }
 
 /**

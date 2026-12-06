@@ -124,3 +124,31 @@
     }
   }
 }
+
+/* The pill that leads back from an editor screen to the list it came from. */
+@mixin back-link() {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: v.$space1;
+  padding: 0.25rem v.$space2 0.25rem 0.25rem;
+  border-radius: v.$radiusPill;
+  color: v.$ink2;
+  font-size: v.$bodySm;
+  font-weight: 650;
+  text-decoration: none;
+
+  svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  @include hover() {
+    background: v.$cardSunken;
+    color: v.$ink;
+  }
+
+  &:focus-visible {
+    @include focus-ring();
+  }
+}

@@ -1,7 +1,10 @@
 import "./DatePicker.scss";
 
 import { Button } from "@travelmap/ui/components/Button/Button";
-import { useAnchoredMenu } from "@travelmap/ui/hooks/useAnchoredMenu";
+import {
+  anchoredMenuStyle,
+  useAnchoredMenu,
+} from "@travelmap/ui/hooks/useAnchoredMenu";
 import { useLanguage } from "@travelmap/ui/hooks/useLanguage";
 import { classNames } from "@travelmap/ui/lib/classNames";
 import { menuVariants } from "@travelmap/ui/lib/motion";
@@ -496,16 +499,7 @@ export function DatePicker({
                 exit="exit"
                 initial="initial"
                 ref={panelRef}
-                style={{
-                  maxHeight: position.maxHeight,
-                  left: position.left,
-                  top: position.placement === "top" ? undefined : position.top,
-                  bottom:
-                    position.placement === "top"
-                      ? window.innerHeight - position.top
-                      : undefined,
-                  width: position.width,
-                }}
+                style={anchoredMenuStyle(position)}
                 variants={menuVariants}
               >
                 <Calendar
