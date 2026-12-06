@@ -202,8 +202,11 @@ export function Workspace({ file }: WorkspaceProps): ReactNode {
       await deleteDocument(file.path);
       showToast(t("toast.tripDeleted"));
       await navigate("/");
-    } catch {
-      showToast(t("editorForm.deleteError"), "error");
+    } catch (error) {
+      showToast(
+        error instanceof Error ? error.message : t("editorForm.deleteError"),
+        "error",
+      );
     }
   }
 

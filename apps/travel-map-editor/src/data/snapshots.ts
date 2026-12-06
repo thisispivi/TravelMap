@@ -48,9 +48,6 @@ function snapshotName(createdAt: string, reason: string): string {
 
 /**
  * Writes a snapshot of the current dataset beside the repository.
- * Failure is deliberately swallowed by the automatic callers below: a backup
- * that cannot be written must not stop the author from working, but one that
- * silently replaced their content would be worse than none.
  * @param {string} reason - Why the snapshot is being taken
  * @returns {Promise<string>} The stored snapshot name
  */
@@ -70,16 +67,19 @@ export async function takeSnapshot(reason: string): Promise<string> {
 }
 
 /**
- * Takes a snapshot before something irreversible, without letting a backup
- * failure block the action the author asked for.
+ * Takes a snapshot before something irreversible. When the snapshot cannot be
+ * written it throws instead, so the change never runs without a backup; the
+ * caller shows the message and the original failure stays in `cause`.
  * @param {string} reason - Why the snapshot is being taken
- * @returns {Promise<void>} Completion once the attempt finishes
+ * @returns {Promise<void>} Completion once the snapshot is stored
  */
 export async function snapshotBeforeChange(reason: string): Promise<void> {
   try {
     await takeSnapshot(reason);
   } catch (error) {
-    console.warn("Could not write a snapshot before this change.", error);
+    throw new Error("Could not save a backup first, so nothing was changed.", {
+      cause: error,
+    });
   }
 }
 
