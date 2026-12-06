@@ -1,13 +1,18 @@
 import "./Combobox.scss";
 
 import {
+  anchoredMenuStyle,
   MenuPosition,
   useAnchoredMenu,
 } from "@travelmap/ui/hooks/useAnchoredMenu";
 import { useLanguage } from "@travelmap/ui/hooks/useLanguage";
 import { classNames } from "@travelmap/ui/lib/classNames";
 import { menuVariants } from "@travelmap/ui/lib/motion";
-import { useCombobox, useMultipleSelection } from "downshift";
+import {
+  useCombobox,
+  UseComboboxPropGetters,
+  useMultipleSelection,
+} from "downshift";
 import { domAnimation, LazyMotion, m } from "framer-motion";
 import Fuse, { IFuseOptions } from "fuse.js";
 import { ReactNode, useRef, useState } from "react";
@@ -125,20 +130,27 @@ interface OptionRowProps {
  * can clip it or draw over it.
  * @component
  * @param {ComboboxMenuProps} props
- * @param {ReactNode} props.children - The option items
  * @param {Element} props.container - Portal host in the same top layer as the control
+ * @param {UseComboboxPropGetters<ComboboxOption>["getItemProps"]} props.getItemProps - Downshift's item props
+ * @param {number} props.highlightedIndex - The option the keyboard is on
  * @param {boolean} props.isOpen - Whether the menu is shown
- * @param {MenuPosition | null} props.position - Where to draw the menu
  * @param {object} props.menuProps - Downshift's menu props
+ * @param {ComboboxOption[]} props.options - The options that match the input
+ * @param {MenuPosition | null} props.position - Where to draw the menu
+ * @param {string} [props.selectedValue] - The chosen value, marked in the list
  * @returns {ReactNode} The portalled menu
  */
 function ComboboxMenu({
-  children,
   container,
+  getItemProps,
+  highlightedIndex,
   isOpen,
   menuProps,
+  options,
   position,
+  selectedValue,
 }: ComboboxMenuProps): ReactNode {
+  const { t } = useLanguage(["editor"]);
   const isShown = isOpen && position !== null;
   return createPortal(
     <LazyMotion features={domAnimation}>
@@ -151,24 +163,31 @@ function ComboboxMenu({
           !isShown && "combobox__menu--hidden",
         )}
         initial="initial"
-        style={
-          position
-            ? {
-                left: position.left,
-                maxHeight: position.maxHeight,
-                top: position.placement === "top" ? undefined : position.top,
-                bottom:
-                  position.placement === "top"
-                    ? window.innerHeight - position.top
-                    : undefined,
-                width: position.width,
-              }
-            : undefined
-        }
+        style={position ? anchoredMenuStyle(position) : undefined}
         variants={menuVariants}
         {...menuProps}
       >
-        {isShown ? children : null}
+        {isShown ? (
+          <>
+            {options.map((option, index) => (
+              <li
+                className={classNames(
+                  "combobox__option",
+                  highlightedIndex === index && "combobox__option--highlighted",
+                  option.value === selectedValue &&
+                    "combobox__option--selected",
+                )}
+                key={option.value}
+                {...getItemProps({ index, item: option })}
+              >
+                <OptionRow option={option} />
+              </li>
+            ))}
+            {options.length === 0 ? (
+              <li className="combobox__empty">{t("combobox.noMatches")}</li>
+            ) : null}
+          </>
+        ) : null}
       </m.ul>
     </LazyMotion>,
     container,
@@ -177,18 +196,24 @@ function ComboboxMenu({
 
 /**
  * Props for ComboboxMenu.
- * @property {ReactNode} children - The option items
  * @property {Element} container - Portal host in the control's top layer
+ * @property {UseComboboxPropGetters<ComboboxOption>["getItemProps"]} getItemProps - Downshift's item props
+ * @property {number} highlightedIndex - The option the keyboard is on
  * @property {boolean} isOpen - Whether the menu is shown
  * @property {object} menuProps - Downshift's menu props
+ * @property {ComboboxOption[]} options - The options that match the input
  * @property {MenuPosition | null} position - Where to draw the menu
+ * @property {string} [selectedValue] - The chosen value, marked in the list
  */
 interface ComboboxMenuProps {
-  children: ReactNode;
   container: Element;
+  getItemProps: UseComboboxPropGetters<ComboboxOption>["getItemProps"];
+  highlightedIndex: number;
   isOpen: boolean;
   menuProps: Record<string, unknown>;
+  options: ComboboxOption[];
   position: MenuPosition | null;
+  selectedValue?: string;
 }
 
 /**
@@ -292,27 +317,14 @@ export function Combobox({
       </div>
       <ComboboxMenu
         container={container}
+        getItemProps={getItemProps}
+        highlightedIndex={highlightedIndex}
         isOpen={isOpen}
         menuProps={getMenuProps()}
+        options={visible}
         position={position}
-      >
-        {visible.map((option, index) => (
-          <li
-            className={classNames(
-              "combobox__option",
-              highlightedIndex === index && "combobox__option--highlighted",
-              option.value === value && "combobox__option--selected",
-            )}
-            key={option.value}
-            {...getItemProps({ index, item: option })}
-          >
-            <OptionRow option={option} />
-          </li>
-        ))}
-        {visible.length === 0 ? (
-          <li className="combobox__empty">{t("combobox.noMatches")}</li>
-        ) : null}
-      </ComboboxMenu>
+        selectedValue={value}
+      />
       {hint ? <span className="editor-field__hint">{hint}</span> : null}
     </div>
   );
@@ -455,26 +467,13 @@ export function MultiCombobox({
       </div>
       <ComboboxMenu
         container={container}
+        getItemProps={getItemProps}
+        highlightedIndex={highlightedIndex}
         isOpen={isOpen}
         menuProps={getMenuProps()}
+        options={visible}
         position={position}
-      >
-        {visible.map((option, index) => (
-          <li
-            className={classNames(
-              "combobox__option",
-              highlightedIndex === index && "combobox__option--highlighted",
-            )}
-            key={option.value}
-            {...getItemProps({ index, item: option })}
-          >
-            <OptionRow option={option} />
-          </li>
-        ))}
-        {visible.length === 0 ? (
-          <li className="combobox__empty">{t("combobox.noMatches")}</li>
-        ) : null}
-      </ComboboxMenu>
+      />
       {hint ? <span className="editor-field__hint">{hint}</span> : null}
     </div>
   );

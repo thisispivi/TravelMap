@@ -1,6 +1,9 @@
 import "./WorldCitySearch.scss";
 
-import { useAnchoredMenu } from "@travelmap/ui/hooks/useAnchoredMenu";
+import {
+  anchoredMenuStyle,
+  useAnchoredMenu,
+} from "@travelmap/ui/hooks/useAnchoredMenu";
 import { useLanguage } from "@travelmap/ui/hooks/useLanguage";
 import { classNames } from "@travelmap/ui/lib/classNames";
 import { flagUrl } from "@travelmap/ui/lib/flags";
@@ -123,21 +126,7 @@ export function WorldCitySearch({
               !(isOpen && position) && "combobox__menu--hidden",
             )}
             initial="initial"
-            style={
-              position
-                ? {
-                    left: position.left,
-                    maxHeight: position.maxHeight,
-                    top:
-                      position.placement === "top" ? undefined : position.top,
-                    bottom:
-                      position.placement === "top"
-                        ? window.innerHeight - position.top
-                        : undefined,
-                    width: position.width,
-                  }
-                : undefined
-            }
+            style={position ? anchoredMenuStyle(position) : undefined}
             variants={menuVariants}
             {...getMenuProps()}
           >
