@@ -278,6 +278,7 @@
     "recoveryFound": "Unsaved changes from {{at}} were found in this browser.",
     "restore": "Restore",
     "discard": "Discard",
+    "draftBackupFailed": "This browser cannot keep a backup of unsaved changes. Changes still save to disk.",
     "summary": "{{places}} places, {{nights}} nights",
     "more": "More actions",
     "noIssues": "No problems",

@@ -1,10 +1,17 @@
 import { Issue, TripJson, TripJsonSchema, validateTrip } from "@travelmap/core";
-import { useEffect, useState } from "react";
+import { useLanguage } from "@travelmap/ui/hooks/useLanguage";
+import {
+  readStoredJson,
+  removeStoredItem,
+  writeStoredString,
+} from "@travelmap/ui/lib/storage";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
 import { z } from "zod";
 
 import { photoCounts } from "@/data/dataset";
 import { DataFile, saveDocument } from "@/data/store";
+import { useToast } from "@/shared/components/Toast/Toast";
 import { useAutosave } from "@/shared/hooks/useAutosave";
 import { useDataset } from "@/shared/hooks/useDataset";
 import { isSameJson } from "@/shared/lib/jsonEquality";
@@ -67,27 +74,14 @@ const RECOVERY_PREFIX = "travelmap-editor:draft:";
  * @returns {RecoveredDraft | null} The draft, when it differs from disk
  */
 function readRecovered(path: string, onDisk: TripJson): RecoveredDraft | null {
-  const raw = localStorage.getItem(`${RECOVERY_PREFIX}${path}`);
-  if (!raw) return null;
+  const stored = readStoredJson(`${RECOVERY_PREFIX}${path}`);
+  if (stored === undefined) return null;
 
-  const draft = RecoveredDraftSchema.safeParse(safeJsonParse(raw));
+  const draft = RecoveredDraftSchema.safeParse(stored);
   /* A corrupt or outdated draft must never stop the editor from opening. */
   if (!draft.success) return null;
   if (isSameJson(draft.data.value, onDisk)) return null;
   return draft.data;
-}
-
-/**
- * Parses stored JSON without throwing, so an unreadable draft reads as absent.
- * @param {string} raw - The stored text
- * @returns {unknown} The parsed value, or undefined when the text is not JSON
- */
-function safeJsonParse(raw: string): unknown {
-  try {
-    return JSON.parse(raw);
-  } catch {
-    return undefined;
-  }
 }
 
 /**
@@ -132,6 +126,9 @@ export function useTripWorkspace(
   onSaved?: () => void,
 ): UseTripWorkspaceReturn {
   const dataset = useDataset();
+  const { t } = useLanguage(["editor"]);
+  const { showToast } = useToast();
+  const hasWarnedBackup = useRef(false);
   const [searchParams, setSearchParams] = useSearchParams();
   const [history, setHistory] = useState(() => createHistory(file.value));
   const [recovered, setRecovered] = useState(() =>
@@ -158,14 +155,19 @@ export function useTripWorkspace(
 
   useEffect(() => {
     if (!isDirty) {
-      localStorage.removeItem(`${RECOVERY_PREFIX}${file.path}`);
+      removeStoredItem(`${RECOVERY_PREFIX}${file.path}`);
       return;
     }
-    localStorage.setItem(
+    const isBackedUp = writeStoredString(
       `${RECOVERY_PREFIX}${file.path}`,
       JSON.stringify({ savedAt: new Date().toISOString(), value: trip }),
     );
-  }, [file.path, isDirty, trip]);
+    /* Autosave still runs; only the copy that survives a crashed tab is lost. */
+    if (!isBackedUp && !hasWarnedBackup.current) {
+      hasWarnedBackup.current = true;
+      showToast(t("workspace.draftBackupFailed"), "error");
+    }
+  }, [file.path, isDirty, showToast, t, trip]);
 
   /**
    * Records an edit and, unless it merges, gives it its own undo step.
@@ -209,7 +211,7 @@ export function useTripWorkspace(
    * @returns {void}
    */
   function discardRecovered(): void {
-    localStorage.removeItem(`${RECOVERY_PREFIX}${file.path}`);
+    removeStoredItem(`${RECOVERY_PREFIX}${file.path}`);
     setRecovered(null);
   }
 

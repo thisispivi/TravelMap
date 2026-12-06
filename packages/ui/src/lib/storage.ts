@@ -18,10 +18,7 @@ const StoredEntrySchema = z.object({
  * @returns {void}
  */
 export function setWithExpiry(key: string, value: unknown, ttl: number): void {
-  localStorage.setItem(
-    key,
-    JSON.stringify({ expiry: Date.now() + ttl, value }),
-  );
+  writeStoredString(key, JSON.stringify({ expiry: Date.now() + ttl, value }));
 }
 
 /**
@@ -31,23 +28,25 @@ export function setWithExpiry(key: string, value: unknown, ttl: number): void {
  * @returns {unknown} The stored value, or null when missing, unreadable, or expired
  */
 export function getWithExpiry(key: string): unknown {
-  const stored = localStorage.getItem(key);
-  if (stored === null) return null;
+  if (readStoredString(key) === null) return null;
 
-  const entry = StoredEntrySchema.safeParse(safeJsonParse(stored));
+  const entry = StoredEntrySchema.safeParse(readStoredJson(key));
   if (!entry.success || Date.now() > entry.data.expiry) {
-    localStorage.removeItem(key);
+    removeStoredItem(key);
     return null;
   }
   return entry.data.value;
 }
 
 /**
- * Parses JSON without throwing, so an unreadable entry is treated as absent.
- * @param {string} text - The raw stored text
- * @returns {unknown} The parsed value, or undefined when the text is not JSON
+ * Reads an entry as JSON, still untrusted: the caller parses it with its own
+ * schema. Missing, blocked, and malformed entries all read as absent.
+ * @param {string} key - The key of the item to retrieve
+ * @returns {unknown} The parsed value, or undefined when there is none
  */
-function safeJsonParse(text: string): unknown {
+export function readStoredJson(key: string): unknown {
+  const text = readStoredString(key);
+  if (text === null) return undefined;
   try {
     return JSON.parse(text);
   } catch {
@@ -70,16 +69,33 @@ export function readStoredString(key: string): string | null {
 }
 
 /**
- * Remembers a plain string entry when the browser allows it.
+ * Remembers a plain string entry when the browser allows it. A full or blocked
+ * storage is reported rather than thrown, so a caller that must not lose data
+ * can tell the user.
  * @param {string} key - The key under which the value is stored
  * @param {string} value - The value to be stored
- * @returns {void}
+ * @returns {boolean} Whether the entry was stored
  */
-export function writeStoredString(key: string, value: string): void {
+export function writeStoredString(key: string, value: string): boolean {
   try {
     localStorage.setItem(key, value);
+    return true;
   } catch {
-    /* Blocked storage only costs remembering the choice on the next visit. */
+    return false;
+  }
+}
+
+/**
+ * Forgets an entry when the browser allows it; blocked storage holds nothing
+ * to forget.
+ * @param {string} key - The key of the item to remove
+ * @returns {void}
+ */
+export function removeStoredItem(key: string): void {
+  try {
+    localStorage.removeItem(key);
+  } catch {
+    /* Blocked storage cannot hold the entry, so there is nothing to remove. */
   }
 }
 

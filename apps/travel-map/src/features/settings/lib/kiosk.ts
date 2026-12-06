@@ -1,4 +1,4 @@
-import { readStoredString, writeStoredString } from "@travelmap/ui/lib/storage";
+import { readStoredJson, writeStoredString } from "@travelmap/ui/lib/storage";
 import { z } from "zod";
 
 import { AlbumSection, tripAlbums } from "@/data/albums";
@@ -50,12 +50,7 @@ const STORAGE_KEY = "kiosk";
  * @returns {KioskSettings} The preferences
  */
 function readSettings(): KioskSettings {
-  let stored: unknown = {};
-  try {
-    stored = JSON.parse(readStoredString(STORAGE_KEY) ?? "{}");
-  } catch {
-    /* Text that is not JSON reads as nothing remembered. */
-  }
+  const stored = readStoredJson(STORAGE_KEY);
   return KioskSettingsSchema.parse(
     typeof stored === "object" && stored !== null ? stored : {},
   );
