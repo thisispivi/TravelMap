@@ -3,11 +3,8 @@ import type { SiteConfig } from "@travelmap/core";
 /** Complete map defaults used when an older config omits the map section. */
 const DEFAULT_MAP_SETTINGS: NonNullable<SiteConfig["map"]> = {
   defaultCenter: [0, 20],
-  defaultMaxZoom: 150,
-  defaultMinZoom: 1,
   defaultZoom: 2,
   hoveredCityZoom: 100,
-  marker: { defaultScale: 0.15, maxScale: 0.2, minScale: 0.05 },
 };
 
 /*
@@ -23,7 +20,6 @@ export const DEFAULT_CONFIG: SiteConfig = {
   map: DEFAULT_MAP_SETTINGS,
   media: { root: "/Travels" },
   site: { name: "Travel Map" },
-  trips: { groupByCitiesCutoffYear: new Date().getFullYear() },
   unescoSites: {},
 };
 
@@ -36,9 +32,5 @@ export const DEFAULT_CONFIG: SiteConfig = {
 export function resolveMapSettings(
   map: SiteConfig["map"],
 ): NonNullable<SiteConfig["map"]> {
-  return {
-    ...DEFAULT_MAP_SETTINGS,
-    ...map,
-    marker: { ...DEFAULT_MAP_SETTINGS.marker, ...map?.marker },
-  };
+  return map ?? DEFAULT_MAP_SETTINGS;
 }

@@ -87,6 +87,24 @@ describe("authored data schemas", () => {
     ).toBe(false);
   });
 
+  it("reads an older configuration and drops the settings the site no longer uses", () => {
+    expect(
+      SiteConfigSchema.parse({
+        map: {
+          defaultCenter: [0, 20],
+          defaultMaxZoom: 150,
+          defaultMinZoom: 1,
+          defaultZoom: 2,
+          hoveredCityZoom: 100,
+          marker: { defaultScale: 0.15, maxScale: 0.2, minScale: 0.05 },
+        },
+        trips: { groupByCitiesCutoffYear: 2022 },
+      }),
+    ).toEqual({
+      map: { defaultCenter: [0, 20], defaultZoom: 2, hoveredCityZoom: 100 },
+    });
+  });
+
   it("rejects unexpected site configuration keys", () => {
     expect(
       SiteConfigSchema.safeParse({

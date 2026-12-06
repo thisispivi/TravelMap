@@ -92,15 +92,22 @@ async function pruneEmptyDirectories(
 
 /**
  * Reports whether the file on disk still holds what the editor last read.
- * Compares parsed values rather than raw text so a hand-formatted file is not
- * mistaken for a conflict. This is the guard that stops a browser tab holding a
- * stale draft from silently overwriting a change made outside it — including
- * one made by another tab of the editor itself.
+ * The editor's baseline is the document as its schema parsed it, so the file
+ * is parsed the same way before comparing: a hand-formatted file, or one that
+ * still carries a retired setting, is not mistaken for a conflict. This is the
+ * guard that stops a browser tab holding a stale draft from silently
+ * overwriting a change made outside it — including one made by another tab of
+ * the editor itself.
  * @param {string} path - Absolute JSON file path
+ * @param {string} documentPath - Dataset-relative path that selects the schema
  * @param {unknown} base - What the editor believes is currently on disk
  * @returns {Promise<boolean>} Whether the write may proceed
  */
-async function isUnchanged(path: string, base: unknown): Promise<boolean> {
+async function isUnchanged(
+  path: string,
+  documentPath: string,
+  base: unknown,
+): Promise<boolean> {
   let existing: string;
   try {
     existing = await readFile(path, "utf8");
@@ -109,11 +116,17 @@ async function isUnchanged(path: string, base: unknown): Promise<boolean> {
       return base === null;
     throw error;
   }
+  let value: unknown;
   try {
-    return isDeepStrictEqual(JSON.parse(existing), base);
+    value = JSON.parse(existing);
   } catch {
     return false;
   }
+  const document = DatasetDocumentSchema.safeParse({
+    path: documentPath,
+    value,
+  });
+  return document.success && isDeepStrictEqual(document.data.value, base);
 }
 
 /**
@@ -170,7 +183,7 @@ export function dataWriter(dataRoot: string): Plugin {
             const path = await resolveOwnedPath(dataRoot, payload.path);
             if (
               payload.base !== undefined &&
-              !(await isUnchanged(path, payload.base))
+              !(await isUnchanged(path, payload.path, payload.base))
             ) {
               sendJson(response, 409, {
                 error:

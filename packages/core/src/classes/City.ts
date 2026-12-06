@@ -1,4 +1,3 @@
-import { MarkerSizes } from "../schema";
 import { localize } from "../typings/Localized";
 import { mediaUrl } from "../world/media";
 import { Country } from "./Country";
@@ -8,7 +7,6 @@ import { Country } from "./Country";
  * @property {string[]} [backgroundImgSources] - Background images shown for the city
  * @property {[number, number]} coordinates - Longitude and latitude
  * @property {Country} country - The country containing the city
- * @property {MarkerSizes} [customMarkerSizes] - Custom map marker dimensions
  * @property {boolean} [isLived] - Whether the city is a former home
  * @property {string} [id] - The stable city identifier used in URLs and references
  * @property {number} [minMarkerScale] - The minimum visible marker scale
@@ -21,7 +19,6 @@ interface CityInterface {
   backgroundImgSources?: string[];
   coordinates: [number, number];
   country: Country;
-  customMarkerSizes?: MarkerSizes;
   isLived?: boolean;
   id?: string;
   minMarkerScale?: number;
@@ -38,7 +35,6 @@ interface CityInterface {
  * @param {string[]} [cityData.backgroundImgSources] - The background image source of the city
  * @param {[number, number]} cityData.coordinates - The city coordinates as longitude and latitude
  * @param {Country} cityData.country - The country of the city
- * @param {MarkerSizes} [cityData.customMarkerSizes] - The custom marker sizes of the city
  * @param {boolean} [cityData.isLived] - If the city is lived
  * @param {string} [cityData.id] - The stable city identifier
  * @param {number} [cityData.minMarkerScale] - The minimum scale of the city marker
@@ -50,7 +46,6 @@ interface CityInterface {
 export class City implements CityInterface {
   backgroundImgSources: string[];
   coordinates: [number, number];
-  customMarkerSizes?: MarkerSizes | undefined;
   country: Country;
   id: string;
   isLived?: boolean | undefined;
@@ -67,7 +62,6 @@ export class City implements CityInterface {
    */
   constructor(cityData: CityInterface) {
     this.coordinates = cityData.coordinates;
-    this.customMarkerSizes = cityData.customMarkerSizes;
     this.country = cityData.country;
     this.id = cityData.id ?? cityData.name;
     this.isLived = cityData.isLived;

@@ -26,8 +26,6 @@ import { BackupPanel } from "../BackupPanel/BackupPanel";
 
 const MAP_ZOOM_FIELDS = [
   ["defaultZoom", "configScreen.defaultZoom"],
-  ["defaultMinZoom", "configScreen.minimumZoom"],
-  ["defaultMaxZoom", "configScreen.maximumZoom"],
   ["hoveredCityZoom", "configScreen.hoveredCityZoom"],
 ] as const;
 
@@ -297,24 +295,6 @@ export function SettingsScreen({ file }: SettingsScreenProps): ReactNode {
             />
           ))}
         </div>
-      </section>
-      <section className="editor-panel">
-        <h2 className="editor-panel__legend">
-          {t("configScreen.tripDisplay")}
-        </h2>
-        <NumberField
-          label={t("configScreen.groupByCitiesCutoffYear")}
-          onChange={(groupByCitiesCutoffYear) =>
-            setValue({
-              ...value,
-              trips: {
-                groupByCitiesCutoffYear:
-                  groupByCitiesCutoffYear ?? new Date().getFullYear(),
-              },
-            })
-          }
-          value={value.trips?.groupByCitiesCutoffYear}
-        />
       </section>
       <section className="editor-panel">
         <h2 className="editor-panel__legend">{t("configScreen.mediaPaths")}</h2>

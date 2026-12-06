@@ -114,6 +114,26 @@ describe("local editor endpoints", () => {
     ).toBe(409);
   });
 
+  it("saves over a file that still carries retired settings, leaving them out", async () => {
+    const path = join(root, "site.config.json");
+    await writeFile(
+      path,
+      JSON.stringify({
+        site: { name: "Map" },
+        trips: { groupByCitiesCutoffYear: 2022 },
+      }),
+    );
+    const response = await post("/__data/write", {
+      path: "site.config.json",
+      base: { site: { name: "Map" } },
+      value: { site: { name: "Renamed" } },
+    });
+    expect(response.status).toBe(200);
+    expect(JSON.parse(await readFile(path, "utf8"))).toEqual({
+      site: { name: "Renamed" },
+    });
+  });
+
   it("compares JSON values independently of property order", async () => {
     await writeFile(
       join(root, "site.config.json"),
