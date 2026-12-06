@@ -34,7 +34,8 @@ data/                    the author's dataset (git-ignored in a fork)
   another feature; shared code moves down. Lint enforces the direction.
 - One component per folder with its stylesheet (`Marker/Marker.tsx`,
   `Marker/Marker.scss`). A companion module is `<Owner>.<role>.ts(x)`
-  (`StatsPage.parts.tsx`). No barrels, no `utils.ts`/`helpers.ts`/`types.ts`.
+  (`StatsPage.parts.tsx`). No barrels, no `utils.ts`/`helpers.ts`/`types.ts`;
+  a package's one entry point (`packages/core/src/index.ts`) is the exception.
 - Routing is a persistent map shell: side panels are routes with
   `element: null` read by `useAppLocation`; full pages are lazy route elements.
 
@@ -47,8 +48,11 @@ data/                    the author's dataset (git-ignored in a fork)
   (`data/photos.ts`), route params, router history state, `localStorage`,
   environment values (`shared/lib/env.ts`), and every editor middleware
   request. Infer types from schemas; never `as` external data.
-- Object schemas are strict. Accept states the data is really in (a video
-  waiting for its YouTube id), reject what cannot happen.
+- Object schemas are strict (`z.strictObject`). Accept states the data is
+  really in (a video waiting for its YouTube id), reject what cannot happen.
+  Only boundaries that legitimately carry extra keys use `z.object`: the
+  environment, `localStorage`, router history state, route params and query
+  strings.
 - Malformed configuration stops the build or dev server, naming the variable.
 - Validation is not authorization: editor write endpoints also check the
   request is loopback with a same-origin `Origin`, and that the path stays

@@ -13,6 +13,7 @@ export * from "./schema/document";
 export * from "./typings/Continent";
 export * from "./typings/Currency";
 export * from "./typings/Localized";
+export { TravelType } from "./typings/Travel";
 export * from "./validation/issues";
 export * from "./validation/validateDataset";
 export * from "./validation/validateTrip";
