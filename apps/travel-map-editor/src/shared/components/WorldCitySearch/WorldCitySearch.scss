@@ -17,7 +17,7 @@
     right: 0.75rem;
     width: 0.9rem;
     height: 0.9rem;
-    border: 0.125rem solid rgba(128, 128, 128, 0.3);
+    border: 0.125rem solid var(--c-line);
     border-top-color: v.$accent;
     border-radius: 62.4375rem;
     animation: world-city-spin 0.7s linear infinite;

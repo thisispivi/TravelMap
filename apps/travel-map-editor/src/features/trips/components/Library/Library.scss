@@ -78,7 +78,7 @@
   border-radius: v.$radiusLg;
   background: v.$cardSunken;
   box-shadow: v.$cardShadow;
-  color: #ffffff;
+  color: var(--c-on-media);
   text-decoration: none;
 
   &::after {
@@ -87,9 +87,9 @@
     inset: 0;
     background: linear-gradient(
       to top,
-      rgba(0, 0, 0, 0.72),
-      rgba(0, 0, 0, 0.12) 55%,
-      rgba(0, 0, 0, 0.2)
+      color-mix(in srgb, var(--c-shade) 72%, transparent),
+      color-mix(in srgb, var(--c-shade) 12%, transparent) 55%,
+      color-mix(in srgb, var(--c-shade) 20%, transparent)
     );
   }
 
@@ -171,7 +171,9 @@
 
   &__flag {
     font-size: 1.75rem;
-    filter: drop-shadow(0 0.0625rem 0.25rem rgba(0, 0, 0, 0.4));
+    filter: drop-shadow(
+      0 0.0625rem 0.25rem color-mix(in srgb, var(--c-shade) 40%, transparent)
+    );
   }
 
   &__caption {
@@ -189,7 +191,8 @@
     font-weight: 800;
     letter-spacing: -0.015em;
     line-height: 1.15;
-    text-shadow: 0 0.0625rem 0.5rem rgba(0, 0, 0, 0.3);
+    text-shadow: 0 0.0625rem 0.5rem
+      color-mix(in srgb, var(--c-shade) 30%, transparent);
   }
 
   &__meta {

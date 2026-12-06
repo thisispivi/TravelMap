@@ -63,7 +63,7 @@ $banner: 6.5rem;
     width: 100%;
     height: $banner;
     overflow: hidden;
-    color: #ffffff;
+    color: var(--c-on-media);
     text-align: left;
 
     &::after {
@@ -72,8 +72,8 @@ $banner: 6.5rem;
       inset: 0;
       background: linear-gradient(
         to top,
-        rgba(15, 23, 36, 0.66),
-        rgba(15, 23, 36, 0) 75%
+        color-mix(in srgb, var(--c-scrim) 66%, transparent),
+        transparent 75%
       );
     }
 
@@ -113,7 +113,7 @@ $banner: 6.5rem;
   }
 
   &__banner &__eyebrow {
-    color: rgba(255, 255, 255, 0.85);
+    color: color-mix(in srgb, var(--c-on-media) 85%, transparent);
   }
 
   &__title {
@@ -126,10 +126,11 @@ $banner: 6.5rem;
   }
 
   &__banner &__title {
-    color: #ffffff;
+    color: var(--c-on-media);
     font-size: v.$headingLg;
     line-height: 1.75rem;
-    text-shadow: 0 0.0625rem 0.5rem rgba(0, 0, 0, 0.3);
+    text-shadow: 0 0.0625rem 0.5rem
+      color-mix(in srgb, var(--c-shade) 30%, transparent);
   }
 
   &__action {

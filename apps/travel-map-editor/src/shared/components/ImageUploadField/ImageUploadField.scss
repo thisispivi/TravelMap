@@ -36,7 +36,7 @@
     place-items: center;
     padding: 0.5rem;
     border-radius: 0.85rem;
-    background: #ffffff;
+    background: var(--c-logo-tile);
     object-fit: contain;
 
     svg {
@@ -44,7 +44,7 @@
       height: 1.3rem;
 
       /* The tile stays white in both themes, so its icon keeps a light-theme grey. */
-      color: #65676b;
+      color: var(--c-logo-tile-ink);
     }
   }
 

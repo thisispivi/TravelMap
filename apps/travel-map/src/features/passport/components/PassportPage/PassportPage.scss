@@ -226,7 +226,7 @@ $grain: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180
   background:
     radial-gradient(
       120% 90% at 30% 20%,
-      rgb(255 255 255 / 0.06),
+      color-mix(in srgb, var(--c-on-media) 6%, transparent),
       transparent 60%
     ),
     v.$passportCover;
@@ -249,7 +249,8 @@ $grain: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180
     font-size: 6cqi;
     font-weight: 700;
     letter-spacing: 0.16em;
-    text-shadow: 0 0.0625rem 0 rgb(0 0 0 / 0.45);
+    text-shadow: 0 0.0625rem 0
+      color-mix(in srgb, var(--c-shade) 45%, transparent);
     text-transform: uppercase;
   }
 
@@ -259,7 +260,9 @@ $grain: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180
     display: flex;
     width: 52cqi;
     margin-top: auto;
-    filter: drop-shadow(0 0.0625rem 0 rgb(0 0 0 / 0.45));
+    filter: drop-shadow(
+      0 0.0625rem 0 color-mix(in srgb, var(--c-shade) 45%, transparent)
+    );
 
     svg {
       width: 100%;
@@ -273,7 +276,8 @@ $grain: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180
     font-size: 8cqi;
     font-weight: 700;
     letter-spacing: 0.3em;
-    text-shadow: 0 0.0625rem 0 rgb(0 0 0 / 0.45);
+    text-shadow: 0 0.0625rem 0
+      color-mix(in srgb, var(--c-shade) 45%, transparent);
     text-transform: uppercase;
   }
 
@@ -283,6 +287,8 @@ $grain: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180
     fill: none;
     stroke: currentcolor;
     stroke-width: 1.6;
-    filter: drop-shadow(0 0.0625rem 0 rgb(0 0 0 / 0.45));
+    filter: drop-shadow(
+      0 0.0625rem 0 color-mix(in srgb, var(--c-shade) 45%, transparent)
+    );
   }
 }

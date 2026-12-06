@@ -10,7 +10,7 @@
   margin: 0;
   padding: 0;
   border: 0;
-  background: rgb(8, 12, 20);
+  background: var(--c-media-backdrop);
 
   &__wake {
     @include m.bare-button();
@@ -37,10 +37,11 @@
     flex-direction: column;
     gap: v.$space1;
     max-width: calc(100% - 2 * #{v.$space6});
-    color: #ffffff;
+    color: var(--c-on-media);
     font-size: v.$bodySm;
     text-align: left;
-    text-shadow: 0 0.0625rem 0.5rem rgb(0 0 0 / 70%);
+    text-shadow: 0 0.0625rem 0.5rem
+      color-mix(in srgb, var(--c-shade) 70%, transparent);
   }
 
   &__place {
