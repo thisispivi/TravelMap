@@ -20,7 +20,7 @@
     "downshift": "^9.5.0",
     "fast-xml-parser": "5.12.1",
     "fflate": "^0.8.3",
-    "framer-motion": "^14.14.0",
+    "framer-motion": "^15.0.1",
     "fuse.js": "^7.5.0",
     "i18next": "^27.2.10",
     "lucide-react": "^1.85.0",
