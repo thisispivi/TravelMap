@@ -145,12 +145,13 @@ export function Lightbox(): ReactNode {
     x,
   } = useLightboxTrack({
     count: photos.length,
-    onSettled: (index) =>
-      navigate(`../${index}`, {
+    onSettled: (index) => {
+      void navigate(`../${index}`, {
         relative: "path",
         replace: true,
         state: location.state,
-      }),
+      });
+    },
     urlIndex: photoIdx,
   });
   const current = photos[shownIdx];
@@ -170,7 +171,7 @@ export function Lightbox(): ReactNode {
    * @returns {void}
    */
   const close = (): void => {
-    navigate("..", { relative: "path", state: location.state });
+    void navigate("..", { relative: "path", state: location.state });
   };
 
   const stepRef = useRef(step);

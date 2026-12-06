@@ -32,7 +32,8 @@ export function useLanguage(namespaces: string[]): LanguageData {
    * @returns {void}
    */
   const changeLanguage = (lang: string): void => {
-    i18n.changeLanguage(normalizeLocale(lang));
+    /* A failed load still reaches the console as an unhandled rejection. */
+    void i18n.changeLanguage(normalizeLocale(lang));
   };
 
   return { t, currLanguage, changeLanguage };

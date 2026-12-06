@@ -118,7 +118,7 @@ export function TripList(): ReactNode {
    */
   const openTrip = (trip: Trip): void => {
     setSelectedTrip(trip);
-    navigate(`/trip/${encodeURIComponent(trip.id)}`);
+    void navigate(`/trip/${encodeURIComponent(trip.id)}`);
   };
 
   /**

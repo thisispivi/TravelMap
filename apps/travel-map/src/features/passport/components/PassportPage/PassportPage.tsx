@@ -552,7 +552,9 @@ export function PassportPage(): ReactNode {
    * @returns {void}
    */
   const showPlaces = (slot: StampSlot): void => {
-    navigate(`/places/visited?country=${encodeURIComponent(slot.country.id)}`);
+    void navigate(
+      `/places/visited?country=${encodeURIComponent(slot.country.id)}`,
+    );
   };
 
   return (

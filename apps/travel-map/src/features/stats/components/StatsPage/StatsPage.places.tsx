@@ -199,7 +199,7 @@ export function useShowCity(): { showCity: (city: City) => void } {
         zoom: parameters.map.hoveredCityZoom,
       });
       setHoveredCity(city);
-      navigate("/", { state: { mapOnly: true } });
+      void navigate("/", { state: { mapOnly: true } });
     },
   };
 }

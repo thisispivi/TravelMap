@@ -14,7 +14,7 @@ export function toId(name: string): string {
       .split(" ")
       /* Empty words are dropped first, so every word has a first letter. */
       .filter(Boolean)
-      .map((word) => word[0]!.toUpperCase() + word.slice(1))
+      .map((word) => word[0].toUpperCase() + word.slice(1))
       .join("")
   );
 }

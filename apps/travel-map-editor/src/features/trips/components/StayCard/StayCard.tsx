@@ -306,7 +306,7 @@ export function StayCard({
                 dataset={dataset}
                 date={outing.date}
                 fromId={
-                  legIndex === 0 ? stay.cityId : outing.legs[legIndex - 1]!.toId
+                  legIndex === 0 ? stay.cityId : outing.legs[legIndex - 1].toId
                 }
                 isDayTrip
                 isOpen={Boolean(

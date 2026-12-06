@@ -1,11 +1,8 @@
-import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { readdirSync } from "node:fs";
 
-import { fixupConfigRules, fixupPluginRules } from "@eslint/compat";
-import { FlatCompat } from "@eslint/eslintrc";
 import js from "@eslint/js";
 import typescriptEslint from "@typescript-eslint/eslint-plugin";
-import tsParser from "@typescript-eslint/parser";
+import prettier from "eslint-config-prettier";
 import jsdoc from "eslint-plugin-jsdoc";
 import noUnsanitized from "eslint-plugin-no-unsanitized";
 import react from "eslint-plugin-react";
@@ -13,13 +10,17 @@ import reactHooks from "eslint-plugin-react-hooks";
 import simpleImportSort from "eslint-plugin-simple-import-sort";
 import globals from "globals";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const compat = new FlatCompat({
-  baseDirectory: __dirname,
-  recommendedConfig: js.configs.recommended,
-  allConfig: js.configs.all,
-});
+/*
+ * Every feature folder of either app, read from disk so a new feature is
+ * fenced off from the others without editing this file.
+ */
+const featureNames = [
+  ...new Set(
+    ["travel-map", "travel-map-editor"].flatMap((app) =>
+      readdirSync(`${import.meta.dirname}/apps/${app}/src/features`),
+    ),
+  ),
+].sort();
 
 const documentationSpacing = {
   rules: {
@@ -125,21 +126,15 @@ const documentationSpacing = {
 
 export default [
   { ignores: ["**/dist/**", "**/node_modules/**"] },
-  ...fixupConfigRules(
-    compat.extends(
-      "eslint:recommended",
-      "plugin:react-hooks/recommended",
-      "plugin:@typescript-eslint/recommended",
-      "prettier",
-    ),
-  ),
+  js.configs.recommended,
+  reactHooks.configs.flat.recommended,
+  ...typescriptEslint.configs["flat/recommended"],
+  prettier,
   {
     plugins: {
-      "@typescript-eslint": fixupPluginRules(typescriptEslint),
       jsdoc,
       documentation: documentationSpacing,
       react,
-      "react-hooks": fixupPluginRules(reactHooks),
       nounsanitized: noUnsanitized,
       "simple-import-sort": simpleImportSort,
     },
@@ -150,9 +145,12 @@ export default [
         ...globals.node,
       },
 
-      parser: tsParser,
       ecmaVersion: "latest",
       sourceType: "module",
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
     },
 
     settings: {
@@ -165,7 +163,7 @@ export default [
         },
       },
       react: {
-        version: "19.2",
+        version: "19.3",
       },
     },
 
@@ -221,6 +219,16 @@ export default [
       "react/react-in-jsx-scope": "off",
 
       "@typescript-eslint/no-unused-expressions": "off",
+      "@typescript-eslint/no-floating-promises": "error",
+      /*
+       * React ignores what an event handler returns, and the async handlers
+       * here catch their own failures.
+       */
+      "@typescript-eslint/no-misused-promises": [
+        "error",
+        { checksVoidReturn: { attributes: false } },
+      ],
+      "@typescript-eslint/no-unnecessary-type-assertion": "error",
 
       "jsdoc/check-alignment": "error",
       "jsdoc/check-param-names": "error",
@@ -379,8 +387,7 @@ export default [
                 "Features use relative imports internally and cannot depend on app or other feature internals.",
             },
             {
-              regex:
-                "^(?:\\.\\./)+(?:companies|gallery|map|navigation|palette|places|settings|stats|timeline|trips)/",
+              regex: `^(?:\\.\\./)+(?:${featureNames.join("|")})/`,
               message:
                 "Features cannot import another feature's private modules.",
             },
@@ -439,6 +446,24 @@ export default [
         },
       ],
     },
+  },
+  {
+    files: ["apps/*/vite/**/*.ts"],
+    rules: {
+      /*
+       * Connect ignores what a middleware returns; each handler answers its
+       * own failures through sendError.
+       */
+      "@typescript-eslint/no-misused-promises": [
+        "error",
+        { checksVoidReturn: { arguments: false, attributes: false } },
+      ],
+    },
+  },
+  {
+    /* Scripts and hooks outside any tsconfig are linted without types. */
+    files: ["**/*.mjs", "**/scripts/**", "**/.claude/**", "**/.cursor/**"],
+    ...typescriptEslint.configs["flat/disable-type-checked"],
   },
   {
     files: ["**/*.test.ts", "**/*.test.tsx"],

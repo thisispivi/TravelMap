@@ -256,7 +256,7 @@ export function resolveLegDistance(
   const straight = path
     .slice(1)
     .reduce(
-      (sum, point, index) => sum + getCoordinatesDistance(path[index]!, point),
+      (sum, point, index) => sum + getCoordinatesDistance(path[index], point),
       0,
     );
   const factor =

@@ -108,7 +108,7 @@ function parseDate(line: string): string | undefined {
   const slash = SLASH_DATE.exec(line);
   if (!slash) return undefined;
   const [, day, month, year] = slash;
-  return `${year}-${month!.padStart(2, "0")}-${day!.padStart(2, "0")}`;
+  return `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
 }
 
 /**
@@ -171,12 +171,12 @@ function cleanName(line: string): string {
     .replace(SLASH_DATE, " ")
     .replace(/^[\s\-*•\d.)]+/, " ")
     .replace(/[(){}[\]]/g, " ")
-    .split(/[,;|]| - | – | — /)[0]!
+    .split(/[,;|]| - | – | — /)[0]
     .split(/\s+/)
     .filter(Boolean);
 
   while (words.length > 0) {
-    const first = words[0]!.toLowerCase().replace(/[^a-z]/g, "");
+    const first = words[0].toLowerCase().replace(/[^a-z]/g, "");
     if (!first || Object.hasOwn(MODE_WORDS, first) || FILLER_WORDS.has(first))
       words.shift();
     else break;

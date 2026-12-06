@@ -99,7 +99,7 @@ function hslToRgb(
     (1 - Math.abs(2 * normalizedLightness - 1)) * normalizedSaturation;
   const hueSegment = hue / 60;
   const secondaryChannel = chroma * (1 - Math.abs((hueSegment % 2) - 1));
-  const [red, green, blue] = (
+  const [red, green, blue] =
     hueSegment < 1
       ? [chroma, secondaryChannel, 0]
       : hueSegment < 2
@@ -110,8 +110,7 @@ function hslToRgb(
             ? [0, secondaryChannel, chroma]
             : hueSegment < 5
               ? [secondaryChannel, 0, chroma]
-              : [chroma, 0, secondaryChannel]
-  ) as RgbColor;
+              : [chroma, 0, secondaryChannel];
   const channelOffset = normalizedLightness - chroma / 2;
 
   return [red, green, blue].map((channel) =>
