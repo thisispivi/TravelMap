@@ -11,7 +11,7 @@
   color: v.$ink;
 
   &::backdrop {
-    background: rgb(0 0 0 / 45%);
+    background: color-mix(in srgb, var(--c-shade) 45%, transparent);
   }
 
   &__input {

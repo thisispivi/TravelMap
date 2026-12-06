@@ -43,7 +43,7 @@
     aspect-ratio: 4 / 3;
     overflow: hidden;
     border-radius: v.$radiusMd;
-    color: #ffffff;
+    color: var(--c-on-media);
     text-decoration: none;
 
     &::after {
@@ -52,8 +52,8 @@
       inset: 0;
       background: linear-gradient(
         to top,
-        rgba(0, 0, 0, 0.7),
-        rgba(0, 0, 0, 0) 60%
+        color-mix(in srgb, var(--c-shade) 70%, transparent),
+        transparent 60%
       );
     }
 

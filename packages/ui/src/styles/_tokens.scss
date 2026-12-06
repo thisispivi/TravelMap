@@ -34,6 +34,14 @@
   --c-accent-soft: #{v.$accentSoftLight};
   --c-accent-ink: #c5221f;
   --c-on-accent: #ffffff;
+  /* Theme-independent: photos, map pins and logo tiles look the same by day and night. */
+  --c-on-media: #ffffff;
+  --c-media-backdrop: rgb(8, 12, 20);
+  --c-scrim: rgb(15, 23, 36);
+  --c-shade: rgb(0, 0, 0);
+  --c-pin-shadow: rgba(29, 41, 57, 0.35);
+  --c-logo-tile: #ffffff;
+  --c-logo-tile-ink: #65676b;
   --c-green: #7cb342;
   --c-green-soft: #eef7e3;
   --c-green-ink: #4f7d1e;

@@ -15,7 +15,7 @@
     border-radius: v.$radiusLg;
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
-    color: #ffffff;
+    color: var(--c-on-media);
 
     &::after {
       content: "";
@@ -23,9 +23,9 @@
       inset: 0;
       background: linear-gradient(
         to top,
-        rgba(0, 0, 0, 0.78),
-        rgba(0, 0, 0, 0.1) 65%,
-        rgba(0, 0, 0, 0.25)
+        color-mix(in srgb, var(--c-shade) 78%, transparent),
+        color-mix(in srgb, var(--c-shade) 10%, transparent) 65%,
+        color-mix(in srgb, var(--c-shade) 25%, transparent)
       );
     }
   }
@@ -46,15 +46,15 @@
     height: 2.25rem;
     padding: 0 v.$space3 0 v.$space2;
     border-radius: v.$radiusPill;
-    background: rgba(255, 255, 255, 0.2);
+    background: color-mix(in srgb, var(--c-on-media) 20%, transparent);
     -webkit-backdrop-filter: blur(0.75rem);
     backdrop-filter: blur(0.75rem);
-    color: #ffffff;
+    color: var(--c-on-media);
     font-size: v.$bodySm;
     font-weight: 650;
 
     @include m.hover() {
-      background: rgba(255, 255, 255, 0.32);
+      background: color-mix(in srgb, var(--c-on-media) 32%, transparent);
     }
   }
 
@@ -80,7 +80,8 @@
 
   &__title {
     font-size: v.$headingXl;
-    text-shadow: 0 0.0625rem 0.75rem rgba(0, 0, 0, 0.25);
+    text-shadow: 0 0.0625rem 0.75rem
+      color-mix(in srgb, var(--c-shade) 25%, transparent);
   }
 
   &__flags {
@@ -94,7 +95,9 @@
 
   &__flag {
     font-size: 1.75rem;
-    filter: drop-shadow(0 0.0625rem 0.25rem rgba(0, 0, 0, 0.4));
+    filter: drop-shadow(
+      0 0.0625rem 0.25rem color-mix(in srgb, var(--c-shade) 40%, transparent)
+    );
   }
 
   &__content {

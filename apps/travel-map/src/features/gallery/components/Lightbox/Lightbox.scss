@@ -11,8 +11,8 @@
   inset: 0;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
-  background: rgb(8, 12, 20);
-  color: #ffffff;
+  background: var(--c-media-backdrop);
+  color: var(--c-on-media);
   outline: none;
 
   &__bar {
@@ -42,13 +42,13 @@
   }
 
   &__date {
-    color: rgba(255, 255, 255, 0.65);
+    color: color-mix(in srgb, var(--c-on-media) 65%, transparent);
     font-size: v.$bodySm;
     font-weight: 600;
   }
 
   &__counter {
-    color: rgba(255, 255, 255, 0.65);
+    color: color-mix(in srgb, var(--c-on-media) 65%, transparent);
     font-size: v.$bodySm;
     font-weight: 650;
     @include m.figure();
@@ -63,8 +63,8 @@
     width: 2.75rem;
     height: 2.75rem;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.1);
-    color: #ffffff;
+    background: color-mix(in srgb, var(--c-on-media) 10%, transparent);
+    color: var(--c-on-media);
 
     svg {
       width: 1.375rem;
@@ -72,7 +72,7 @@
     }
 
     @include m.hover() {
-      background: rgba(255, 255, 255, 0.2);
+      background: color-mix(in srgb, var(--c-on-media) 20%, transparent);
     }
   }
 
@@ -203,7 +203,7 @@
 
     &--active {
       opacity: 1;
-      outline: 0.125rem solid #ffffff;
+      outline: 0.125rem solid var(--c-on-media);
       outline-offset: -0.125rem;
     }
   }

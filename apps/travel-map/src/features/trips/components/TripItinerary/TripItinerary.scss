@@ -353,8 +353,8 @@ $stayCapLift: 0.0625rem;
       inset: 0;
       background: linear-gradient(
         to top,
-        rgba(15, 23, 36, 0.62),
-        rgba(15, 23, 36, 0) 70%
+        color-mix(in srgb, var(--c-scrim) 62%, transparent),
+        transparent 70%
       );
     }
   }
@@ -380,12 +380,13 @@ $stayCapLift: 0.0625rem;
     display: flex;
     align-items: center;
     gap: v.$space2;
-    color: #ffffff;
+    color: var(--c-on-media);
     font-size: v.$headingLg;
     font-weight: 750;
     letter-spacing: -0.015em;
     line-height: $stayTitleLine;
-    text-shadow: 0 0.0625rem 0.5rem rgba(0, 0, 0, 0.3);
+    text-shadow: 0 0.0625rem 0.5rem
+      color-mix(in srgb, var(--c-shade) 30%, transparent);
   }
 
   &__name {

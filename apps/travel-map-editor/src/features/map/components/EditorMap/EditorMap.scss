@@ -13,7 +13,9 @@
     display: grid;
     place-items: center;
     border-radius: 50%;
-    filter: drop-shadow(0 0.0625rem 0.1875rem rgba(0, 0, 0, 0.35));
+    filter: drop-shadow(
+      0 0.0625rem 0.1875rem color-mix(in srgb, var(--c-shade) 35%, transparent)
+    );
 
     @include m.hover() {
       transform: scale(1.15);
@@ -26,9 +28,9 @@
     &--stay {
       width: 1.75rem;
       height: 1.75rem;
-      border: 0.125rem solid #ffffff;
+      border: 0.125rem solid var(--c-on-accent);
       background: var(--marker-visited);
-      color: #ffffff;
+      color: var(--c-on-accent);
       font-size: v.$caption;
       font-weight: 800;
     }
@@ -36,7 +38,7 @@
     &--stop {
       width: 0.875rem;
       height: 0.875rem;
-      border: 0.125rem solid #ffffff;
+      border: 0.125rem solid var(--c-on-accent);
       background: var(--marker-future);
     }
 
@@ -59,7 +61,7 @@
       }
 
       circle {
-        fill: #ffffff;
+        fill: var(--c-on-accent);
       }
     }
 

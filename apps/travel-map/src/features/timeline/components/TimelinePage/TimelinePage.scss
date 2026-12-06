@@ -144,7 +144,7 @@ $yearGapCompact: 3.5rem;
     padding: 0;
     overflow: hidden;
     border-radius: v.$radiusLg;
-    color: #ffffff;
+    color: var(--c-on-media);
     text-align: left;
     opacity: 0;
     pointer-events: auto;
@@ -161,8 +161,8 @@ $yearGapCompact: 3.5rem;
       inset: 0;
       background: linear-gradient(
         to top,
-        rgba(0, 0, 0, 0.78),
-        rgba(0, 0, 0, 0.05) 65%
+        color-mix(in srgb, var(--c-shade) 78%, transparent),
+        color-mix(in srgb, var(--c-shade) 5%, transparent) 65%
       );
     }
 
@@ -236,6 +236,8 @@ $yearGapCompact: 3.5rem;
 
   &__flag {
     font-size: 1.75rem;
-    filter: drop-shadow(0 0.0625rem 0.25rem rgba(0, 0, 0, 0.4));
+    filter: drop-shadow(
+      0 0.0625rem 0.25rem color-mix(in srgb, var(--c-shade) 40%, transparent)
+    );
   }
 }
