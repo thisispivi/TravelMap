@@ -1,9 +1,8 @@
 import { City } from "@travelmap/core";
 import { filter, pipe, uniqueBy } from "remeda";
 
-import { visitedTrips } from "@/data/world";
+import { homeCity, visitedTrips } from "@/data/world";
 
-import { parameters } from "./parameters";
 import { getCityOffsetMinutesOnDate } from "./timezoneOffset";
 
 const DEFAULT_LOCALE = "en-US";
@@ -48,7 +47,7 @@ function firstVisit(city: City): Date {
  * @returns {number} The number of timezones jumped
  */
 export function getNumberOfTimezonesJumped(countries: City[]): number {
-  const birthCity = parameters.homeCity;
+  const birthCity = homeCity;
   if (!birthCity) return 0;
   return pipe(
     filter(countries, (city) => {

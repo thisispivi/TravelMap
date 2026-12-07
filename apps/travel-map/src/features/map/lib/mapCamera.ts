@@ -3,12 +3,12 @@ import { remToPx } from "@travelmap/ui/lib/rem";
 import variables from "@travelmap/ui/styles/_variables.module.scss";
 import { LngLatBounds, type PaddingOptions } from "maplibre-gl";
 
+import { homeCity } from "@/data/world";
 import {
   SHEET_HALF_HIDDEN_SHARE,
   SHEET_PEEK_REM,
 } from "@/shared/components/BottomSheet/BottomSheet.metrics";
 import { ResponsiveType } from "@/shared/hooks/useResponsive";
-import { parameters } from "@/shared/lib/parameters";
 
 export const CAMERA_DURATION_MS = 1100;
 export const MAPLIBRE_MIN_ZOOM = 0;
@@ -16,7 +16,7 @@ export const MAPLIBRE_MAX_ZOOM = 12;
 export const SINGLE_DESTINATION_ZOOM = 6.5;
 export const WORLD_CENTER: [number, number] = [0, 0];
 
-const HOME_COUNTRY_ID = parameters.homeCity?.country.id ?? null;
+const HOME_COUNTRY_ID = homeCity?.country.id ?? null;
 const MAP_EDGE_PADDING_REM = 2;
 const ZOOM_CONTROLS_REM = 4.5;
 

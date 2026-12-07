@@ -20,6 +20,7 @@ import { placePhotoCount } from "@/data/albums";
 import {
   futureCities,
   livedCities,
+  mapSettings,
   visitedCities,
   visitedTrips,
 } from "@/data/world";
@@ -28,7 +29,6 @@ import { PlacesFilter, useAppRoute } from "@/shared/context/AppRoute.context";
 import { useMapInteraction } from "@/shared/context/MapInteraction.context";
 import { usePanel } from "@/shared/context/Panel.context";
 import { useResponsive } from "@/shared/hooks/useResponsive";
-import { parameters } from "@/shared/lib/parameters";
 
 import { cityVisits, CountryGroup, groupByCountry } from "../../lib/places";
 
@@ -279,7 +279,7 @@ export function PlacesPanel(): ReactNode {
   const focusCity = (city: City): void => {
     setMapPosition({
       center: city.coordinates,
-      zoom: parameters.map.hoveredCityZoom,
+      zoom: mapSettings.hoveredCityZoom,
     });
     setHoveredCity(city);
     if (isCompact) setIsPanelOpen(false);

@@ -15,11 +15,11 @@ import { ReactNode, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router";
 
 import { findTripAlbum } from "@/data/albums";
+import { mapSettings } from "@/data/world";
 import { useAppRoute } from "@/shared/context/AppRoute.context";
 import { useMapInteraction } from "@/shared/context/MapInteraction.context";
 import { usePanel } from "@/shared/context/Panel.context";
 import { useResponsive } from "@/shared/hooks/useResponsive";
-import { parameters } from "@/shared/lib/parameters";
 
 import { totalsOf } from "../../lib/tripItinerary";
 import { findTrip } from "../../lib/trips";
@@ -70,7 +70,7 @@ export function TripDetail(): ReactNode {
   const focusCity = (city: City): void => {
     setMapPosition({
       center: city.coordinates,
-      zoom: parameters.map.hoveredCityZoom,
+      zoom: mapSettings.hoveredCityZoom,
     });
     setHoveredCity(city);
     if (isCompact) setIsPanelOpen(false);
