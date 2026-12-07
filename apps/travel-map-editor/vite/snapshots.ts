@@ -72,14 +72,21 @@ export function snapshots(snapshotRoot: string): Plugin {
             return;
           }
           if (!isSafeName(name)) {
-            sendJson(response, 400, { error: "Invalid snapshot name." });
+            sendJson(response, 400, {
+              code: "badRequest",
+              error: "Invalid snapshot name.",
+            });
             return;
           }
 
           const path = await resolveOwnedPath(snapshotRoot, name);
           if (request.method === "GET") {
             if (!existsSync(path))
-              throw new RequestError("That snapshot no longer exists.", 404);
+              throw new RequestError(
+                "snapshotMissing",
+                "That snapshot no longer exists.",
+                404,
+              );
             sendJson(
               response,
               200,
@@ -100,7 +107,10 @@ export function snapshots(snapshotRoot: string): Plugin {
             sendJson(response, 200, { name, ok: true });
             return;
           }
-          sendJson(response, 404, { error: "Unknown snapshot endpoint." });
+          sendJson(response, 404, {
+            code: "badRequest",
+            error: "Unknown snapshot endpoint.",
+          });
         } catch (error) {
           sendError(response, error, "Snapshot request failed.");
         }

@@ -6,18 +6,16 @@ import { Image, UploadCloud, X } from "lucide-react";
 import { DragEvent, ReactNode, useId, useState } from "react";
 import { z } from "zod";
 
-import { parseJsonResponse } from "@/data/httpResponse";
+import { parseJsonResponse, responseError } from "@/data/httpResponse";
+import { errorText } from "@/shared/lib/editorError";
 
 import { useToast } from "../Toast/Toast";
 
 const ASSET_WRITE_ENDPOINT = "/__assets/write";
 const MAX_PREVIEW_EDGE = 512;
 
-/* The asset writer answers with the stored path, or with a reason it refused. */
-const UploadResponseSchema = z.union([
-  z.strictObject({ path: z.string().min(1) }),
-  z.strictObject({ error: z.string().min(1) }),
-]);
+/* The asset writer answers with the stored path. */
+const UploadResponseSchema = z.strictObject({ path: z.string().min(1) });
 
 /**
  * Reads a file's contents as a bare base64 string, without the
@@ -72,12 +70,9 @@ async function createRasterPreview(file: File): Promise<string> {
  * Sends a picked image to the editor's asset writer under the given name.
  * @param {File} file - The picked file
  * @param {string} fileNameHint - Destination filename, without extension
- * @returns {Promise<string | { error: string }>} The stored public path, or why it was refused
+ * @returns {Promise<string>} The stored public path
  */
-async function uploadAsset(
-  file: File,
-  fileNameHint: string,
-): Promise<string | { error: string }> {
+async function uploadAsset(file: File, fileNameHint: string): Promise<string> {
   const base64 = await readFileAsBase64(file);
   const extension = file.name.slice(file.name.lastIndexOf("."));
   const response = await fetch(ASSET_WRITE_ENDPOINT, {
@@ -85,8 +80,8 @@ async function uploadAsset(
     headers: { "Content-Type": "application/json" },
     method: "POST",
   });
-  const body = await parseJsonResponse(response, UploadResponseSchema);
-  return "path" in body ? body.path : body;
+  if (!response.ok) throw await responseError(response);
+  return (await parseJsonResponse(response, UploadResponseSchema)).path;
 }
 
 /**
@@ -133,20 +128,15 @@ export function ImageUploadField({
       const preview = file.name.toLowerCase().endsWith(".svg")
         ? null
         : await createRasterPreview(file);
-      const result = await uploadAsset(file, fileNameHint);
-      if (typeof result === "string") {
-        onUpload(result);
-        setPreviewOverride(preview);
-        showToast(t("toast.logoUploaded"));
-      } else {
-        setError(result.error);
-        showToast(result.error, "error");
-      }
+      onUpload(await uploadAsset(file, fileNameHint));
+      setPreviewOverride(preview);
+      showToast(t("toast.logoUploaded"));
     } catch (uploadError) {
-      const errorMessage =
-        uploadError instanceof Error
-          ? uploadError.message
-          : t("imageUploadField.uploadFailed");
+      const errorMessage = errorText(
+        uploadError,
+        t,
+        "imageUploadField.uploadFailed",
+      );
       setError(errorMessage);
       showToast(errorMessage, "error");
     }

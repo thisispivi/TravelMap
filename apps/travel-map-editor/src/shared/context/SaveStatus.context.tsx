@@ -11,13 +11,13 @@ export type SaveState = "idle" | "pending" | "saving" | "saved" | "failed";
 
 /**
  * Autosave status for one document, and the retry its failures need.
- * @property {string | null} error - Why the last write failed, when it did
+ * @property {unknown} error - Why the last write failed, when it did
  * @property {() => void} retry - Retries after a failure
  * @property {Date | null} savedAt - When the last successful write completed
  * @property {SaveState} state - Where the document stands
  */
 interface SaveStatus {
-  error: string | null;
+  error: unknown;
   retry: () => void;
   savedAt: Date | null;
   state: SaveState;

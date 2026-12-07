@@ -1,6 +1,7 @@
 import {
+  EditorError,
   parseJsonResponse,
-  readResponseError,
+  responseError,
 } from "./httpResponse";
 import {
   SnapshotBundle,
@@ -62,7 +63,7 @@ export async function takeSnapshot(reason: string): Promise<string> {
       method: "POST",
     },
   );
-  if (!response.ok) throw new Error(await readResponseError(response));
+  if (!response.ok) throw await responseError(response);
   return name;
 }
 
@@ -77,9 +78,12 @@ export async function snapshotBeforeChange(reason: string): Promise<void> {
   try {
     await takeSnapshot(reason);
   } catch (error) {
-    throw new Error("Could not save a backup first, so nothing was changed.", {
-      cause: error,
-    });
+    throw new EditorError(
+      "backupFirst",
+      "Could not save a backup first, so nothing was changed.",
+      undefined,
+      error,
+    );
   }
 }
 
@@ -89,7 +93,7 @@ export async function snapshotBeforeChange(reason: string): Promise<void> {
  */
 export async function listSnapshots(): Promise<string[]> {
   const response = await fetch("/__snapshots");
-  if (!response.ok) throw new Error(await readResponseError(response));
+  if (!response.ok) throw await responseError(response);
   return (await parseJsonResponse(response, SnapshotListSchema)).snapshots;
 }
 
@@ -100,7 +104,7 @@ export async function listSnapshots(): Promise<string[]> {
  */
 export async function readSnapshot(name: string): Promise<SnapshotBundle> {
   const response = await fetch(`/__snapshots?name=${encodeURIComponent(name)}`);
-  if (!response.ok) throw new Error(await readResponseError(response));
+  if (!response.ok) throw await responseError(response);
   return parseJsonResponse(response, SnapshotBundleSchema);
 }
 

@@ -89,6 +89,7 @@ export function validateSvg(svg: string): void {
     XMLValidator.validate(source) !== true
   )
     throw new RequestError(
+      "unsupportedSvg",
       "The uploaded SVG is not supported. Export a static SVG or PNG.",
     );
   const parsed: unknown = new XMLParser({
@@ -104,6 +105,7 @@ export function validateSvg(svg: string): void {
     !isStaticSvg(parsed)
   )
     throw new RequestError(
+      "unsupportedSvg",
       "The uploaded SVG contains unsupported active content. Export a static SVG or PNG.",
     );
 }

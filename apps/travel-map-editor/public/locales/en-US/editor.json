@@ -608,5 +608,34 @@
   },
   "places": {
     "add": "Add place"
+  },
+  "errors": {
+    "assetName": "Only a plain .svg or .png file name can be saved.",
+    "invalidPng": "The uploaded file is not a valid PNG.",
+    "unsupportedSvg": "This SVG is not supported. Export a static SVG or PNG.",
+    "mapLinkOnly": "Only Google Maps share links can be opened.",
+    "mapLinkRedirects": "The Google Maps link redirected too many times.",
+    "outsideData": "The file must stay inside the data folder.",
+    "linkedFile": "Linked files and folders cannot be changed.",
+    "localOnly": "The editor accepts changes only from this computer.",
+    "crossOrigin": "The editor refused a request from another site.",
+    "bodyTooLarge": "The request is too large.",
+    "fileTooLarge": "The file is larger than 300 MB.",
+    "uploadInterrupted": "The upload was interrupted.",
+    "ffmpegMissing": "Install ffmpeg to upload videos.",
+    "notMedia": "This file is not a photo or video.",
+    "storageNotConfigured": "Bunny Storage is not configured.",
+    "uploadsBusy": "Other uploads are still being processed. Try again shortly.",
+    "emptyFile": "The file is empty.",
+    "storageTimeout": "Bunny Storage did not answer in time.",
+    "storageRejected": "Bunny Storage refused the upload.",
+    "snapshotMissing": "That snapshot no longer exists.",
+    "conflict": "This file changed on disk since the editor read it. Reload before saving or deleting it.",
+    "invalidData": "The data is not valid. Check the fields and try again.",
+    "badRequest": "The editor sent a request it could not handle. Reload and try again.",
+    "backupFirst": "Could not save a backup first, so nothing was changed.",
+    "connectionLost": "The connection to the editor was lost.",
+    "unreadableResponse": "The editor sent back something unreadable.",
+    "requestFailed": "The request failed (status {{status}})."
   }
 }

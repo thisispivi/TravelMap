@@ -11,6 +11,7 @@ import { ChangeEvent, DragEvent, ReactNode, useRef, useState } from "react";
 import { snapshotBeforeChange } from "@/data/snapshots";
 import { applyWrites } from "@/data/store";
 import { useDataset } from "@/shared/hooks/useDataset";
+import { errorText } from "@/shared/lib/editorError";
 import { WorldCity } from "@/shared/lib/gazetteer";
 
 import {
@@ -165,7 +166,7 @@ export function ImportDialog({
       onImported(plan.trip);
       onClose();
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : t("import.failed"));
+      setMessage(errorText(error, t, "import.failed"));
     }
   }
   return (

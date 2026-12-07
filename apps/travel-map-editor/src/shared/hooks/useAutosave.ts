@@ -37,7 +37,7 @@ export function useAutosave<T>(
   const { setStatus } = useSaveStatus();
   const [writeState, setWriteState] = useState<WriteState>("idle");
   const [savedAt, setSavedAt] = useState<Date | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<unknown>(null);
   const valueRef = useRef(value);
   const saveRef = useRef(save);
   const onSavedRef = useRef(options.onSaved);
@@ -72,11 +72,7 @@ export function useAutosave<T>(
       setWriteState("saved");
       onSavedRef.current?.();
     } catch (writeError) {
-      setError(
-        writeError instanceof Error
-          ? writeError.message
-          : "The editor could not write to disk.",
-      );
+      setError(writeError);
       setWriteState("failed");
     }
     isWritingRef.current = false;

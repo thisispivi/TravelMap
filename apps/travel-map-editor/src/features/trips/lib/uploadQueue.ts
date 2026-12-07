@@ -1,7 +1,11 @@
 import { Image, ImageSchema } from "@travelmap/core";
 import { z } from "zod";
 
-import { ErrorResponseSchema, parseJsonResponse } from "@/data/httpResponse";
+import {
+  EditorError,
+  errorFromResponse,
+  parseJsonResponse,
+} from "@/data/httpResponse";
 
 /** How far one file has got. */
 type UploadStatus = "waiting" | "uploading" | "processing" | "done" | "failed";
@@ -71,30 +75,38 @@ export function uploadFile(
       if (event.lengthComputable) onProgress(event.loaded / event.total);
     };
     request.onerror = () =>
-      reject(new Error("The connection to the editor was lost."));
+      reject(
+        new EditorError(
+          "connectionLost",
+          "The connection to the editor was lost.",
+        ),
+      );
     request.onload = () => {
       let body: unknown;
       try {
         body = JSON.parse(request.responseText);
       } catch {
-        reject(new Error("The editor sent back something unreadable."));
+        reject(
+          new EditorError(
+            "unreadableResponse",
+            "The editor sent back something unreadable.",
+          ),
+        );
         return;
       }
       if (request.status === 200) {
         const image = ImageSchema.safeParse(body);
         if (image.success) resolve(image.data);
         else
-          reject(new Error("The editor sent back an invalid gallery entry."));
+          reject(
+            new EditorError(
+              "unreadableResponse",
+              "The editor sent back an invalid gallery entry.",
+            ),
+          );
         return;
       }
-      const error = ErrorResponseSchema.safeParse(body);
-      reject(
-        new Error(
-          error.success
-            ? error.data.error
-            : `Upload failed (${request.status}).`,
-        ),
-      );
+      reject(errorFromResponse(request.status, body));
     };
     request.send(file);
   });

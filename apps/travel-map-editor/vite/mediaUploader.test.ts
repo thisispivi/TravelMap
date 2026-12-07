@@ -330,6 +330,7 @@ describe("upload endpoint", () => {
     );
 
     expect(await response.json()).toEqual({
+      code: "storageNotConfigured",
       error: "Bunny Storage is not configured.",
     });
   });

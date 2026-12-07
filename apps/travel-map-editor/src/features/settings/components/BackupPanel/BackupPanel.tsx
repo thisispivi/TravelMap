@@ -13,6 +13,7 @@ import {
 } from "@/data/snapshots";
 import { useConfirm } from "@/shared/components/ConfirmDialog/ConfirmDialog";
 import { useToast } from "@/shared/components/Toast/Toast";
+import { errorText } from "@/shared/lib/editorError";
 
 /**
  * Turns a snapshot file name back into something readable.
@@ -67,8 +68,7 @@ export function BackupPanel(): ReactNode {
       setMessage(t("backup.snapshotTaken"));
       showToast(t("backup.snapshotTaken"));
     } catch (error) {
-      const errorMessage =
-        error instanceof Error ? error.message : t("backup.failed");
+      const errorMessage = errorText(error, t, "backup.failed");
       setMessage(errorMessage);
       showToast(errorMessage, "error");
     }
@@ -86,8 +86,7 @@ export function BackupPanel(): ReactNode {
       setMessage(t("backup.restored"));
       showToast(t("backup.restored"));
     } catch (error) {
-      const errorMessage =
-        error instanceof Error ? error.message : t("backup.failed");
+      const errorMessage = errorText(error, t, "backup.failed");
       setMessage(errorMessage);
       showToast(errorMessage, "error");
     }

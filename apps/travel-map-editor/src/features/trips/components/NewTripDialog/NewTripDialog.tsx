@@ -15,6 +15,7 @@ import { Combobox } from "@/shared/components/Combobox/Combobox";
 import { DatePicker } from "@/shared/components/DatePicker/DatePicker";
 import { TextField } from "@/shared/components/Fields/Fields";
 import { useToast } from "@/shared/components/Toast/Toast";
+import { errorText } from "@/shared/lib/editorError";
 import { cityOptions } from "@/shared/lib/placeOptions";
 
 /**
@@ -83,8 +84,7 @@ export function NewTripDialog({
       onClose();
       await navigate(`/trip/${id}`);
     } catch (error) {
-      const errorMessage =
-        error instanceof Error ? error.message : t("createScreen.createError");
+      const errorMessage = errorText(error, t, "createScreen.createError");
       setMessage(errorMessage);
       showToast(errorMessage, "error");
     }

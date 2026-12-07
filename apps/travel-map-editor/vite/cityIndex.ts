@@ -145,7 +145,10 @@ export function cityIndex(): Plugin {
         try {
           assertLocalRequest(request);
           if (request.method !== "GET") {
-            sendJson(response, 405, { error: "Use GET for city lookups." });
+            sendJson(response, 405, {
+              code: "badRequest",
+              error: "Use GET for city lookups.",
+            });
             return;
           }
           const url = new URL(request.url ?? "", "http://localhost");
@@ -155,7 +158,10 @@ export function cityIndex(): Plugin {
               Object.fromEntries(url.searchParams),
             );
             if (!coordinates.success) {
-              sendJson(response, 400, { error: "Invalid coordinates." });
+              sendJson(response, 400, {
+                code: "badRequest",
+                error: "Invalid coordinates.",
+              });
               return;
             }
             await loadGazetteer();
@@ -172,6 +178,7 @@ export function cityIndex(): Plugin {
           );
           if (!query.success) {
             sendJson(response, 400, {
+              code: "badRequest",
               error: "Invalid city search parameters.",
             });
             return;

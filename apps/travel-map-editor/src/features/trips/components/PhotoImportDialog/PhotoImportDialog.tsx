@@ -11,6 +11,7 @@ import { ChangeEvent, ReactNode, useState } from "react";
 import { snapshotBeforeChange } from "@/data/snapshots";
 import type { DatasetSnapshot } from "@/data/store";
 import { applyWrites } from "@/data/store";
+import { errorText } from "@/shared/lib/editorError";
 
 import type { ParsedPhotoManifest } from "../../lib/photoManifest";
 import {
@@ -134,9 +135,7 @@ export function PhotoImportDialog({
       onLink(manifestKeyFor(path));
       setStage("done");
     } catch (error) {
-      setMessage(
-        error instanceof Error ? error.message : t("photoImport.failed"),
-      );
+      setMessage(errorText(error, t, "photoImport.failed"));
     }
   }
 

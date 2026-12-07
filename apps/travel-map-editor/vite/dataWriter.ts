@@ -54,7 +54,10 @@ async function resolveGoogleMapsUrl(initialUrl: URL): Promise<string> {
   let current = initialUrl;
   for (let redirectCount = 0; redirectCount < 5; redirectCount += 1) {
     if (!isGoogleMapsUrl(current))
-      throw new RequestError("Only Google Maps share links can be resolved.");
+      throw new RequestError(
+        "mapLinkOnly",
+        "Only Google Maps share links can be resolved.",
+      );
 
     const response = await fetch(current, {
       redirect: "manual",
@@ -65,7 +68,10 @@ async function resolveGoogleMapsUrl(initialUrl: URL): Promise<string> {
     if (!location) return response.url;
     current = new URL(location, current);
   }
-  throw new RequestError("Google Maps link redirected too many times.");
+  throw new RequestError(
+    "mapLinkRedirects",
+    "Google Maps link redirected too many times.",
+  );
 }
 
 /**
@@ -168,6 +174,7 @@ export function dataWriter(dataRoot: string): Plugin {
                 target.hostname !== "maps.app.goo.gl")
             )
               throw new RequestError(
+                "mapLinkOnly",
                 "Only Google Maps share links can be resolved.",
               );
             const resolvedUrl = await resolveGoogleMapsUrl(target);
@@ -175,7 +182,10 @@ export function dataWriter(dataRoot: string): Plugin {
             return;
           }
           if (request.method !== "POST") {
-            sendJson(response, 405, { error: "Use POST for dataset changes." });
+            sendJson(response, 405, {
+              code: "badRequest",
+              error: "Use POST for dataset changes.",
+            });
             return;
           }
           const payload = await readJsonBody(request, WritePayloadSchema);
@@ -186,6 +196,7 @@ export function dataWriter(dataRoot: string): Plugin {
               !(await isUnchanged(path, payload.path, payload.base))
             ) {
               sendJson(response, 409, {
+                code: "conflict",
                 error:
                   "This file changed on disk since the editor read it. Reload before saving or deleting it.",
               });
@@ -193,7 +204,10 @@ export function dataWriter(dataRoot: string): Plugin {
             }
             if (request.url === "/write") {
               if (payload.value === undefined)
-                throw new RequestError("A write request must include a value.");
+                throw new RequestError(
+                  "badRequest",
+                  "A write request must include a value.",
+                );
               const document = DatasetDocumentSchema.parse({
                 path: payload.path,
                 value: payload.value,
@@ -211,7 +225,10 @@ export function dataWriter(dataRoot: string): Plugin {
               sendJson(response, 200, { ok: true });
               return;
             }
-            sendJson(response, 404, { error: "Unknown local data endpoint." });
+            sendJson(response, 404, {
+              code: "badRequest",
+              error: "Unknown local data endpoint.",
+            });
           });
           pending = operation.catch(() => undefined);
           await operation;

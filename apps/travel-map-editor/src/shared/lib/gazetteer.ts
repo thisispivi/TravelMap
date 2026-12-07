@@ -1,7 +1,7 @@
 import { Country, findCountry } from "@travelmap/core";
 import { z } from "zod";
 
-import { parseJsonResponse } from "@/data/httpResponse";
+import { parseJsonResponse, responseError } from "@/data/httpResponse";
 
 /*
  * Territories with their own ISO code but no polygon of their own on the
@@ -76,7 +76,7 @@ export async function searchWorldCities(
     `/__cities?q=${encodeURIComponent(trimmed)}&limit=${limit}`,
     { signal },
   );
-  if (!response.ok) throw new Error("City search failed.");
+  if (!response.ok) throw await responseError(response);
   const { matches } = await parseJsonResponse(response, CityResponseSchema);
 
   return matches.map((match) => ({

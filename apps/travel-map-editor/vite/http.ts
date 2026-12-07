@@ -6,16 +6,20 @@ const DEFAULT_BODY_LIMIT = 1_000_000;
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
 
 /**
- * An expected request failure whose message is safe to show to the author.
+ * An expected request failure the author can be told about. The editor shows
+ * the translation its `code` names; the English message is for logs and tests.
+ * @property {string} code - The editor's `errors.*` translation key
  * @property {number} status - The HTTP status the failure is reported with
  */
 export class RequestError extends Error {
   /**
    * Creates a failure that is the request's fault rather than the server's.
-   * @param {string} message - Author-facing explanation
+   * @param {string} code - The editor's `errors.*` translation key
+   * @param {string} message - English explanation
    * @param {number} [status=400] - HTTP status to respond with
    */
   constructor(
+    readonly code: string,
     message: string,
     readonly status = 400,
   ) {
@@ -38,11 +42,12 @@ export function assertLocalRequest(request: IncomingMessage): void {
     !address ||
     !["127.0.0.1", "::1", "::ffff:127.0.0.1"].includes(address)
   )
-    throw new RequestError("Local requests only.", 403);
+    throw new RequestError("localOnly", "Local requests only.", 403);
 
   const origin = request.headers.origin;
   if (origin && origin !== `http://${host}`)
     throw new RequestError(
+      "crossOrigin",
       "Cross-origin editor requests are not allowed.",
       403,
     );
@@ -64,14 +69,18 @@ export async function readJsonBody<T>(
     request.headers["content-type"]?.split(";")[0].trim().toLowerCase() !==
     "application/json"
   )
-    throw new RequestError("Expected an application/json request.");
+    throw new RequestError(
+      "badRequest",
+      "Expected an application/json request.",
+    );
 
   const chunks: Buffer[] = [];
   let size = 0;
   for await (const chunk of request) {
     const buffer = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
     size += buffer.byteLength;
-    if (size > limit) throw new RequestError("Request body is too large.");
+    if (size > limit)
+      throw new RequestError("bodyTooLarge", "Request body is too large.");
     chunks.push(buffer);
   }
 
@@ -79,7 +88,7 @@ export async function readJsonBody<T>(
   try {
     value = JSON.parse(Buffer.concat(chunks).toString("utf8"));
   } catch {
-    throw new RequestError("The request body is not valid JSON.");
+    throw new RequestError("badRequest", "The request body is not valid JSON.");
   }
   return schema.parse(value);
 }
@@ -102,7 +111,7 @@ export function sendJson(
 
 /**
  * Reports a failed request in the shape the editor's fetch helpers read. An
- * expected failure keeps its own message; anything else is the server's fault,
+ * expected failure keeps its own code and message; anything else is the server's fault,
  * so the browser gets only the fallback text and the real error goes to the
  * dev-server terminal, where the author can actually act on it.
  * @param {ServerResponse} response - HTTP response
@@ -116,16 +125,20 @@ export function sendError(
   fallback: string,
 ): void {
   if (error instanceof RequestError) {
-    sendJson(response, error.status, { error: error.message });
+    sendJson(response, error.status, {
+      code: error.code,
+      error: error.message,
+    });
     return;
   }
   if (error instanceof ZodError) {
     sendJson(response, 400, {
+      code: "invalidData",
       error:
         "The submitted data is invalid. Check the document fields and try again.",
     });
     return;
   }
   console.error(error);
-  sendJson(response, 500, { error: fallback });
+  sendJson(response, 500, { code: "unexpected", error: fallback });
 }

@@ -9,7 +9,7 @@ import {
   TripJsonSchema,
 } from "@travelmap/core";
 
-import { readResponseError } from "./httpResponse";
+import { responseError } from "./httpResponse";
 import { DEFAULT_CONFIG } from "./siteConfig";
 
 /**
@@ -272,7 +272,7 @@ async function callWriter(endpoint: string, body: object): Promise<void> {
     headers: { "Content-Type": "application/json" },
     method: "POST",
   });
-  if (!response.ok) throw new Error(await readResponseError(response));
+  if (!response.ok) throw await responseError(response);
 }
 
 /**
