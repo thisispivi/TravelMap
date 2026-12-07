@@ -134,7 +134,7 @@ function zoneJumpOf(trip: Trip): RecordHolder[] {
   ])
     .map((city) => ({
       city,
-      offset: getCityOffsetMinutesOnDate("en-US", city, trip.sDate),
+      offset: getCityOffsetMinutesOnDate(city, trip.sDate),
     }))
     .toSorted((a, b) => a.offset - b.offset);
   const low = clocks[0];

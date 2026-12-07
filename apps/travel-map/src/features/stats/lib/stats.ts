@@ -9,7 +9,7 @@ import {
   visitedCountries,
   visitedTrips,
 } from "@/data/world";
-import { getNumberOfTimezonesJumped } from "@/shared/lib/timezone";
+import { countTimezonesVisited } from "@/shared/lib/timezone";
 
 import { getTravelClock } from "./clock";
 import { getContinentStats } from "./continents";
@@ -131,7 +131,7 @@ function computeStats() {
       lived: livedCities,
       trips: visitedTrips,
     }),
-    timezones: getNumberOfTimezonesJumped(visitedCities),
+    timezones: countTimezonesVisited(visitedCities),
     toMoon: km / MOON_DISTANCE_KM,
     totalContinents: TOTAL_CONTINENTS,
     totalCountries: TOTAL_COUNTRIES,
