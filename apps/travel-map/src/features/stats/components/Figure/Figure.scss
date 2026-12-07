@@ -1,0 +1,76 @@
+@use "variables" as v;
+@use "mixins" as m;
+
+.stats-tile {
+  &--figure {
+    justify-content: space-between;
+    gap: v.$space3;
+  }
+
+  /* A habit in a short tile: label on the left, value on the right. */
+  &--inline {
+    flex-direction: row;
+    align-items: center;
+    padding-block: v.$space3;
+  }
+
+  /* The value drops beneath the label once the tile cannot hold both on a line. */
+  &--inline {
+    flex-wrap: wrap;
+  }
+
+  &--inline &__label {
+    flex: 1 1 max-content;
+    min-width: 0;
+  }
+
+  &--inline &__value {
+    flex: none;
+    font-size: v.$headingLg;
+    white-space: nowrap;
+  }
+
+  &__label {
+    @include m.eyebrow();
+    display: flex;
+    align-items: center;
+    gap: v.$space2;
+  }
+
+  &__icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: v.$accentSoft;
+    color: v.$accentInk;
+
+    svg {
+      width: 0.9375rem;
+      height: 0.9375rem;
+    }
+  }
+
+  /* The logo's three colours take turns down the figures. */
+  &--figure:nth-child(3n + 2) &__icon {
+    background: v.$greenSoft;
+    color: v.$greenInk;
+  }
+
+  &--figure:nth-child(3n) &__icon {
+    background: v.$blueSoft;
+    color: v.$blueInk;
+  }
+
+  &__value {
+    color: v.$ink;
+    font-size: v.$headingXl;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    @include m.figure();
+  }
+}

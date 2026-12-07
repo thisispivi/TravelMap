@@ -1,0 +1,86 @@
+@use "variables" as v;
+@use "mixins" as m;
+
+.stats-tile {
+  /* A compass while the tile has the room, a plain two-by-two once it has not. */
+  &__compass {
+    display: grid;
+    grid-template-areas:
+      ". north ."
+      "west center east"
+      ". south .";
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: v.$space2;
+
+    /* Too narrow for three columns on a phone, and at half of a tablet's six. */
+    @container stats (max-width: 24rem) or ((min-width: 40rem) and (max-width: 56rem)) {
+      grid-template-areas:
+        "north south"
+        "west east"
+        "center center";
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &__edge {
+    @include m.bare-button();
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.125rem;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: v.$space2;
+    border-radius: v.$radiusSm;
+    background: v.$cardSunken;
+    text-align: center;
+    @include m.transition(background);
+
+    @include m.hover() {
+      background: v.$cardSunkenHover;
+    }
+
+    @each $edge in north, south, east, west {
+      &--#{$edge} {
+        grid-area: $edge;
+      }
+    }
+  }
+
+  &__edge-name {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: v.$space1;
+    max-width: 100%;
+    color: v.$ink;
+    font-size: v.$bodySm;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  &__edge-coordinate {
+    color: v.$ink3;
+    font-size: v.$caption;
+    font-weight: 600;
+    @include m.figure();
+  }
+
+  &__compass-center {
+    grid-area: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.125rem;
+    min-width: 0;
+    text-align: center;
+  }
+
+  &__compass-mark {
+    width: 2rem;
+    height: 2rem;
+    color: v.$ink3;
+  }
+}

@@ -1,0 +1,49 @@
+@use "variables" as v;
+@use "mixins" as m;
+
+.stats-tile {
+  &__lines {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: v.$space3 v.$space5;
+    list-style: none;
+  }
+
+  &__line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: v.$space3;
+  }
+
+  &__line-body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__line-name {
+    color: v.$ink;
+    font-size: v.$bodySm;
+    font-weight: 650;
+  }
+
+  &__line-trips {
+    color: v.$ink3;
+    font-size: v.$caption;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  &__line--empty &__line-name {
+    color: v.$ink3;
+  }
+
+  &__line-count {
+    flex: none;
+    color: v.$ink;
+    font-size: v.$bodyLg;
+    font-weight: 750;
+    @include m.figure();
+  }
+}

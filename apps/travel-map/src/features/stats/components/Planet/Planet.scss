@@ -1,0 +1,18 @@
+@use "mixins" as m;
+
+.stats-tile {
+  &__planet {
+    display: flex;
+    flex: none;
+  }
+
+  &__planet-image {
+    width: 4rem;
+    height: 4rem;
+
+    @include m.compact() {
+      width: 3rem;
+      height: 3rem;
+    }
+  }
+}

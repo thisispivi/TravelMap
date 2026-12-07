@@ -1,0 +1,58 @@
+@use "variables" as v;
+@use "mixins" as m;
+
+.stats-tile {
+  /* A column per year, drawn with flexbox: no chart library. */
+  &__years {
+    display: flex;
+    flex: 1;
+    align-items: stretch;
+    gap: v.$space1;
+    min-height: 12rem;
+    list-style: none;
+  }
+
+  &__year {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: v.$space1;
+    min-width: 0;
+  }
+
+  &__year-value {
+    flex: none;
+    color: v.$ink2;
+    font-size: v.$micro;
+    line-height: 0.875rem;
+    font-weight: 700;
+    @include m.figure();
+  }
+
+  /* The count rides on top of its bar, however tall the bar grows. */
+  &__year-track {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.125rem;
+    width: 100%;
+    max-width: 2.5rem;
+  }
+
+  &__year-bar {
+    width: 100%;
+    border-radius: v.$radiusXs v.$radiusXs 0.125rem 0.125rem;
+    background: linear-gradient(to top, v.$accent, v.$blue);
+    transform-origin: bottom center;
+  }
+
+  &__year-label {
+    color: v.$ink3;
+    font-size: v.$micro;
+    font-weight: 700;
+    @include m.figure();
+  }
+}

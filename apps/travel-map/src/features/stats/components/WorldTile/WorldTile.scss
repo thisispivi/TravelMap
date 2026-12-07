@@ -1,0 +1,34 @@
+@use "variables" as v;
+
+.stats-tile {
+  /* The share of the world's countries, as a ring that fills to it. */
+  &__world {
+    position: relative;
+    display: grid;
+    flex: 1;
+    place-items: center;
+  }
+
+  &__ring-track,
+  &__ring-fill {
+    fill: none;
+    stroke-width: 10;
+  }
+
+  &__ring-track {
+    stroke: v.$cardSunken;
+  }
+
+  &__ring-fill {
+    stroke: v.$green;
+    stroke-linecap: round;
+  }
+
+  &__world-share {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
