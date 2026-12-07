@@ -1,0 +1,106 @@
+@use "variables" as v;
+@use "mixins" as m;
+
+.stats-tile {
+  /* The flights split by reach: a donut beside its legend, under it when narrow. */
+  &__flight-types {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: v.$space4;
+  }
+
+  &__donut {
+    position: relative;
+    display: grid;
+    flex: 0 1 11rem;
+    place-items: center;
+  }
+
+  &__donut-segment {
+    fill: none;
+    stroke: var(--segment-color);
+    stroke-linecap: round;
+    stroke-width: 10;
+    @include m.transition(opacity, v.$durationFast);
+
+    &--muted {
+      opacity: 0.3;
+    }
+  }
+
+  &__donut-total {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+  }
+
+  &__flight-legend {
+    display: flex;
+    flex: 1 1 13rem;
+    flex-direction: column;
+    gap: v.$space1;
+    min-width: 0;
+    list-style: none;
+  }
+
+  &__flight-row {
+    @include m.bare-button();
+    @include m.transition(background);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: v.$space2;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: v.$space1 v.$space2;
+    border-radius: v.$radiusSm;
+    text-align: left;
+
+    &--active {
+      background: v.$cardSunken;
+    }
+  }
+
+  &__flight-dot {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    background: var(--segment-color);
+  }
+
+  &__flight-name {
+    color: v.$ink;
+    font-size: v.$bodySm;
+    font-weight: 650;
+  }
+
+  &__flight-count {
+    color: v.$ink;
+    font-size: v.$bodySm;
+    font-weight: 750;
+    @include m.figure();
+  }
+
+  &__flight-detail {
+    grid-column: 2 / -1;
+    color: v.$ink3;
+    font-size: v.$caption;
+    font-weight: 600;
+    @include m.figure();
+  }
+
+  /* The same figures for a screen reader, out of sight but not out of the tree. */
+  &__flight-table {
+    position: absolute;
+    width: 0.0625rem;
+    height: 0.0625rem;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

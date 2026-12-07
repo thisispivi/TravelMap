@@ -1,0 +1,18 @@
+@use "variables" as v;
+
+.stats-tile {
+  /* Each flag stays with its name when a long pair of places wraps. */
+  &__places {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.125rem v.$space2;
+  }
+
+  &__place {
+    display: inline-flex;
+    align-items: center;
+    gap: v.$space1;
+    min-width: 0;
+  }
+}

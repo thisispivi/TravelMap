@@ -1,0 +1,42 @@
+@use "variables" as v;
+@use "mixins" as m;
+
+.stats-tile {
+  &__continents {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    align-items: center;
+    gap: v.$space5;
+  }
+
+  /* The map's continent groups carry the ids its source file gave them. */
+  &__continents-map {
+    width: 100%;
+    max-height: 13rem;
+    height: auto;
+
+    #Africa * {
+      fill: var(--fill-africa);
+    }
+
+    #Asia * {
+      fill: var(--fill-asia);
+    }
+
+    #Europe * {
+      fill: var(--fill-europe);
+    }
+
+    #NorthAmerica * {
+      fill: var(--fill-north_america);
+    }
+
+    #Oceania * {
+      fill: var(--fill-oceania);
+    }
+
+    #SouthAmerica * {
+      fill: var(--fill-south_america);
+    }
+  }
+}

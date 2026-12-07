@@ -1,0 +1,99 @@
+@use "variables" as v;
+@use "mixins" as m;
+
+.stats-tile {
+  /* Two rows side by side when there is room, one over the other when not. */
+  &__records--pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: v.$space2;
+  }
+
+  &__clock-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: v.$space1 v.$space4;
+  }
+
+  &__clock-key {
+    display: inline-flex;
+    align-items: center;
+    gap: v.$space2;
+    color: v.$ink2;
+    font-size: v.$caption;
+    font-weight: 650;
+
+    &::before {
+      content: "";
+      width: 0.625rem;
+      height: 0.625rem;
+      border-radius: 50%;
+      background: var(--clock-color);
+    }
+
+    &--departures {
+      --clock-color: #{v.$accent};
+    }
+
+    &--arrivals {
+      --clock-color: #{v.$blue};
+    }
+  }
+
+  /* Departures rise from the baseline and arrivals hang from it, on one scale. */
+  &__clock {
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(24, minmax(0, 1fr));
+    gap: 0.125rem;
+    min-height: 10rem;
+    padding-bottom: 1.25rem;
+  }
+
+  &__clock-hour {
+    position: relative;
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 0.125rem;
+    min-width: 0;
+  }
+
+  &__clock-side {
+    display: flex;
+    flex-direction: column;
+
+    &--departures {
+      justify-content: flex-end;
+    }
+  }
+
+  &__clock-bar {
+    display: block;
+    width: 100%;
+    min-width: 0;
+
+    &--departures {
+      border-radius: 0.1875rem 0.1875rem 0 0;
+      background: v.$accent;
+      transform-origin: bottom center;
+    }
+
+    &--arrivals {
+      border-radius: 0 0 0.1875rem 0.1875rem;
+      background: v.$blue;
+      transform-origin: top center;
+    }
+  }
+
+  &__clock-tick {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: v.$space1;
+    color: v.$ink3;
+    font-size: v.$micro;
+    font-weight: 700;
+    white-space: nowrap;
+    @include m.figure();
+  }
+}

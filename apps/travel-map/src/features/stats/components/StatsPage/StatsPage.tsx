@@ -21,26 +21,25 @@ import {
 import { ReactNode } from "react";
 
 import { getCurrencyDisplay } from "../../lib/countries";
+import { kilometresIn } from "../../lib/kilometres";
 import { stats } from "../../lib/stats";
+import { ClockTile } from "../ClockTile/ClockTile";
+import { CompaniesTile } from "../CompaniesTile/CompaniesTile";
+import { ContinentsTile } from "../ContinentsTile/ContinentsTile";
+import { DistanceTile } from "../DistanceTile/DistanceTile";
+import { EdgesTile } from "../EdgesTile/EdgesTile";
+import { Figure } from "../Figure/Figure";
+import { FlightTypesTile } from "../FlightTypesTile/FlightTypesTile";
+import { HemispheresTile } from "../HemispheresTile/HemispheresTile";
+import { LinesTile } from "../LinesTile/LinesTile";
+import { RecordsTile } from "../RecordsTile/RecordsTile";
 import { StatBars } from "../StatBars/StatBars";
-import {
-  ClockTile,
-  CompaniesTile,
-  FlightTypesTile,
-  RecordsTile,
-  TopPlacesTile,
-  TopTripsTile,
-  WondersTile,
-} from "./StatsPage.journeys";
-import { Card, Figure, kilometresIn, YearChart } from "./StatsPage.parts";
-import {
-  ContinentsTile,
-  DistanceTile,
-  EdgesTile,
-  HemispheresTile,
-  LinesTile,
-  WorldTile,
-} from "./StatsPage.places";
+import { StatTile } from "../StatTile/StatTile";
+import { TopPlacesTile } from "../TopPlacesTile/TopPlacesTile";
+import { TopTripsTile } from "../TopTripsTile/TopTripsTile";
+import { WondersTile } from "../WondersTile/WondersTile";
+import { WorldTile } from "../WorldTile/WorldTile";
+import { YearChart } from "../YearChart/YearChart";
 
 /**
  * StatsPage component
@@ -129,7 +128,7 @@ export function StatsPage(): ReactNode {
             value={stats.photos}
           />
 
-          <Card area="currencies" title={t("stats.currencies")}>
+          <StatTile area="currencies" title={t("stats.currencies")}>
             <ul className="stats-tile__chips">
               {stats.currencies.map((country) => {
                 const currency = getCurrencyDisplay(country, currLanguage);
@@ -144,7 +143,7 @@ export function StatsPage(): ReactNode {
                 );
               })}
             </ul>
-          </Card>
+          </StatTile>
 
           <ContinentsTile />
 
@@ -152,7 +151,7 @@ export function StatsPage(): ReactNode {
 
           <WorldTile />
 
-          <Card area="countries" title={t("stats.byCountry")}>
+          <StatTile area="countries" title={t("stats.byCountry")}>
             <StatBars
               bars={stats.countriesByCities
                 .slice(0, 8)
@@ -168,9 +167,9 @@ export function StatsPage(): ReactNode {
                   value: cities,
                 }))}
             />
-          </Card>
+          </StatTile>
 
-          <Card area="modes" title={t("stats.modes")}>
+          <StatTile area="modes" title={t("stats.modes")}>
             <StatBars
               bars={stats.modes.map(({ mode, count, km, minutes }) => ({
                 color: MODE_COLORS[mode],
@@ -185,7 +184,7 @@ export function StatsPage(): ReactNode {
                 value: count,
               }))}
             />
-          </Card>
+          </StatTile>
 
           {stats.flightTypes.count > 0 ? <FlightTypesTile /> : null}
 
@@ -205,7 +204,7 @@ export function StatsPage(): ReactNode {
 
           <WondersTile />
 
-          <Card area="days" title={t("stats.daysPerYear")}>
+          <StatTile area="days" title={t("stats.daysPerYear")}>
             <YearChart
               unit={(count) => t("stats.tooltip.days", { count })}
               years={stats.perYear.map(({ year, days }) => ({
@@ -213,9 +212,9 @@ export function StatsPage(): ReactNode {
                 year,
               }))}
             />
-          </Card>
+          </StatTile>
 
-          <Card area="trips" title={t("stats.tripsPerYear")}>
+          <StatTile area="trips" title={t("stats.tripsPerYear")}>
             <YearChart
               unit={(count) => t("stats.tooltip.trips", { count })}
               years={stats.perYear.map(({ year, trips }) => ({
@@ -223,7 +222,7 @@ export function StatsPage(): ReactNode {
                 year,
               }))}
             />
-          </Card>
+          </StatTile>
 
           {stats.companies.length > 0 ? <CompaniesTile /> : null}
         </div>

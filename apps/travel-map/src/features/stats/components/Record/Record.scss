@@ -1,0 +1,87 @@
+@use "variables" as v;
+@use "mixins" as m;
+
+.stats-tile {
+  &__record-row {
+    display: flex;
+    align-items: flex-start;
+    gap: v.$space3;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: v.$space2;
+    border-radius: v.$radiusSm;
+    color: inherit;
+    text-align: left;
+
+    &--link {
+      @include m.bare-button();
+      @include m.transition(background);
+      padding: v.$space2;
+      text-decoration: none;
+
+      @include m.hover() {
+        background: v.$cardSunken;
+      }
+
+      &:focus-visible {
+        @include m.focus-ring();
+      }
+    }
+  }
+
+  &__record-icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: v.$accentSoft;
+    color: v.$accentInk;
+
+    svg {
+      width: 1.125rem;
+      height: 1.125rem;
+    }
+  }
+
+  &__record:nth-child(3n + 2) &__record-icon {
+    background: v.$greenSoft;
+    color: v.$greenInk;
+  }
+
+  &__record:nth-child(3n) &__record-icon {
+    background: v.$blueSoft;
+    color: v.$blueInk;
+  }
+
+  &__record-body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__record-label {
+    @include m.eyebrow();
+  }
+
+  &__record-value {
+    color: v.$ink;
+    font-size: v.$headingMd;
+    font-weight: 750;
+    @include m.figure();
+  }
+
+  &__record-detail,
+  &__record-runner-up {
+    color: v.$ink3;
+    font-size: v.$caption;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  &__record-detail {
+    color: v.$ink2;
+  }
+}
