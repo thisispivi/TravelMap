@@ -1,16 +1,41 @@
-import { TravelType } from "@travelmap/core";
+import { City } from "@travelmap/core";
+
+/**
+ * Flight distance category relative to country and continent boundaries.
+ * @property {string} NATIONAL - A flight within one country
+ * @property {string} INTERNATIONAL - A flight between countries of one continent
+ * @property {string} INTERCONTINENTAL - A flight between continents
+ */
+export enum FlightReach {
+  NATIONAL = "national",
+  INTERNATIONAL = "international",
+  INTERCONTINENTAL = "intercontinental",
+}
+
+/**
+ * Classifies a flight by how far it reaches across borders.
+ * @param {City} from - Where the flight left
+ * @param {City} to - Where it landed
+ * @returns {FlightReach} National, international or intercontinental
+ */
+export function flightReach(from: City, to: City): FlightReach {
+  if (from.country === to.country) return FlightReach.NATIONAL;
+  return from.country.continent === to.country.continent
+    ? FlightReach.INTERNATIONAL
+    : FlightReach.INTERCONTINENTAL;
+}
 
 /** What a flight type's segment is sized by. */
 export type FlightMeasure = "count" | "km";
 
 /**
  * The flights of one type.
- * @property {TravelType} type - National, international or intercontinental
+ * @property {FlightReach} type - National, international or intercontinental
  * @property {number} count - Flights taken
  * @property {number} km - Kilometres flown
  */
 interface FlightTypeStat {
-  type: TravelType;
+  type: FlightReach;
   count: number;
   km: number;
 }
@@ -48,11 +73,11 @@ const DONUT_MIN_LENGTH = 0.001;
 
 /**
  * One flight as the statistics count it.
- * @property {TravelType} type - How far across borders it reached
+ * @property {FlightReach} type - How far across borders it reached
  * @property {number} km - Kilometres flown
  */
 export interface FlightRecord {
-  type: TravelType;
+  type: FlightReach;
   km: number;
 }
 
@@ -64,7 +89,7 @@ export interface FlightRecord {
  * @returns {FlightTypeStats} The totals and the types flown
  */
 export function getFlightTypeStats(flights: FlightRecord[]): FlightTypeStats {
-  const types = Object.values(TravelType).flatMap((type) => {
+  const types = Object.values(FlightReach).flatMap((type) => {
     const ofType = flights.filter((flight) => flight.type === type);
     if (ofType.length === 0) return [];
     return [

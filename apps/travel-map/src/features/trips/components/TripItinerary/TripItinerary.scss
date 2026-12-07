@@ -123,7 +123,7 @@ $stayCapLift: 0.0625rem;
 /*
  * A ride as a two-part boarding pass. Cities share the first row with the
  * duration and distance between them; the clocks, when known, take a second
- * row under their cities. The stub below the tear names the mode and operator.
+ * row under their cities. The stub below the tear names the mode and company.
  */
 .leg-card {
   filter: v.$cardDrop;
@@ -242,7 +242,7 @@ $stayCapLift: 0.0625rem;
     height: 1rem;
   }
 
-  &__operator {
+  &__company {
     display: flex;
     align-items: center;
     gap: v.$space2;
@@ -260,7 +260,7 @@ $stayCapLift: 0.0625rem;
     object-fit: contain;
   }
 
-  &__operator-name {
+  &__company-name {
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;

@@ -37,7 +37,7 @@ import { cityOptions } from "@/shared/lib/placeOptions";
 import { PhotosField } from "../PhotosField/PhotosField";
 
 /**
- * Lists the operators a ride can name, with their logo when one is set: those
+ * Lists the companies a ride can name, with their logo when one is set: those
  * tagged with its mode, any not tagged yet, and whichever it already names, so
  * a retagged company does not vanish from the rides that use it.
  * @param {DatasetSnapshot} dataset - The current dataset
@@ -80,7 +80,7 @@ interface RideCompanyFieldProps {
 
 /**
  * RideCompanyField component
- * The company picker for a ride whose only operator detail is its company: a
+ * The company picker for a ride whose only company detail is its company: a
  * ferry, a bus or a taxi.
  * @component
  * @param {RideCompanyFieldProps} props - The field props
@@ -243,7 +243,7 @@ export function LegEditor({
     distance && from && to
       ? resolveLegDuration(leg, distance.value, from.timeZone, to.timeZone)
       : undefined;
-  const operator = legCompany(leg);
+  const company = legCompany(leg);
   const departs = leg.depart?.split("T")[1];
   const arrives = leg.arrive?.split("T")[1];
   const times =
@@ -258,8 +258,8 @@ export function LegEditor({
       ? `${distance.estimated ? "~" : ""}${Math.round(distance.value)} km`
       : null,
     [
-      operator
-        ? (dataset.config.value.companies?.[operator]?.name ?? operator)
+      company
+        ? (dataset.config.value.companies?.[company]?.name ?? company)
         : null,
       leg.flight?.number,
     ]

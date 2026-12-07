@@ -63,7 +63,7 @@ export function getTravelClock(trips: Trip[]): TravelClock {
     departures: Array.from({ length: 24 }, () => 0),
   };
   const byDate = trips.toSorted(
-    (a, b) => a.sDate.getTime() - b.sDate.getTime(),
+    (a, b) => a.start.getTime() - b.start.getTime(),
   );
 
   for (const trip of byDate)

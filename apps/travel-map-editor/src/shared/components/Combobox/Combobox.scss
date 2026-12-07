@@ -39,7 +39,7 @@
   /*
    * The flag pack draws a landscape flag inside a square viewBox, so a circular
    * frame clips its left and right edges. A landscape frame the flag's own
-   * shape holds the whole thing, and `contain` keeps a square operator logo
+   * shape holds the whole thing, and `contain` keeps a square company logo
    * intact inside the same frame. Flags and logos stand on their own; only a
    * glyph gets a tinted frame, since it has no shape of its own.
    */

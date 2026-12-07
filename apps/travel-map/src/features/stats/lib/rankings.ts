@@ -64,7 +64,7 @@ export function getTripRankings(
   trips: Trip[],
 ): Record<TripMeasure, RankedTrip[]> {
   const byDate = trips.toSorted(
-    (a, b) => a.sDate.getTime() - b.sDate.getTime(),
+    (a, b) => a.start.getTime() - b.start.getTime(),
   );
 
   return {
@@ -90,7 +90,7 @@ export function getPlaceRankings(
   const { trips, lived, photosOf } = sources;
   const livedIn = new Set(lived);
   const stays = trips
-    .toSorted((a, b) => a.sDate.getTime() - b.sDate.getTime())
+    .toSorted((a, b) => a.start.getTime() - b.start.getTime())
     .flatMap((trip) => trip.stays)
     .filter(({ city }) => !livedIn.has(city));
   const cities = unique(stays.map(({ city }) => city));

@@ -172,7 +172,7 @@ function SlotView({ slot, isTopRow, onSelect }: SlotViewProps): ReactNode {
     case "stamp": {
       const first = slot.entries[0];
       const date = first
-        ? formatDateRangeShort({ locale: currLanguage, sDateInput: first.date })
+        ? formatDateRangeShort({ locale: currLanguage, start: first.date })
         : "";
       const city = first?.city.getLocalizedName(currLanguage) ?? "";
       return (

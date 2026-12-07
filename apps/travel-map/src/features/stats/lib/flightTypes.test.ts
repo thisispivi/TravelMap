@@ -1,24 +1,54 @@
-import { TravelType } from "@travelmap/core";
+import { City } from "@travelmap/core";
 import { describe, expect, it } from "vitest";
 
-import { getDonutSegments, getFlightTypeStats } from "./flightTypes";
+import {
+  FlightReach,
+  flightReach,
+  getDonutSegments,
+  getFlightTypeStats,
+} from "./flightTypes";
+
+/**
+ * Builds a city that only knows its country.
+ * @param {object} country - The country, compared by identity
+ * @returns {City} The stand-in city
+ */
+function cityIn(country: object): City {
+  /* flightReach reads only the country and its continent. */
+  return { country } as unknown as City;
+}
+
+describe("flightReach", () => {
+  const italy = { continent: "europe" };
+  const rome = cityIn(italy);
+
+  it("names a flight by the borders it crosses", () => {
+    expect(flightReach(rome, cityIn(italy))).toBe(FlightReach.NATIONAL);
+    expect(flightReach(rome, cityIn({ continent: "europe" }))).toBe(
+      FlightReach.INTERNATIONAL,
+    );
+    expect(flightReach(rome, cityIn({ continent: "asia" }))).toBe(
+      FlightReach.INTERCONTINENTAL,
+    );
+  });
+});
 
 describe("getFlightTypeStats", () => {
   it("counts flights and adds up kilometres for every type", () => {
     expect(
       getFlightTypeStats([
-        { km: 9000, type: TravelType.INTERCONTINENTAL },
-        { km: 400, type: TravelType.NATIONAL },
-        { km: 600, type: TravelType.NATIONAL },
-        { km: 1500, type: TravelType.INTERNATIONAL },
+        { km: 9000, type: FlightReach.INTERCONTINENTAL },
+        { km: 400, type: FlightReach.NATIONAL },
+        { km: 600, type: FlightReach.NATIONAL },
+        { km: 1500, type: FlightReach.INTERNATIONAL },
       ]),
     ).toEqual({
       count: 4,
       km: 11500,
       types: [
-        { count: 2, km: 1000, type: TravelType.NATIONAL },
-        { count: 1, km: 1500, type: TravelType.INTERNATIONAL },
-        { count: 1, km: 9000, type: TravelType.INTERCONTINENTAL },
+        { count: 2, km: 1000, type: FlightReach.NATIONAL },
+        { count: 1, km: 1500, type: FlightReach.INTERNATIONAL },
+        { count: 1, km: 9000, type: FlightReach.INTERCONTINENTAL },
       ],
     });
   });
@@ -26,9 +56,9 @@ describe("getFlightTypeStats", () => {
   it("leaves out the types never flown", () => {
     expect(
       getFlightTypeStats([
-        { km: 500, type: TravelType.INTERNATIONAL },
+        { km: 500, type: FlightReach.INTERNATIONAL },
       ]).types.map(({ type }) => type),
-    ).toEqual([TravelType.INTERNATIONAL]);
+    ).toEqual([FlightReach.INTERNATIONAL]);
   });
 
   it("has nothing to split without flights", () => {
@@ -38,14 +68,14 @@ describe("getFlightTypeStats", () => {
   it("counts a flight with no usable distance without spoiling the kilometres", () => {
     expect(
       getFlightTypeStats([
-        { km: Number.NaN, type: TravelType.NATIONAL },
-        { km: 0, type: TravelType.NATIONAL },
-        { km: 300, type: TravelType.NATIONAL },
+        { km: Number.NaN, type: FlightReach.NATIONAL },
+        { km: 0, type: FlightReach.NATIONAL },
+        { km: 300, type: FlightReach.NATIONAL },
       ]),
     ).toEqual({
       count: 3,
       km: 300,
-      types: [{ count: 3, km: 300, type: TravelType.NATIONAL }],
+      types: [{ count: 3, km: 300, type: FlightReach.NATIONAL }],
     });
   });
 });

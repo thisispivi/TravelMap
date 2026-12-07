@@ -1,7 +1,7 @@
 @use "variables" as v;
 @use "mixins" as m;
 
-/* Operators as rows that open in place, like the itinerary's tickets. */
+/* Companies as rows that open in place, like the itinerary's tickets. */
 .transport-companies {
   display: flex;
   flex-direction: column;

@@ -36,10 +36,10 @@ import {
  */
 function formatDays(from: string, to: string, locale: string): string {
   const label = formatDateRangeShort({
-    eDateInput: from === to ? undefined : parseLocalDate(to),
+    end: from === to ? undefined : parseLocalDate(to),
     includeWeekday: true,
     locale,
-    sDateInput: parseLocalDate(from),
+    start: parseLocalDate(from),
     showYear: false,
   });
   return label.charAt(0).toLocaleUpperCase() + label.slice(1);
@@ -66,7 +66,7 @@ interface LegCardProps {
 /**
  * LegStub component
  * The tear-off part of a ride's pass: the mode in its colour, and the
- * operator's logo, name and flight number when they are recorded.
+ * company's logo, name and flight number when they are recorded.
  * @component
  * @param {LegCardProps} props - The stub props
  * @param {TripLeg} props.leg - The ride
@@ -74,7 +74,7 @@ interface LegCardProps {
  */
 function LegStub({ leg }: LegCardProps): ReactNode {
   const { t } = useLanguage(["home"]);
-  const operator = leg.company ? resolveCompany(leg.company) : undefined;
+  const company = leg.company ? resolveCompany(leg.company) : undefined;
   const number = leg.flight?.number;
 
   return (
@@ -83,18 +83,18 @@ function LegStub({ leg }: LegCardProps): ReactNode {
         <TransportModeIcon className="leg-card__mode-icon" mode={leg.mode} />
         {t(`common:mode.${leg.mode}`)}
       </span>
-      {operator || number ? (
-        <span className="leg-card__operator">
-          {operator?.logo ? (
+      {company || number ? (
+        <span className="leg-card__company">
+          {company?.logo ? (
             <img
               alt=""
               aria-hidden="true"
               className="leg-card__logo"
-              src={operator.logo}
+              src={company.logo}
             />
           ) : null}
-          <span className="leg-card__operator-name">
-            {[operator?.name, number].filter(Boolean).join(" · ")}
+          <span className="leg-card__company-name">
+            {[company?.name, number].filter(Boolean).join(" · ")}
           </span>
         </span>
       ) : null}

@@ -120,7 +120,7 @@ describe("getLineCrossings", () => {
     ]),
   ]);
   const byDate = trips.toSorted(
-    (a, b) => a.sDate.getTime() - b.sDate.getTime(),
+    (a, b) => a.start.getTime() - b.start.getTime(),
   );
 
   /**

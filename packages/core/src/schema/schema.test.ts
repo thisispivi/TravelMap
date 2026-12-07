@@ -298,7 +298,7 @@ describe("transport companies", () => {
 describe("authored transport legs", () => {
   const leg = { mode: "plane", toId: "tokyo" };
 
-  it("accepts any operator id, so a fork can name its own airlines", () => {
+  it("accepts any company id, so a fork can name its own airlines", () => {
     expect(
       TripJsonSchema.safeParse({
         ...trip,
@@ -329,7 +329,7 @@ describe("authored transport legs", () => {
     ).toBe(true);
   });
 
-  it("rejects an empty operator id rather than storing a blank name", () => {
+  it("rejects an empty company id rather than storing a blank name", () => {
     expect(
       TripJsonSchema.safeParse({
         ...trip,

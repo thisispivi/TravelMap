@@ -142,7 +142,7 @@ describe("buildWorld", () => {
 
     expect(trip.stays[0].city).toBe(world.citiesById.get("rome"));
     expect(trip.origin).toBe(world.citiesById.get("cagliari"));
-    expect(trip.sDate).toEqual(new Date(2026, 4, 1));
+    expect(trip.start).toEqual(new Date(2026, 4, 1));
   });
 
   it("starts every leg where the previous one ended", () => {

@@ -28,7 +28,7 @@ type TileArea =
   | "lines"
   | "modes"
   | "records"
-  | "operators"
+  | "companies"
   | "topPlaces"
   | "topTrips"
   | "trips"

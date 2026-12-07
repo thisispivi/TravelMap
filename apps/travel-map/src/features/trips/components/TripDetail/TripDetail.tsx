@@ -108,9 +108,9 @@ export function TripDetail(): ReactNode {
           <div className="trip-detail__heading">
             <p className="trip-detail__dates">
               {formatDateRangeShort({
-                eDateInput: trip.eDate,
+                end: trip.end,
                 locale: currLanguage,
-                sDateInput: trip.sDate,
+                start: trip.start,
               })}
             </p>
             <h1 className="trip-detail__title">

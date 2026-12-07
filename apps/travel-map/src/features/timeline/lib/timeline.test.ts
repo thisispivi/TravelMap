@@ -13,16 +13,16 @@ import {
  * Builds the only part of a trip the timeline reads.
  * @param {string} start - YYYY-MM-DD start
  * @param {number} days - How many days it lasted
- * @returns {{ sDate: Date; getDurationInDays: () => number }} A trip stand-in
+ * @returns {{ start: Date; getDurationInDays: () => number }} A trip stand-in
  */
 function trip(
   start: string,
   days: number,
-): { sDate: Date; getDurationInDays: () => number } {
+): { start: Date; getDurationInDays: () => number } {
   const [year, month, day] = start.split("-").map(Number);
   return {
     getDurationInDays: () => days,
-    sDate: new Date(year, month - 1, day),
+    start: new Date(year, month - 1, day),
   };
 }
 

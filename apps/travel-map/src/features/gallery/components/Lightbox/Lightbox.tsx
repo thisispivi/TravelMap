@@ -273,9 +273,9 @@ export function Lightbox(): ReactNode {
           </span>
           <span className="lightbox__date">
             {formatDateRangeShort({
-              eDateInput: section.eDate,
+              end: section.end,
               locale: currLanguage,
-              sDateInput: section.sDate,
+              start: section.start,
             })}
           </span>
         </p>

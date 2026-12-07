@@ -9,8 +9,8 @@ import { visitedTrips } from "./world";
  * @property {string} key - A stable id for the visit
  * @property {City} city - Where the photos were taken
  * @property {Trip} trip - The trip the visit belongs to
- * @property {Date} sDate - When the visit started
- * @property {Date} eDate - When it ended
+ * @property {Date} start - When the visit started
+ * @property {Date} end - When it ended
  * @property {Gallery} gallery - The part of a manifest holding the visit's photos
  * @property {number} offset - The index of the visit's first photo in its album
  * @property {{ minPhotos?: number; maxPhotos?: number }} [rowConstraints] - Gallery row overrides
@@ -20,8 +20,8 @@ export interface AlbumSection {
   key: string;
   city: City;
   trip: Trip;
-  sDate: Date;
-  eDate: Date;
+  start: Date;
+  end: Date;
   gallery: Gallery;
   offset: number;
   rowConstraints?: { minPhotos?: number; maxPhotos?: number };
@@ -93,16 +93,16 @@ function visitsOf(trip: Trip, city?: City): Omit<AlbumSection, "offset">[] {
     const folder = `${place.id}:${gallery.path}:${gallery.range?.from ?? 1}-${gallery.range?.to ?? ""}`;
     const earlier = byFolder.get(folder);
     if (earlier) {
-      earlier.eDate = destination.eDate;
+      earlier.end = destination.end;
       continue;
     }
     const visit = {
       city: place,
-      eDate: destination.eDate,
+      end: destination.end,
       gallery,
       key: `${trip.id}-${place.id}-${destination.travelIdx}`,
       rowConstraints: destination.rowConstraints,
-      sDate: destination.sDate,
+      start: destination.start,
       targetRowHeight: destination.targetRowHeight,
       trip,
     };
@@ -138,7 +138,7 @@ export const tripAlbums: { trip: Trip; album: Album }[] = visitedTrips
   .map((trip) => ({ album: albumOf("trip", trip.id, visitsOf(trip)), trip }))
   .filter(({ album }) => album.count > 0)
   .toSorted(
-    (first, second) => second.trip.sDate.getTime() - first.trip.sDate.getTime(),
+    (first, second) => second.trip.start.getTime() - first.trip.start.getTime(),
   );
 
 /**
@@ -181,7 +181,7 @@ export function placeAlbum(city: City): Album {
     visitedTrips
       .flatMap((trip) => visitsOf(trip, city))
       .toSorted(
-        (first, second) => first.sDate.getTime() - second.sDate.getTime(),
+        (first, second) => first.start.getTime() - second.start.getTime(),
       ),
   );
 }

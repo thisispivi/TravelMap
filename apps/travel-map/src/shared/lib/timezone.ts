@@ -32,7 +32,7 @@ export function getTimeZoneAbbreviation(
 function firstVisit(city: City): Date {
   const starts = visitedTrips.flatMap((trip) =>
     trip.destinations.flatMap((destination) =>
-      destination.city.id === city.id ? [destination.sDate.getTime()] : [],
+      destination.city.id === city.id ? [destination.start.getTime()] : [],
     ),
   );
   return starts.length > 0 ? new Date(Math.min(...starts)) : new Date();

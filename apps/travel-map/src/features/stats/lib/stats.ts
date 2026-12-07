@@ -1,4 +1,4 @@
-import { Continent, travelType } from "@travelmap/core";
+import { Continent } from "@travelmap/core";
 
 import { placePhotoCount, tripAlbums } from "@/data/albums";
 import {
@@ -16,12 +16,12 @@ import { getContinentStats } from "./continents";
 import { getCurrencyCountries } from "./countries";
 import { getLineCrossings } from "./crossings";
 import { getHemispheres, getMapEdges, getSleptInCities } from "./edges";
-import { getFlightTypeStats } from "./flightTypes";
+import { flightReach, getFlightTypeStats } from "./flightTypes";
 import { getPlaceRankings, getTripRankings } from "./rankings";
 import { getRecords } from "./records";
 import {
+  getCompanyGroups,
   getCountryVisitStats,
-  getOperatorGroups,
   getTransportModeStats,
 } from "./transport";
 import { getWonderVisits } from "./wonders";
@@ -54,7 +54,7 @@ function perYear(): YearTotals[] {
   if (visitedTrips.length === 0) return [];
   const totals = new Map<number, YearTotals>();
   for (const trip of visitedTrips) {
-    const year = trip.sDate.getFullYear();
+    const year = trip.start.getFullYear();
     const total = totals.get(year) ?? { days: 0, trips: 0, year };
     total.days += trip.getDurationInDays();
     total.trips += 1;
@@ -102,20 +102,23 @@ function computeStats() {
     edges: getMapEdges(sleptIn),
     flightTypes: getFlightTypeStats(
       visitedTrips.flatMap((trip) =>
-        trip
-          .getLegs()
-          .flatMap((leg) =>
-            leg.mode === "plane"
-              ? [{ km: leg.distance.value, type: travelType(leg.from, leg.to) }]
-              : [],
-          ),
+        trip.getLegs().flatMap((leg) =>
+          leg.mode === "plane"
+            ? [
+                {
+                  km: leg.distance.value,
+                  type: flightReach(leg.from, leg.to),
+                },
+              ]
+            : [],
+        ),
       ),
     ),
     hemispheres: getHemispheres(sleptIn),
     km,
     modes,
     nights: visitedTrips.reduce((sum, trip) => sum + trip.getNights(), 0),
-    operators: getOperatorGroups(
+    companies: getCompanyGroups(
       visitedTrips.flatMap((trip) => trip.getLegs()),
       (company) => siteConfig?.companies?.[company]?.mode,
     ),
@@ -148,7 +151,7 @@ function computeStats() {
     yearsTraveling:
       visitedTrips.length > 0
         ? new Date().getFullYear() -
-          Math.min(...visitedTrips.map((trip) => trip.sDate.getFullYear()))
+          Math.min(...visitedTrips.map((trip) => trip.start.getFullYear()))
         : 0,
   };
 }

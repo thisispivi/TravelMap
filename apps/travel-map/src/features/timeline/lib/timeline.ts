@@ -1,10 +1,10 @@
 /**
  * The part of a trip the timeline places.
- * @property {Date} sDate - Its first day
+ * @property {Date} start - Its first day
  * @property {() => number} getDurationInDays - How many days it lasted
  */
 interface Dated {
-  sDate: Date;
+  start: Date;
   getDurationInDays: () => number;
 }
 
@@ -211,12 +211,12 @@ export function lineWindow({
  */
 export function buildTimeline<T extends Dated>(trips: T[]): TimelineYear<T>[] {
   const sorted = trips.toSorted(
-    (first, second) => second.sDate.getTime() - first.sDate.getTime(),
+    (first, second) => second.start.getTime() - first.start.getTime(),
   );
   const years: TimelineYear<T>[] = [];
 
   for (const trip of sorted) {
-    const year = trip.sDate.getFullYear();
+    const year = trip.start.getFullYear();
     const current = years.at(-1);
     if (current?.year === year) {
       current.trips.push(trip);

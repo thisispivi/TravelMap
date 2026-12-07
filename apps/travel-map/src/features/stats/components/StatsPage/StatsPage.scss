@@ -38,7 +38,7 @@
       "h3 h3"
       "trips trips"
       "currencies currencies"
-      "operators operators";
+      "companies companies";
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: v.$space3;
     max-width: 96rem;
@@ -65,7 +65,7 @@
         "days days days days days days"
         "h1 h1 h2 h2 h3 h3"
         "trips trips trips trips trips trips"
-        "operators operators operators operators operators operators";
+        "companies companies companies companies companies companies";
       grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: v.$space4;
     }
@@ -84,7 +84,7 @@
         "days days days days days days days days h3 h3 h3 h3"
         "trips trips trips trips trips trips trips trips currencies currencies currencies currencies"
         "wonders wonders wonders wonders wonders wonders wonders wonders wonders wonders wonders wonders"
-        "operators operators operators operators operators operators operators operators operators operators operators operators";
+        "companies companies companies companies companies companies companies companies companies companies companies companies";
       grid-template-columns: repeat(12, minmax(0, 1fr));
     }
   }
@@ -104,7 +104,7 @@
 
   @each $area in f1, f2, f3, f4, f5, f6, h1, h2, h3, continents, countries,
     distance, world, modes, flightTypes, records, topTrips, topPlaces, clock,
-    edges, hemispheres, lines, wonders, days, trips, currencies, operators
+    edges, hemispheres, lines, wonders, days, trips, currencies, companies
   {
     &--#{$area} {
       grid-area: $area;
@@ -792,13 +792,13 @@
     @include m.figure();
   }
 
-  &__operator-groups {
+  &__company-groups {
     display: flex;
     flex-direction: column;
     gap: v.$space4;
   }
 
-  &__operator-heading {
+  &__company-heading {
     display: flex;
     align-items: center;
     gap: v.$space2;
@@ -813,14 +813,14 @@
     }
   }
 
-  &__operators {
+  &__companies {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
     gap: v.$space2;
     list-style: none;
   }
 
-  &__operator {
+  &__company {
     display: flex;
     align-items: center;
     gap: v.$space2;
@@ -829,7 +829,7 @@
     background: v.$cardSunken;
   }
 
-  &__operator-logo {
+  &__company-logo {
     flex: none;
     width: 1.75rem;
     height: 1.75rem;
@@ -838,7 +838,7 @@
     object-fit: contain;
   }
 
-  &__operator-name {
+  &__company-name {
     flex: 1;
     min-width: 0;
     overflow: hidden;
@@ -849,7 +849,7 @@
     white-space: nowrap;
   }
 
-  &__operator-count {
+  &__company-count {
     color: v.$ink3;
     font-size: v.$caption;
     font-weight: 700;

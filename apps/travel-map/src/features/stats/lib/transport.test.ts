@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { getOperatorGroups } from "./transport";
+import { getCompanyGroups } from "./transport";
 
-describe("getOperatorGroups", () => {
-  it("ranks each kind's operators by how many rides they ran", () => {
+describe("getCompanyGroups", () => {
+  it("ranks each kind's companies by how many rides they ran", () => {
     expect(
-      getOperatorGroups(
+      getCompanyGroups(
         [
           { company: "easyjet", mode: "plane" },
           { company: "ryanair", mode: "plane" },
@@ -26,7 +26,7 @@ describe("getOperatorGroups", () => {
 
   it("keeps kinds apart by the company's tag, ahead of the ride's mode", () => {
     expect(
-      getOperatorGroups(
+      getCompanyGroups(
         [
           { company: "flixbus", mode: "plane" },
           { company: "tirrenia", mode: "ferry" },
@@ -39,9 +39,9 @@ describe("getOperatorGroups", () => {
     ]);
   });
 
-  it("skips rides with no recorded operator", () => {
+  it("skips rides with no recorded company", () => {
     expect(
-      getOperatorGroups(
+      getCompanyGroups(
         [{ mode: "plane" }, { company: undefined, mode: "train" }],
         () => undefined,
       ),

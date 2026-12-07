@@ -150,8 +150,8 @@ type DestinationKind = "stay" | "visit" | "stopover";
  * statistics read.
  * @property {City} city - The place
  * @property {DestinationKind} kind - Slept in, seen, or passed through
- * @property {Date} sDate - Arrival
- * @property {Date} eDate - Departure
+ * @property {Date} start - Arrival
+ * @property {Date} end - Departure
  * @property {Gallery} [gallery] - Photos taken there
  * @property {RowConstraints} [rowConstraints] - Gallery row overrides
  * @property {number} [targetRowHeight] - Gallery row height override
@@ -161,8 +161,8 @@ type DestinationKind = "stay" | "visit" | "stopover";
 export interface TripDestination {
   city: City;
   kind: DestinationKind;
-  sDate: Date;
-  eDate: Date;
+  start: Date;
+  end: Date;
   gallery?: Gallery;
   rowConstraints?: RowConstraints;
   targetRowHeight?: number;
@@ -187,8 +187,8 @@ export interface ModeTotal {
  * @property {string} id - The id
  * @property {string} [title] - The canonical trip title
  * @property {Record<string, string>} [titleByLocale] - Locale-specific trip titles
- * @property {Date} sDate - The trip start date
- * @property {Date} eDate - The trip end date
+ * @property {Date} start - The trip start date
+ * @property {Date} end - The trip end date
  * @property {City} origin - Where the trip started
  * @property {TripStep[]} steps - The resolved itinerary
  * @property {string} [coverImage] - A CDN-relative cover image path
@@ -198,8 +198,8 @@ interface TripData {
   id: string;
   title?: string;
   titleByLocale?: Record<string, string>;
-  sDate: Date;
-  eDate: Date;
+  start: Date;
+  end: Date;
   origin: City;
   steps: TripStep[];
   coverImage?: string;
@@ -215,8 +215,8 @@ interface TripData {
  * @param {string} data.id - The trip identifier
  * @param {string} [data.title] - The canonical trip title
  * @param {Record<string, string>} [data.titleByLocale] - Locale-specific trip titles
- * @param {Date} data.sDate - The trip start date
- * @param {Date} data.eDate - The trip end date
+ * @param {Date} data.start - The trip start date
+ * @param {Date} data.end - The trip end date
  * @param {City} data.origin - Where the trip started
  * @param {TripStep[]} data.steps - The resolved itinerary
  * @param {string} [data.coverImage] - The CDN-relative cover image path
@@ -226,8 +226,8 @@ export class Trip {
   id: string;
   title: string;
   titleByLocale?: Record<string, string>;
-  sDate: Date;
-  eDate: Date;
+  start: Date;
+  end: Date;
   origin: City;
   returnTo: City;
   steps: TripStep[];
@@ -246,8 +246,8 @@ export class Trip {
     this.id = data.id;
     this.title = data.title ?? data.id;
     this.titleByLocale = data.titleByLocale;
-    this.sDate = data.sDate;
-    this.eDate = data.eDate;
+    this.start = data.start;
+    this.end = data.end;
     this.origin = data.origin;
     this.steps = data.steps;
     this.mapFocus = data.mapFocus;
@@ -274,7 +274,7 @@ export class Trip {
   isFuture(reference: Date = new Date()): boolean {
     const startOfReferenceDay = new Date(reference);
     startOfReferenceDay.setHours(0, 0, 0, 0);
-    return this.sDate.getTime() > startOfReferenceDay.getTime();
+    return this.start.getTime() > startOfReferenceDay.getTime();
   }
 
   /**
@@ -287,14 +287,14 @@ export class Trip {
     const millisecondsPerDay = 1000 * 60 * 60 * 24;
     const durationInMilliseconds =
       Date.UTC(
-        this.eDate.getFullYear(),
-        this.eDate.getMonth(),
-        this.eDate.getDate(),
+        this.end.getFullYear(),
+        this.end.getMonth(),
+        this.end.getDate(),
       ) -
       Date.UTC(
-        this.sDate.getFullYear(),
-        this.sDate.getMonth(),
-        this.sDate.getDate(),
+        this.start.getFullYear(),
+        this.start.getMonth(),
+        this.start.getDate(),
       );
     return durationInMilliseconds / millisecondsPerDay + 1;
   }
@@ -402,7 +402,7 @@ export class Trip {
    */
   private getDestinationsFromSteps(): TripDestination[] {
     const cityIndexes = new Map<string, number>();
-    const startDay = parseLocalDate(formatLocalDate(this.sDate).slice(0, 10));
+    const startDay = parseLocalDate(formatLocalDate(this.start).slice(0, 10));
 
     /**
      * Numbers a city's repeat visits within this trip.
@@ -430,8 +430,8 @@ export class Trip {
       return indexed({
         city: leg.to,
         kind,
-        sDate: leg.arrivedAt,
-        eDate: leg.arrivedAt,
+        start: leg.arrivedAt,
+        end: leg.arrivedAt,
         gallery: leg.gallery,
         rowConstraints: leg.rowConstraints,
         targetRowHeight: leg.targetRowHeight,
@@ -443,8 +443,8 @@ export class Trip {
       indexed({
         city: this.origin,
         kind: "stopover",
-        sDate: startDay,
-        eDate: startDay,
+        start: startDay,
+        end: startDay,
       }),
     ];
 
@@ -455,8 +455,8 @@ export class Trip {
           indexed({
             city: step.city,
             kind: "stay",
-            sDate: parseLocalDate(step.checkIn),
-            eDate: parseLocalDate(step.checkOut),
+            start: parseLocalDate(step.checkIn),
+            end: parseLocalDate(step.checkOut),
             gallery: step.gallery,
             rowConstraints: step.rowConstraints,
             targetRowHeight: step.targetRowHeight,

@@ -25,8 +25,8 @@ import { stats } from "../../lib/stats";
 import { StatBars } from "../StatBars/StatBars";
 import {
   ClockTile,
+  CompaniesTile,
   FlightTypesTile,
-  OperatorsTile,
   RecordsTile,
   TopPlacesTile,
   TopTripsTile,
@@ -225,7 +225,7 @@ export function StatsPage(): ReactNode {
             />
           </Card>
 
-          {stats.operators.length > 0 ? <OperatorsTile /> : null}
+          {stats.companies.length > 0 ? <CompaniesTile /> : null}
         </div>
       </div>
     </PanelFrame>

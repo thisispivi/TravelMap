@@ -33,15 +33,15 @@ function getWeekdayFormatter(locale: string): Intl.DateTimeFormat {
 
 /**
  * Inputs used to format a compact date range.
- * @property {string | Date | null} [sDateInput] - The start date
- * @property {string | Date | null} [eDateInput] - The optional end date
+ * @property {string | Date | null} [start] - The start date
+ * @property {string | Date | null} [end] - The optional end date
  * @property {string} [locale] - The requested locale
  * @property {boolean} [includeWeekday] - Whether weekday labels are included
  * @property {boolean} [showYear] - Whether year labels are included
  */
 type FormatDateRangeShortInput = {
-  sDateInput?: string | Date | null;
-  eDateInput?: string | Date | null;
+  start?: string | Date | null;
+  end?: string | Date | null;
   locale?: string;
   includeWeekday?: boolean;
   showYear?: boolean;
@@ -50,23 +50,23 @@ type FormatDateRangeShortInput = {
 /**
  * Formats a start and optional end date as a compact localized range.
  * @param {FormatDateRangeShortInput} input - The date range formatting options
- * @param {string | Date | null} [input.sDateInput] - The start date
- * @param {string | Date | null} [input.eDateInput] - The optional end date
+ * @param {string | Date | null} [input.start] - The start date
+ * @param {string | Date | null} [input.end] - The optional end date
  * @param {string} [input.locale] - The requested locale
  * @param {boolean} [input.includeWeekday=false] - Whether weekdays are included
  * @param {boolean} [input.showYear=true] - Whether years are included
  * @returns {string} The compact localized date range
  */
 export function formatDateRangeShort({
-  sDateInput,
-  eDateInput,
+  start,
+  end,
   locale,
   includeWeekday = false,
   showYear = true,
 }: FormatDateRangeShortInput): string {
-  if (!sDateInput) return "";
-  const s = new Date(sDateInput);
-  const e = eDateInput ? new Date(eDateInput) : null;
+  if (!start) return "";
+  const s = new Date(start);
+  const e = end ? new Date(end) : null;
 
   const normalizedLocale = normalizeLocale(locale);
 
