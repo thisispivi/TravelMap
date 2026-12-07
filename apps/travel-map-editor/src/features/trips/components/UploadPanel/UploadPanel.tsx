@@ -9,6 +9,7 @@ import { ChangeEvent, DragEvent, ReactNode, useEffect, useState } from "react";
 
 import { snapshotBeforeChange } from "@/data/snapshots";
 import { applyWrites, DatasetSnapshot } from "@/data/store";
+import { errorText } from "@/shared/lib/editorError";
 
 import {
   manifestKeyFor,
@@ -126,7 +127,7 @@ export function UploadPanel({
           finished.push({ ...item, image });
         } catch (error) {
           patch(id, {
-            error: error instanceof Error ? error.message : String(error),
+            error: errorText(error, t, "upload.status.failed"),
             status: "failed",
           });
         }
@@ -157,9 +158,7 @@ export function UploadPanel({
       onLink(manifestKeyFor(path));
       setMessage(t("upload.saved", { count: finished.length }));
     } catch (error) {
-      setMessage(
-        error instanceof Error ? error.message : t("upload.saveFailed"),
-      );
+      setMessage(errorText(error, t, "upload.saveFailed"));
     }
   }
 

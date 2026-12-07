@@ -608,5 +608,34 @@
   },
   "places": {
     "add": "Aggiungi luogo"
+  },
+  "errors": {
+    "assetName": "Si può salvare solo un file .svg o .png con un nome semplice.",
+    "invalidPng": "Il file caricato non è un PNG valido.",
+    "unsupportedSvg": "Questo SVG non è supportato. Esporta un SVG statico o un PNG.",
+    "mapLinkOnly": "Si possono aprire solo i link di condivisione di Google Maps.",
+    "mapLinkRedirects": "Il link di Google Maps ha fatto troppi reindirizzamenti.",
+    "outsideData": "Il file deve restare nella cartella dei dati.",
+    "linkedFile": "I file e le cartelle collegati non si possono modificare.",
+    "localOnly": "L'editor accetta modifiche solo da questo computer.",
+    "crossOrigin": "L'editor ha rifiutato una richiesta da un altro sito.",
+    "bodyTooLarge": "La richiesta è troppo grande.",
+    "fileTooLarge": "Il file supera i 300 MB.",
+    "uploadInterrupted": "Il caricamento si è interrotto.",
+    "ffmpegMissing": "Installa ffmpeg per caricare i video.",
+    "notMedia": "Questo file non è una foto né un video.",
+    "storageNotConfigured": "Bunny Storage non è configurato.",
+    "uploadsBusy": "Altri caricamenti sono ancora in elaborazione. Riprova tra poco.",
+    "emptyFile": "Il file è vuoto.",
+    "storageTimeout": "Bunny Storage non ha risposto in tempo.",
+    "storageRejected": "Bunny Storage ha rifiutato il caricamento.",
+    "snapshotMissing": "Questo snapshot non esiste più.",
+    "conflict": "Questo file è cambiato sul disco da quando l'editor l'ha letto. Ricarica prima di salvarlo o eliminarlo.",
+    "invalidData": "I dati non sono validi. Controlla i campi e riprova.",
+    "badRequest": "L'editor ha inviato una richiesta che non ha potuto gestire. Ricarica e riprova.",
+    "backupFirst": "Impossibile salvare prima un backup, quindi non è cambiato nulla.",
+    "connectionLost": "La connessione con l'editor si è interrotta.",
+    "unreadableResponse": "L'editor ha risposto con qualcosa di illeggibile.",
+    "requestFailed": "La richiesta non è riuscita (stato {{status}})."
   }
 }

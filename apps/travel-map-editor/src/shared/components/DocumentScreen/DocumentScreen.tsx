@@ -6,6 +6,8 @@ import { ArrowLeft, Trash2 } from "lucide-react";
 import { ReactNode, useState } from "react";
 import { Link } from "react-router";
 
+import { errorText } from "@/shared/lib/editorError";
+
 import { useAutosave } from "../../hooks/useAutosave";
 import { useConfirm } from "../ConfirmDialog/ConfirmDialog";
 import { useToast } from "../Toast/Toast";
@@ -71,8 +73,7 @@ export function DocumentScreen({
       await onDelete();
       showToast(deletedMessage ?? t("toast.documentDeleted"));
     } catch (error) {
-      const errorMessage =
-        error instanceof Error ? error.message : t("editorForm.deleteError");
+      const errorMessage = errorText(error, t, "editorForm.deleteError");
       setMessage(errorMessage);
       showToast(errorMessage, "error");
     }

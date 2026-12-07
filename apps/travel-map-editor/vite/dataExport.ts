@@ -54,7 +54,10 @@ export function dataExport(dataRoot: string): Plugin {
         try {
           assertLocalRequest(request);
           if (request.method !== "GET") {
-            sendJson(response, 405, { error: "Use GET to export the data." });
+            sendJson(response, 405, {
+              code: "badRequest",
+              error: "Use GET to export the data.",
+            });
             return;
           }
           const files: Zippable = {};

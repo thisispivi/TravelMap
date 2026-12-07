@@ -23,14 +23,20 @@ export async function resolveOwnedPath(
     child.startsWith(`..${sep}`) ||
     isAbsolute(child)
   )
-    throw new RequestError("The file must stay inside its data directory.");
+    throw new RequestError(
+      "outsideData",
+      "The file must stay inside its data directory.",
+    );
 
   let current = resolve(root);
   for (const part of child.split(sep)) {
     current = resolve(current, part);
     try {
       if ((await lstat(current)).isSymbolicLink())
-        throw new RequestError("Linked files and folders cannot be changed.");
+        throw new RequestError(
+          "linkedFile",
+          "Linked files and folders cannot be changed.",
+        );
     } catch (error) {
       if (error instanceof Error && "code" in error && error.code === "ENOENT")
         break;

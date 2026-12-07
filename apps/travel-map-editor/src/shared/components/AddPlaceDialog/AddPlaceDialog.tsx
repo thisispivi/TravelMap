@@ -7,6 +7,7 @@ import { MapPinPlus, X } from "lucide-react";
 import { ReactNode, useState } from "react";
 
 import { applyWrites, DatasetSnapshot } from "@/data/store";
+import { errorText } from "@/shared/lib/editorError";
 
 import { timeZoneAt, WorldCity } from "../../lib/gazetteer";
 import { planManualPlace, planPlace } from "../../lib/placeCreate";
@@ -83,9 +84,7 @@ export function AddPlaceDialog({
       onPlace(plan.cityId);
       onClose();
     } catch (error) {
-      setMessage(
-        error instanceof Error ? error.message : t("addPlace.writeFailed"),
-      );
+      setMessage(errorText(error, t, "addPlace.writeFailed"));
     }
   }
 
@@ -111,9 +110,7 @@ export function AddPlaceDialog({
       onPlace(manual.cityId);
       onClose();
     } catch (error) {
-      setMessage(
-        error instanceof Error ? error.message : t("addPlace.writeFailed"),
-      );
+      setMessage(errorText(error, t, "addPlace.writeFailed"));
     }
   }
   return (

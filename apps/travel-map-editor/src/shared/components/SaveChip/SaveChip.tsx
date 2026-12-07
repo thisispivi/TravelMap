@@ -6,6 +6,8 @@ import { classNames } from "@travelmap/ui/lib/classNames";
 import { Check, CircleAlert, LoaderCircle } from "lucide-react";
 import { ReactNode } from "react";
 
+import { errorText } from "@/shared/lib/editorError";
+
 import { SaveState } from "../../context/SaveStatus.context";
 
 /**
@@ -13,7 +15,7 @@ import { SaveState } from "../../context/SaveStatus.context";
  * Reports autosave progress and exposes a retry action after write failures.
  * @component
  * @param {SaveChipProps} props
- * @param {string | null} props.error - Why the last write failed
+ * @param {unknown} props.error - Why the last write failed
  * @param {() => void} props.onRetry - Retries after a failure
  * @param {Date | null} props.savedAt - When the last write completed
  * @param {SaveState} props.state - Where the document stands
@@ -32,7 +34,7 @@ export function SaveChip({
       <span className="save-chip save-chip--failed">
         <span className="save-chip__label" role="alert">
           <CircleAlert aria-hidden="true" />
-          {error ?? t("save.failed")}
+          {errorText(error, t, "save.failed")}
         </span>
         <Button onClick={onRetry}>{t("save.retry")}</Button>
       </span>
@@ -66,13 +68,13 @@ export function SaveChip({
 
 /**
  * Props for SaveChip.
- * @property {string | null} error - Why the last write failed
+ * @property {unknown} error - Why the last write failed
  * @property {() => void} onRetry - Retries after a failure
  * @property {Date | null} savedAt - When the last write completed
  * @property {SaveState} state - Where the document stands
  */
 interface SaveChipProps {
-  error: string | null;
+  error: unknown;
   onRetry: () => void;
   savedAt: Date | null;
   state: SaveState;

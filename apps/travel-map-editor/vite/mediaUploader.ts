@@ -279,13 +279,15 @@ export function bunnyUrl(bunny: BunnySettings, relativePath: string): string {
 async function receiveFile(request: IncomingMessage): Promise<string> {
   const declared = Number(request.headers["content-length"] ?? 0);
   if (declared > UPLOAD_LIMIT_BYTES)
-    throw new RequestError("The file is larger than 300 MB.");
+    throw new RequestError("fileTooLarge", "The file is larger than 300 MB.");
   const path = join(tmpdir(), `travelmap-upload-${randomUUID()}`);
   let received = 0;
   request.on("data", (chunk: Buffer) => {
     received += chunk.byteLength;
     if (received > UPLOAD_LIMIT_BYTES)
-      request.destroy(new RequestError("The file is larger than 300 MB."));
+      request.destroy(
+        new RequestError("fileTooLarge", "The file is larger than 300 MB."),
+      );
   });
   try {
     await pipeline(request, createWriteStream(path));
@@ -293,7 +295,7 @@ async function receiveFile(request: IncomingMessage): Promise<string> {
     await rm(path, { force: true });
     throw error instanceof RequestError
       ? error
-      : new RequestError("The upload was interrupted.");
+      : new RequestError("uploadInterrupted", "The upload was interrupted.");
   }
   return path;
 }
@@ -351,7 +353,10 @@ async function processUpload(
 
   if (VIDEO_EXTENSIONS.has(extension)) {
     if (!(await hasFfmpeg()))
-      throw new RequestError("Install ffmpeg to upload videos.");
+      throw new RequestError(
+        "ffmpegMissing",
+        "Install ffmpeg to upload videos.",
+      );
     const frame = `${file}.png`;
     try {
       await run(
@@ -376,6 +381,7 @@ async function processUpload(
 
   if (!IMAGE_EXTENSIONS.has(extension))
     throw new RequestError(
+      "notMedia",
       `${extension || "This file type"} is not a photo or video.`,
     );
 
@@ -471,7 +477,10 @@ export function mediaUploader(repoRoot: string, dataRoot: string): Plugin {
 
       server.middlewares.use("/__media/upload", async (request, response) => {
         if (request.method !== "POST") {
-          sendJson(response, 405, { error: "Use POST to upload media." });
+          sendJson(response, 405, {
+            code: "badRequest",
+            error: "Use POST to upload media.",
+          });
           return;
         }
         let file: string | undefined;
@@ -489,9 +498,13 @@ export function mediaUploader(repoRoot: string, dataRoot: string): Plugin {
             ),
           );
           if (query.target === "bunny" && !settings.bunny)
-            throw new RequestError("Bunny Storage is not configured.");
+            throw new RequestError(
+              "storageNotConfigured",
+              "Bunny Storage is not configured.",
+            );
           if (conversions >= MAX_CONVERSIONS)
             throw new RequestError(
+              "uploadsBusy",
               "Other uploads are still being processed. Try again shortly.",
               429,
             );
@@ -499,7 +512,7 @@ export function mediaUploader(repoRoot: string, dataRoot: string): Plugin {
           isCounted = true;
           file = await receiveFile(request);
           if ((await stat(file)).size === 0)
-            throw new RequestError("The file is empty.");
+            throw new RequestError("emptyFile", "The file is empty.");
 
           const { files, isVideo, ratio } = await processUpload(
             file,
@@ -535,6 +548,7 @@ export function mediaUploader(repoRoot: string, dataRoot: string): Plugin {
                 ).catch((error: unknown) => {
                   if (error instanceof Error && error.name === "TimeoutError")
                     throw new RequestError(
+                      "storageTimeout",
                       "Bunny Storage did not answer in time.",
                       504,
                     );
@@ -542,6 +556,7 @@ export function mediaUploader(repoRoot: string, dataRoot: string): Plugin {
                 });
                 if (!upload.ok)
                   throw new RequestError(
+                    "storageRejected",
                     `Bunny Storage rejected the upload (HTTP ${upload.status}).`,
                   );
                 return;

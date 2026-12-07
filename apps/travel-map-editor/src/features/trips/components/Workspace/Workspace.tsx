@@ -34,6 +34,7 @@ import { useToast } from "@/shared/components/Toast/Toast";
 import { useMapScene } from "@/shared/context/MapScene.context";
 import { useDataset } from "@/shared/hooks/useDataset";
 import { registerCommands } from "@/shared/lib/commands";
+import { errorText } from "@/shared/lib/editorError";
 import { cityCoordinates } from "@/shared/lib/placeOptions";
 import { legMapId, stepMapId, tripScene } from "@/shared/lib/tripScene";
 
@@ -203,10 +204,7 @@ export function Workspace({ file }: WorkspaceProps): ReactNode {
       showToast(t("toast.tripDeleted"));
       await navigate("/");
     } catch (error) {
-      showToast(
-        error instanceof Error ? error.message : t("editorForm.deleteError"),
-        "error",
-      );
+      showToast(errorText(error, t, "editorForm.deleteError"), "error");
     }
   }
 

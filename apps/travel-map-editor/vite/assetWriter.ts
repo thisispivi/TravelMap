@@ -42,7 +42,10 @@ function resolveLogoPath(logosRoot: string, filename: string): string {
     pathFromRoot.startsWith("..") ||
     isAbsolute(pathFromRoot)
   ) {
-    throw new RequestError("Only a bare .svg or .png filename can be written.");
+    throw new RequestError(
+      "assetName",
+      "Only a bare .svg or .png filename can be written.",
+    );
   }
   return path;
 }
@@ -61,7 +64,10 @@ function validateAssetContent(filename: string, content: Buffer): void {
       content.length < pngSignature.length ||
       !content.subarray(0, 8).equals(pngSignature)
     )
-      throw new RequestError("The uploaded file is not a valid PNG.");
+      throw new RequestError(
+        "invalidPng",
+        "The uploaded file is not a valid PNG.",
+      );
     return;
   }
 
@@ -95,7 +101,10 @@ export function assetWriter(logosRoot: string): Plugin {
 
       server.middlewares.use("/__assets/write", async (request, response) => {
         if (request.method !== "POST") {
-          sendJson(response, 405, { error: "Use POST to upload a logo." });
+          sendJson(response, 405, {
+            code: "badRequest",
+            error: "Use POST to upload a logo.",
+          });
           return;
         }
         try {
