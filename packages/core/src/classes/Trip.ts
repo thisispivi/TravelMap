@@ -92,7 +92,7 @@ export interface TripLeg {
  * @property {string} date - The calendar day of the outing
  * @property {TripLeg[]} legs - Rides in order, the last one back to the stay
  */
-export interface TripOuting {
+interface TripOuting {
   date: string;
   legs: TripLeg[];
 }
@@ -143,7 +143,7 @@ export interface TripMove {
 export type TripStep = TripStay | TripMove;
 
 /** Whether a destination was slept in, seen, or only passed through. */
-export type DestinationKind = "stay" | "visit" | "stopover";
+type DestinationKind = "stay" | "visit" | "stopover";
 
 /**
  * Every place the trip touched, in order, in the shape galleries and city

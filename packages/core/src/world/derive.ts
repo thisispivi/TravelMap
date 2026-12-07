@@ -30,16 +30,6 @@ export function legCompany(leg: TripLegJson): CompanyId | undefined {
 }
 
 /**
- * A map camera position in the authored scale the dataset stores.
- * @property {[number, number]} center - Longitude and latitude of the centre
- * @property {number} zoom - Authored zoom, converted by the app at render time
- */
-export interface MapFocus {
-  center: [number, number];
-  zoom: number;
-}
-
-/**
  * The span a trip's dates cover, derived from its stops.
  * @property {string} [sDate] - Earliest stop start, absent when no stop is dated
  * @property {string} [eDate] - Latest stop end, absent when no stop is dated
@@ -142,7 +132,7 @@ export function guessTransportMode(distanceKm: number): TransportMode {
  * @param {number} distanceKm - Distance in kilometres
  * @returns {number} Duration in minutes, rounded to five-minute steps
  */
-export function estimateDurationMinutes(
+function estimateDurationMinutes(
   mode: TransportMode,
   distanceKm: number,
 ): number {
@@ -186,38 +176,6 @@ export function deriveTripDateRange(
     .toSorted();
 
   return { eDate: dates.at(-1), sDate: dates.at(0) };
-}
-
-/**
- * Frames a set of coordinates, producing the `mapFocus` shape the dataset
- * stores. The zoom is approximate because the true fit depends on the viewport
- * aspect ratio, which is why the editor also offers "use this view".
- * @param {[number, number][]} coordinates - Points that must be visible
- * @returns {MapFocus | null} The suggested camera, or null without any point
- */
-export function fitViewport(coordinates: [number, number][]): MapFocus | null {
-  const first = coordinates[0];
-  if (!first) return null;
-
-  const longitudes = coordinates.map(([longitude]) => longitude);
-  const latitudes = coordinates.map(([, latitude]) => latitude);
-  const west = Math.min(...longitudes);
-  const east = Math.max(...longitudes);
-  const south = Math.min(...latitudes);
-  const north = Math.max(...latitudes);
-  /* A single point has no span, so fall back to a city-sized frame. */
-  const longitudeSpan = Math.max(east - west, 0.05);
-  const latitudeSpan = Math.max(north - south, 0.05);
-  const zoom = Math.min(
-    Math.log2(360 / longitudeSpan),
-    Math.log2(180 / latitudeSpan),
-  );
-
-  return {
-    center: [(west + east) / 2, (south + north) / 2],
-    /* One level out, so the outermost stops are not flush against the edge. */
-    zoom: toAuthoredZoom(Math.max(0, Math.min(zoom - 1, 12))),
-  };
 }
 
 /*

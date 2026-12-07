@@ -6,7 +6,7 @@ import { createStoredChoice } from "../lib/storage";
 export const MOTION_PREFERENCES = ["system", "reduce"] as const;
 
 /** Whether motion follows the system or is always reduced. */
-export type MotionPreference = (typeof MOTION_PREFERENCES)[number];
+type MotionPreference = (typeof MOTION_PREFERENCES)[number];
 
 /**
  * Motion state returned by `useMotionPreference`.

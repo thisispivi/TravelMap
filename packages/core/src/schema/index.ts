@@ -102,7 +102,7 @@ export const LocalDateSchema = z
   );
 
 /** A calendar day, read in the city where it happens. */
-export const CalendarDateSchema = z.iso.date();
+const CalendarDateSchema = z.iso.date();
 
 /**
  * Which photos of a gallery belong to this visit, numbered from 1 and both
@@ -136,7 +136,7 @@ const RideCompanySchema = z.strictObject({
  * trip's origin, so a chain of legs can never disagree with itself. `depart` is
  * the wall clock in the departure city and `arrive` in the arrival city.
  */
-export const TripLegJsonSchema = z.strictObject({
+const TripLegJsonSchema = z.strictObject({
   arrive: LocalDateSchema.optional(),
   bus: RideCompanySchema.optional(),
   depart: LocalDateSchema.optional(),
@@ -177,19 +177,19 @@ export type PhotoRange = z.infer<typeof PhotoRangeSchema>;
 const LegsSchema = z.array(TripLegJsonSchema).min(1);
 
 /** A day trip that leaves a stay and comes back to it on the same date. */
-export const TripOutingJsonSchema = z.strictObject({
+const TripOutingJsonSchema = z.strictObject({
   date: CalendarDateSchema,
   legs: LegsSchema,
 });
 
 /** One of the Wonders of the World a stay's visit included. */
-export const WonderIdSchema = z.enum(WONDERS.map(({ id }) => id));
+const WonderIdSchema = z.enum(WONDERS.map(({ id }) => id));
 
 /**
  * A place the traveller slept. Nights are `checkOut - checkIn`, so a stay is
  * the one thing that answers "where did I sleep on the 24th".
  */
-export const TripStayJsonSchema = z
+const TripStayJsonSchema = z
   .strictObject({
     checkIn: CalendarDateSchema,
     checkOut: CalendarDateSchema,
@@ -212,7 +212,7 @@ export const TripStayJsonSchema = z
   });
 
 /** Getting from one stay to the next, possibly through changes and stopovers. */
-export const TripMoveJsonSchema = z.strictObject({
+const TripMoveJsonSchema = z.strictObject({
   legs: LegsSchema,
   type: z.literal("move"),
 });
@@ -262,7 +262,7 @@ export const ImageSchema = z
  * A configured transport operator. `mode` is what it runs; a company without
  * one, such as a freshly added entry, is offered for every kind of ride.
  */
-export const CompanySchema = z.strictObject({
+const CompanySchema = z.strictObject({
   logo: z.string().trim().min(1).optional(),
   mode: CompanyModeSchema.optional(),
   name: z.string().trim().min(1),
@@ -340,9 +340,6 @@ export type CityJson = z.infer<typeof CityJsonSchema>;
 
 /** One ride inside a move or a day trip. */
 export type TripLegJson = z.infer<typeof TripLegJsonSchema>;
-
-/** A day trip from a stay. */
-export type TripOutingJson = z.infer<typeof TripOutingJsonSchema>;
 
 /** A place the traveller slept. */
 export type TripStayJson = z.infer<typeof TripStayJsonSchema>;

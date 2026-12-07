@@ -6,7 +6,6 @@
   "scripts": {
     "build": "tsc && vite build",
     "dev": "vite",
-    "knip": "knip",
     "lint": "eslint . --report-unused-disable-directives --max-warnings=0",
     "lint:fix": "eslint . --fix --max-warnings=0",
     "react:doctor": "react-doctor . --verbose",
@@ -41,7 +40,6 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "jsdom": "^31.0.1",
-    "knip": "^6.50.0",
     "react-doctor": "^0.9.23",
     "sass": "^1.108.2",
     "sharp": "^0.35.6",

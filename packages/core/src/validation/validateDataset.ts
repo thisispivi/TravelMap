@@ -9,7 +9,7 @@ import { validateTrip } from "./validateTrip";
  * @property {string} path - Dataset-relative JSON path
  * @property {T} value - Parsed JSON value
  */
-export interface DatasetDocument<T> {
+interface DatasetDocument<T> {
   path: string;
   value: T;
 }
