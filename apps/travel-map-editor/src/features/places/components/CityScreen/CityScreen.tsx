@@ -24,7 +24,7 @@ import {
   timeZoneOptions,
 } from "@/shared/lib/placeOptions";
 
-import { CityBackgroundPicker } from "./CityBackgroundPicker";
+import { CityBackgroundPicker } from "../CityBackgroundPicker/CityBackgroundPicker";
 
 /**
  * CityScreen component

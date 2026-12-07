@@ -29,8 +29,8 @@ import { visitedCountryFill } from "../../lib/mapData";
 import { getTripCityIds, getTripLayoverCities } from "../../lib/mapTripCities";
 import { MapTooltip } from "../MapTooltip/MapTooltip";
 import { RouteOverlay } from "../RouteOverlay/RouteOverlay";
-import { MapLabels } from "./MapLabels";
-import { MapMarkers } from "./MapMarkers";
+import { MapLabels } from "./Map.labels";
+import { MapMarkers } from "./Map.markers";
 
 const HOVER_LEAVE_DELAY_MS = 300;
 const MAP_TILE_SIZE_PX = 512;

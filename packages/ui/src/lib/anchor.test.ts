@@ -34,4 +34,15 @@ describe("fitVertically", () => {
   it("stays below when above is no roomier", () => {
     expect(fitVertically(boxAt(60, 700), 4, 300).opensUp).toBe(false);
   });
+
+  it("opens above when asked to and there is room", () => {
+    expect(fitVertically(boxAt(400, 440), 4, 300, "above").opensUp).toBe(true);
+  });
+
+  it("drops below a trigger high on the screen even when asked for above", () => {
+    expect(fitVertically(boxAt(100, 140), 4, 300, "above")).toEqual({
+      opensUp: false,
+      room: 652,
+    });
+  });
 });
