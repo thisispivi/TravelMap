@@ -317,6 +317,23 @@ export const SiteConfigSchema = z
   })
   .transform((config) => omit(config, ["trips"]));
 
+/** The map a site opens on when its configuration sets none. */
+export const DEFAULT_MAP_SETTINGS: MapSettings = {
+  defaultCenter: [0, 20],
+  defaultZoom: 2,
+  hoveredCityZoom: 100,
+};
+
+/**
+ * Fills the map section for configurations written before map settings were
+ * authored.
+ * @param {SiteConfig["map"]} map - Stored map settings, when present
+ * @returns {MapSettings} A complete map section
+ */
+export function resolveMapSettings(map: SiteConfig["map"]): MapSettings {
+  return map ?? DEFAULT_MAP_SETTINGS;
+}
+
 /*
  * A photo manifest reduced to what the world graph needs: one character per
  * entry, `1` where it can be published. Counting a visit's range needs the
@@ -355,6 +372,9 @@ export type TripJson = z.infer<typeof TripJsonSchema>;
 
 /** Fork-owned site, map, media, and classification settings. */
 export type SiteConfig = z.infer<typeof SiteConfigSchema>;
+
+/** Where the map opens and how close it flies to a city. */
+export type MapSettings = NonNullable<SiteConfig["map"]>;
 
 /** A configured transport operator. */
 export type Company = z.infer<typeof CompanySchema>;

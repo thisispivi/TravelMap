@@ -2,10 +2,12 @@ import { describe, expect, it } from "vitest";
 
 import {
   CityJsonSchema,
+  DEFAULT_MAP_SETTINGS,
   hasSource,
   ImageSchema,
   isTripJson,
   LocalDateSchema,
+  resolveMapSettings,
   SiteConfigSchema,
   TripJsonSchema,
 } from "./index";
@@ -347,6 +349,21 @@ describe("authored transport legs", () => {
         ],
       }).success,
     ).toBe(false);
+  });
+});
+
+describe("resolveMapSettings", () => {
+  it("opens on the defaults when the configuration sets no map", () => {
+    expect(resolveMapSettings(undefined)).toBe(DEFAULT_MAP_SETTINGS);
+  });
+
+  it("keeps the map a configuration sets", () => {
+    const map = {
+      defaultCenter: [9, 39] as [number, number],
+      defaultZoom: 4,
+      hoveredCityZoom: 50,
+    };
+    expect(resolveMapSettings(map)).toBe(map);
   });
 });
 

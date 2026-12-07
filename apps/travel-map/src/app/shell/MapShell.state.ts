@@ -1,7 +1,7 @@
 import { City, Trip } from "@travelmap/core";
 
+import { mapSettings } from "@/data/world";
 import { MapPosition } from "@/shared/context/MapInteraction.context";
-import { parameters } from "@/shared/lib/parameters";
 
 /**
  * Represents the map-shell state.
@@ -31,8 +31,8 @@ export type MapShellAction =
 export const initialMapShellState: MapShellState = {
   hoveredCity: null,
   mapPosition: {
-    center: parameters.map.defaultCenter,
-    zoom: parameters.map.defaultZoom,
+    center: mapSettings.defaultCenter,
+    zoom: mapSettings.defaultZoom,
   },
   selectedTrip: null,
   isPanelOpen: true,

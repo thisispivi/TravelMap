@@ -1,12 +1,11 @@
 import "./SettingsScreen.scss";
 
-import { findCountry, SiteConfig } from "@travelmap/core";
+import { findCountry, resolveMapSettings, SiteConfig } from "@travelmap/core";
 import { Button } from "@travelmap/ui/components/Button/Button";
 import { useLanguage } from "@travelmap/ui/hooks/useLanguage";
 import { Plus, Trash2 } from "lucide-react";
 import { ReactNode, useState } from "react";
 
-import { resolveMapSettings } from "@/data/siteConfig";
 import { DataFile, saveDocument } from "@/data/store";
 import { Combobox, MultiCombobox } from "@/shared/components/Combobox/Combobox";
 import { useConfirm } from "@/shared/components/ConfirmDialog/ConfirmDialog";

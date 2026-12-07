@@ -2,6 +2,7 @@ import {
   buildWorld,
   City,
   Country,
+  resolveMapSettings,
   SiteConfig,
   SiteConfigSchema,
   Trip,
@@ -100,3 +101,4 @@ export const visitedCountries: Country[] = unique(
   visitedCities.map((city) => city.country),
 ).sort((first, second) => first.id.localeCompare(second.id));
 export const siteConfig = worldConfig;
+export const mapSettings = resolveMapSettings(worldConfig?.map);

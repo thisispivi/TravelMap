@@ -2,13 +2,13 @@ import { Continent, travelType } from "@travelmap/core";
 
 import { placePhotoCount, tripAlbums } from "@/data/albums";
 import {
+  homeCity,
   livedCities,
   siteConfig,
   visitedCities,
   visitedCountries,
   visitedTrips,
 } from "@/data/world";
-import { constants, parameters } from "@/shared/lib/parameters";
 import { getNumberOfTimezonesJumped } from "@/shared/lib/timezone";
 
 import { getTravelClock } from "./clock";
@@ -25,6 +25,12 @@ import {
   getTransportModeStats,
 } from "./transport";
 import { getWonderVisits } from "./wonders";
+
+const EARTH_CIRCUMFERENCE_KM = 40075;
+const MOON_DISTANCE_KM = 384400;
+/* The UN's 193 members and its two observer states. */
+const TOTAL_COUNTRIES = 195;
+const TOTAL_CONTINENTS = 7;
 
 /**
  * One year of travel.
@@ -77,7 +83,7 @@ function computeStats() {
   const km = Math.round(modes.reduce((sum, mode) => sum + mode.km, 0));
 
   return {
-    aroundEarth: km / constants.EARTH_CIRCUMFERENCE,
+    aroundEarth: km / EARTH_CIRCUMFERENCE_KM,
     avgTripDays:
       visitedTrips.length > 0 ? Math.round(totalDays / visitedTrips.length) : 0,
     cities: visitedCities.length,
@@ -90,7 +96,7 @@ function computeStats() {
       .sort((first, second) => second.countries - first.countries),
     countries: visitedCountries.length,
     countriesByCities: getCountryVisitStats(visitedCities),
-    countryShare: visitedCountries.length / constants.TOTAL_COUNTRIES,
+    countryShare: visitedCountries.length / TOTAL_COUNTRIES,
     crossings: getLineCrossings(visitedTrips),
     currencies: getCurrencyCountries(visitedCountries),
     edges: getMapEdges(sleptIn),
@@ -121,17 +127,17 @@ function computeStats() {
       trips: visitedTrips,
     }),
     records: getRecords({
-      home: parameters.homeCity,
+      home: homeCity,
       lived: livedCities,
       trips: visitedTrips,
     }),
     timezones: getNumberOfTimezonesJumped(visitedCities),
-    toMoon: km / constants.MOON_DISTANCE,
-    totalContinents: constants.TOTAL_CONTINENTS,
-    totalCountries: constants.TOTAL_COUNTRIES,
+    toMoon: km / MOON_DISTANCE_KM,
+    totalContinents: TOTAL_CONTINENTS,
+    totalCountries: TOTAL_COUNTRIES,
     tripRankings: getTripRankings(visitedTrips),
     trips: visitedTrips.length,
-    unesco: Object.values(parameters.stats.unescoSites).reduce(
+    unesco: Object.values(siteConfig?.unescoSites ?? {}).reduce(
       (sum, sites) => sum + sites.length,
       0,
     ),

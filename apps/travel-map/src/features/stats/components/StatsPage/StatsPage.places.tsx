@@ -11,9 +11,9 @@ import { CSSProperties, ReactNode, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 
 import ContinentsMap from "@/assets/icons/Continents.svg?react";
+import { homeCity, mapSettings } from "@/data/world";
 import { useMapInteraction } from "@/shared/context/MapInteraction.context";
 import { CONTINENT_COLORS } from "@/shared/lib/continentColors";
-import { parameters } from "@/shared/lib/parameters";
 
 import { stats } from "../../lib/stats";
 import { StatBars } from "../StatBars/StatBars";
@@ -196,7 +196,7 @@ export function useShowCity(): { showCity: (city: City) => void } {
     showCity: (city) => {
       setMapPosition({
         center: city.coordinates,
-        zoom: parameters.map.hoveredCityZoom,
+        zoom: mapSettings.hoveredCityZoom,
       });
       setHoveredCity(city);
       void navigate("/", { state: { mapOnly: true } });
@@ -288,7 +288,7 @@ function EdgeCity({ edge, city }: EdgeCityProps): ReactNode {
 export function EdgesTile(): ReactNode {
   const { t, currLanguage } = useLanguage(["home"]);
   const { edges } = stats;
-  const home = parameters.homeCity;
+  const home = homeCity;
   if (!edges) return null;
 
   return (
