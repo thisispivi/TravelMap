@@ -1,6 +1,6 @@
 /*
  * Company logos live in the forkable dataset rather than the app's public
- * folder, so a fork owns its own operators. They are bundled by filename here
+ * folder, so a fork owns its own companies. They are bundled by filename here
  * because `data/` is outside the app root and never served as static assets.
  */
 const logoUrls = import.meta.glob<string>(

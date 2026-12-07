@@ -5,13 +5,13 @@ import { Trip } from "./Trip";
 
 /**
  * Builds a trip with no itinerary, which is all a duration needs.
- * @param {Date} sDate - Its first day
- * @param {Date} eDate - Its last day
+ * @param {Date} start - Its first day
+ * @param {Date} end - Its last day
  * @returns {Trip} The trip
  */
-function tripBetween(sDate: Date, eDate: Date): Trip {
+function tripBetween(start: Date, end: Date): Trip {
   /* With no steps the origin is only stored, so an empty stand-in is safe. */
-  return new Trip({ eDate, id: "trip", origin: {} as City, sDate, steps: [] });
+  return new Trip({ end, id: "trip", origin: {} as City, start, steps: [] });
 }
 
 describe("Trip.getDurationInDays", () => {

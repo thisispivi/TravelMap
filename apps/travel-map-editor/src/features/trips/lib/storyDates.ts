@@ -16,13 +16,13 @@ export function formatStoryDays(
   locale: string,
 ): string {
   const label = formatDateRangeShort({
-    eDateInput:
+    end:
       to.slice(0, 10) === from.slice(0, 10)
         ? undefined
         : parseLocalDate(to.slice(0, 10)),
     includeWeekday: true,
     locale,
-    sDateInput: parseLocalDate(from.slice(0, 10)),
+    start: parseLocalDate(from.slice(0, 10)),
     showYear: false,
   });
   return label.charAt(0).toLocaleUpperCase() + label.slice(1);

@@ -29,7 +29,7 @@ import { companyRides } from "../../lib/companyRides";
 /**
  * TransportCompanies component
  * Provides a dedicated catalogue for adding, editing, and removing transport
- * operators. Changes autosave into the site configuration with the same
+ * companies. Changes autosave into the site configuration with the same
  * conflict protection as the rest of the editor.
  * @component
  * @param {TransportCompaniesProps} props

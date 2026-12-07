@@ -28,9 +28,9 @@ export interface TripYear {
 export function groupByYear(trips: Trip[]): TripYear[] {
   const years: TripYear[] = [];
   for (const trip of trips.toSorted(
-    (first, second) => second.sDate.getTime() - first.sDate.getTime(),
+    (first, second) => second.start.getTime() - first.start.getTime(),
   )) {
-    const year = trip.sDate.getFullYear();
+    const year = trip.start.getFullYear();
     const current = years.at(-1);
     if (current?.year === year) current.trips.push(trip);
     else years.push({ trips: [trip], year });

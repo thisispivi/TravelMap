@@ -81,9 +81,9 @@ function SectionLabel({ section, kind }: SectionLabelProps): ReactNode {
       </span>
       <span className="gallery-album__label-meta">
         {formatDateRangeShort({
-          eDateInput: section.eDate,
+          end: section.end,
           locale: currLanguage,
-          sDateInput: section.sDate,
+          start: section.start,
         })}{" "}
         · {t("gallery.photoCount", { count: section.gallery.count })}
       </span>
@@ -208,9 +208,9 @@ export function GalleryAlbum(): ReactNode {
   const meta =
     album.kind === "trip"
       ? formatDateRangeShort({
-          eDateInput: first.trip.eDate,
+          end: first.trip.end,
           locale: currLanguage,
-          sDateInput: first.trip.sDate,
+          start: first.trip.start,
         })
       : t("common:tripCount", {
           count: new Set(album.sections.map(({ trip }) => trip.id)).size,

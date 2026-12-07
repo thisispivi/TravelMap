@@ -89,9 +89,9 @@ function TripStop({ trip, index, isLeft, onOpen }: TripStopProps): ReactNode {
           </span>
           <span className="timeline-page__meta">
             {formatDateRangeShort({
-              eDateInput: trip.eDate,
+              end: trip.end,
               locale: currLanguage,
-              sDateInput: trip.sDate,
+              start: trip.start,
               showYear: false,
             })}
             {" · "}

@@ -43,9 +43,9 @@ export function GalleryIndex(): ReactNode {
               <li className="gallery-index__item" key={trip.id}>
                 <TripPhotoCard
                   meta={`${formatDateRangeShort({
-                    eDateInput: trip.eDate,
+                    end: trip.end,
                     locale: currLanguage,
-                    sDateInput: trip.sDate,
+                    start: trip.start,
                   })} · ${t("gallery.photoCount", { count: album.count })}`}
                   onOpen={() =>
                     navigate(`/gallery/trip/${encodeURIComponent(trip.id)}`)

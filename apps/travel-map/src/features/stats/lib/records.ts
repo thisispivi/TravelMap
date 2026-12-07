@@ -134,7 +134,7 @@ function zoneJumpOf(trip: Trip): RecordHolder[] {
   ])
     .map((city) => ({
       city,
-      offset: getCityOffsetMinutesOnDate(city, trip.sDate),
+      offset: getCityOffsetMinutesOnDate(city, trip.start),
     }))
     .toSorted((a, b) => a.offset - b.offset);
   const low = clocks[0];
@@ -163,7 +163,7 @@ function rideHolder(trip: Trip, leg: TripLeg, value: number): RecordHolder {
 export function getRecords(sources: RecordSources): TravelRecord[] {
   const { trips, lived, home } = sources;
   const byDate = trips.toSorted(
-    (a, b) => a.sDate.getTime() - b.sDate.getTime(),
+    (a, b) => a.start.getTime() - b.start.getTime(),
   );
   const livedIn = new Set(lived);
   const rides = byDate.flatMap((trip) =>

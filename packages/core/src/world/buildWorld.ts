@@ -105,7 +105,7 @@ export function buildWorld(sources: unknown): World {
     )
     .sort(
       (a, b) =>
-        a.sDate.getTime() - b.sDate.getTime() || a.id.localeCompare(b.id),
+        a.start.getTime() - b.start.getTime() || a.id.localeCompare(b.id),
     );
 
   /* Counting needs every trip in date order, which one trip's resolver cannot see. */
@@ -279,11 +279,11 @@ function resolveTrip(
 
   return new Trip({
     coverImage: data.coverImage,
-    eDate: parseLocalDate(data.eDate),
+    end: parseLocalDate(data.eDate),
     id: data.id,
     mapFocus: data.mapFocus,
     origin,
-    sDate: parseLocalDate(data.sDate),
+    start: parseLocalDate(data.sDate),
     steps,
     title: data.title,
     titleByLocale: data.titleByLocale,

@@ -68,9 +68,9 @@ function TripCard({ trip, isYearShown, onOpen }: TripCardProps): ReactNode {
   const { t, currLanguage } = useLanguage(["home"]);
   const nights = trip.getNights();
   const dates = formatDateRangeShort({
-    eDateInput: trip.eDate,
+    end: trip.end,
     locale: currLanguage,
-    sDateInput: trip.sDate,
+    start: trip.start,
     showYear: isYearShown,
   });
   const meta =
@@ -103,7 +103,7 @@ export function TripList(): ReactNode {
   const [slots, setSlots] = useState(DEFAULT_SLOTS);
   const [selection, setSelection] = useState({
     direction: 0,
-    year: selectedTrip?.sDate.getFullYear(),
+    year: selectedTrip?.start.getFullYear(),
   });
   const buckets = bucketYears(TRIP_YEARS, slots);
   const current =

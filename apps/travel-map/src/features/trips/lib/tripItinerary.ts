@@ -162,14 +162,14 @@ export function buildItinerary(trip: Trip): ItineraryItem[] {
   return [
     {
       city: trip.origin,
-      date: formatLocalDate(trip.sDate).slice(0, 10),
+      date: formatLocalDate(trip.start).slice(0, 10),
       kind: "endpoint",
       role: "start",
     },
     ...steps,
     {
       city: trip.returnTo,
-      date: formatLocalDate(trip.eDate).slice(0, 10),
+      date: formatLocalDate(trip.end).slice(0, 10),
       kind: "endpoint",
       role: "end",
     },

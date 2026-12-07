@@ -20,7 +20,7 @@ hands presses on its pins, rides and empty ground back to that screen.
 | `/places`               | Every place by country, like the site's Places tab     |
 | `/places/cities/:id`    | One city; pressing the map moves it                    |
 | `/places/countries/:id` | One country and its cities                             |
-| `/companies`            | Transport operators, with their rides on the map       |
+| `/companies`            | Transport companies, with their rides on the map       |
 | `/settings`             | Site, locales, map defaults, and backups               |
 
 `app/routing/EditorRoutes.tsx` maps these routes to screens. The editor uses

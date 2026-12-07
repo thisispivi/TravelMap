@@ -131,7 +131,7 @@ function entryOf(trip: Trip, country: Country): PassportEntry | undefined {
   const first = places.find(({ kind }) => kind === "stay") ?? places[0];
   if (!first) return undefined;
 
-  return { city: first.city, date: first.sDate, trip };
+  return { city: first.city, date: first.start, trip };
 }
 
 /**
@@ -173,11 +173,11 @@ function plannedFrom(
 ): PlannedSlot[] {
   const dates = new Map<string, Date>();
   for (const trip of futureTrips.toSorted(
-    (first, second) => +first.sDate - +second.sDate,
+    (first, second) => +first.start - +second.start,
   ))
-    for (const { city, kind, sDate } of trip.destinations)
+    for (const { city, kind, start } of trip.destinations)
       if (kind !== "stopover" && !dates.has(city.country.id))
-        dates.set(city.country.id, sDate);
+        dates.set(city.country.id, start);
 
   const countries = new Map<string, Country>();
   for (const { country } of futureCities) countries.set(country.id, country);

@@ -11,7 +11,7 @@ const finiteNumberSchema = z.number().finite();
 const idSchema = z.string().trim().min(1);
 
 /**
- * A transport operator id. Operators are fork-owned: an id is resolved against
+ * A transport company id. Companies are fork-owned: an id is resolved against
  * `SiteConfig.companies` for its display name and logo, so a fork can name its
  * own airlines and ferry lines without changing this package.
  */
@@ -259,7 +259,7 @@ export const ImageSchema = z
   });
 
 /**
- * A configured transport operator. `mode` is what it runs; a company without
+ * A configured transport company. `mode` is what it runs; a company without
  * one, such as a freshly added entry, is offered for every kind of ride.
  */
 const CompanySchema = z.strictObject({
@@ -376,7 +376,7 @@ export type SiteConfig = z.infer<typeof SiteConfigSchema>;
 /** Where the map opens and how close it flies to a city. */
 export type MapSettings = NonNullable<SiteConfig["map"]>;
 
-/** A configured transport operator. */
+/** A configured transport company. */
 export type Company = z.infer<typeof CompanySchema>;
 
 /** A gallery item stored in a photo manifest, which a video may not yet have a source for. */

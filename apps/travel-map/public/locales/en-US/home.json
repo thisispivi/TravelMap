@@ -203,8 +203,8 @@
       "latest": "Latest arrival",
       "hour": "{{hour}}: {{departures}} departures, {{arrivals}} arrivals"
     },
-    "operators": "Transport companies",
-    "operatorGroup": {
+    "companies": "Transport companies",
+    "companyGroup": {
       "plane": "Airlines",
       "ferry": "Ferry lines",
       "bus": "Bus companies",

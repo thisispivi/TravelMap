@@ -50,8 +50,8 @@ export interface TransportModeStat {
 }
 
 /**
- * Aggregated usage statistics for a transport operator.
- * @property {CompanyId} company - The operator id, named by the site configuration
+ * Aggregated usage statistics for a transport company.
+ * @property {CompanyId} company - The company id, named by the site configuration
  * @property {number} count - The number of recorded journeys
  */
 interface CompanyStat {
@@ -60,11 +60,11 @@ interface CompanyStat {
 }
 
 /**
- * The operators of one kind of transport.
+ * The companies of one kind of transport.
  * @property {CompanyMode} mode - What they run
- * @property {CompanyStat[]} companies - The operators, most used first
+ * @property {CompanyStat[]} companies - The companies, most used first
  */
-export interface OperatorGroup {
+export interface CompanyGroup {
   mode: CompanyMode;
   companies: CompanyStat[];
 }
@@ -99,19 +99,19 @@ export function getTransportModeStats(trips: Trip[]): TransportModeStat[] {
 }
 
 /**
- * Ranks the operators of each kind of transport by how many rides they ran, so
+ * Ranks the companies of each kind of transport by how many rides they ran, so
  * a flight and a crossing never compete for the same place. A company's own tag
  * says which kind it belongs to; one not tagged yet goes by the ride. Rides with
- * no recorded operator are skipped rather than grouped under a blank name, and a
+ * no recorded company are skipped rather than grouped under a blank name, and a
  * kind nobody used is left out.
  * @param {Pick<TripLeg, "company" | "mode">[]} legs - The rides taken
  * @param {(company: CompanyId) => CompanyMode | undefined} modeOf - Reads a company's tag
- * @returns {OperatorGroup[]} One group per kind used
+ * @returns {CompanyGroup[]} One group per kind used
  */
-export function getOperatorGroups(
+export function getCompanyGroups(
   legs: Pick<TripLeg, "company" | "mode">[],
   modeOf: (company: CompanyId) => CompanyMode | undefined,
-): OperatorGroup[] {
+): CompanyGroup[] {
   const counts = new Map<TransportMode, Map<CompanyId, number>>();
   for (const { company, mode } of legs) {
     if (!company) continue;
