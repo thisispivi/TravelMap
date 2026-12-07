@@ -117,7 +117,7 @@ describe("bunnyUrl", () => {
     .parse(
       JSON.parse(
         readFileSync(
-          new URL("./bunny-urls.fixture.json", import.meta.url),
+          new URL("./bunnyUrls.fixture.json", import.meta.url),
           "utf8",
         ),
       ),

@@ -1,5 +1,6 @@
 import "./Tooltip.scss";
 
+import { fitVertically } from "@travelmap/ui/lib/anchor";
 import { classNames } from "@travelmap/ui/lib/classNames";
 import { menuVariants } from "@travelmap/ui/lib/motion";
 import { remToPx } from "@travelmap/ui/lib/rem";
@@ -41,26 +42,23 @@ function positionOf(
     Math.max(centre - width / 2, gap),
     window.innerWidth - width - gap,
   );
-  const above = anchor.top - height - gap;
-  const below = anchor.bottom + gap;
-  const roomBelow = window.innerHeight - below - gap;
-  const fitsAbove = above >= gap;
-  const fitsBelow = roomBelow >= height;
+  const { opensUp } = fitVertically(
+    anchor,
+    gap,
+    height,
+    isBelow ? "below" : "above",
+  );
   /*
    * A tall card on a short phone may fit neither side. It then takes the side
    * with more room, pinned to the window's edge, and overlaps its trigger a
    * little rather than leave the window or run under the phone's tab bar.
    */
-  const top =
-    isBelow && fitsBelow
-      ? below
-      : fitsAbove
-        ? above
-        : fitsBelow
-          ? below
-          : anchor.top - gap > roomBelow
-            ? gap
-            : Math.max(gap, window.innerHeight - height - gap);
+  const top = opensUp
+    ? Math.max(gap, anchor.top - gap - height)
+    : Math.max(
+        gap,
+        Math.min(anchor.bottom + gap, window.innerHeight - height - gap),
+      );
   return { left, top };
 }
 
