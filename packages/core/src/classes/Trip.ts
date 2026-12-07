@@ -8,9 +8,6 @@ import { Measured } from "../world/derive";
 import { mediaUrl } from "../world/media";
 import { City } from "./City";
 import { Country } from "./Country";
-import { Ferry } from "./Ferry";
-import { Flight } from "./Flight";
-import { Travel } from "./Travel";
 
 /**
  * Airline details recorded on a plane leg.
@@ -376,75 +373,6 @@ export class Trip {
       this.destinations.flatMap((destination) =>
         destination.kind === "stopover" ? [] : [destination.city.country],
       ),
-    );
-  }
-
-  /**
-   * Builds travel records for every visit to a specific city.
-   * @param {City} city - The city whose visits should be returned
-   * @returns {Travel[]} The city's travel records
-   */
-  getCityTravels(city: City): Travel[] {
-    return this.destinations.flatMap((destination) =>
-      destination.city.id === city.id
-        ? [
-            new Travel({
-              sDate: destination.sDate,
-              eDate: destination.eDate,
-              gallery: destination.gallery,
-              isFuture: false,
-              rowConstraints: destination.rowConstraints,
-              targetRowHeight: destination.targetRowHeight,
-            }),
-          ]
-        : [],
-    );
-  }
-
-  /**
-   * Builds flight records from the trip's plane legs.
-   * @returns {Flight[]} The flights taken during the trip
-   */
-  getFlights(): Flight[] {
-    return this.getLegs().flatMap((leg) =>
-      leg.mode === "plane"
-        ? [
-            new Flight({
-              sCity: leg.from,
-              eCity: leg.to,
-              company: leg.flight?.company,
-              sDate: leg.depart ? parseLocalDate(leg.depart) : undefined,
-              eDate: leg.arrive ? parseLocalDate(leg.arrive) : undefined,
-              distanceInKm: leg.distance.value,
-              durationMinutes: leg.duration.value,
-              number: leg.flight?.number,
-              class: leg.flight?.class,
-            }),
-          ]
-        : [],
-    );
-  }
-
-  /**
-   * Builds ferry records from the trip's ferry legs.
-   * @returns {Ferry[]} The ferries taken during the trip
-   */
-  getFerries(): Ferry[] {
-    return this.getLegs().flatMap((leg) =>
-      leg.mode === "ferry"
-        ? [
-            new Ferry({
-              sCity: leg.from,
-              eCity: leg.to,
-              company: leg.company,
-              sDate: leg.depart ? parseLocalDate(leg.depart) : undefined,
-              eDate: leg.arrive ? parseLocalDate(leg.arrive) : undefined,
-              via: leg.via,
-              distanceInKm: leg.distance.value,
-              durationMinutes: leg.duration.value,
-            }),
-          ]
-        : [],
     );
   }
 

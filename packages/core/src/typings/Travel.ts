@@ -13,20 +13,14 @@ export enum TravelType {
 }
 
 /**
- * Return the travel type given the start and end city
- * @param {City} sCity - The start city of the travel
- * @param {City} eCity - The end city of the travel
- * @returns {TravelType} The travel type
+ * Classifies a flight by how far it reaches across borders.
+ * @param {City} from - Where the flight left
+ * @param {City} to - Where it landed
+ * @returns {TravelType} National, international or intercontinental
  */
-export function getTravelTypeByStartAndEndCity(
-  sCity: City,
-  eCity: City,
-): TravelType {
-  const isIntercontinental =
-    sCity.country.continent !== eCity.country.continent;
-
-  if (sCity.country === eCity.country) return TravelType.NATIONAL;
-  if (sCity.country !== eCity.country && !isIntercontinental)
-    return TravelType.INTERNATIONAL;
-  return TravelType.INTERCONTINENTAL;
+export function travelType(from: City, to: City): TravelType {
+  if (from.country === to.country) return TravelType.NATIONAL;
+  return from.country.continent === to.country.continent
+    ? TravelType.INTERNATIONAL
+    : TravelType.INTERCONTINENTAL;
 }

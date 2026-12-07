@@ -1,10 +1,9 @@
-import { Continent } from "@travelmap/core";
+import { Continent, travelType } from "@travelmap/core";
 
 import { placePhotoCount, tripAlbums } from "@/data/albums";
 import {
   livedCities,
   siteConfig,
-  takenFlights,
   visitedCities,
   visitedCountries,
   visitedTrips,
@@ -95,7 +94,17 @@ function computeStats() {
     crossings: getLineCrossings(visitedTrips),
     currencies: getCurrencyCountries(visitedCountries),
     edges: getMapEdges(sleptIn),
-    flightTypes: getFlightTypeStats(takenFlights),
+    flightTypes: getFlightTypeStats(
+      visitedTrips.flatMap((trip) =>
+        trip
+          .getLegs()
+          .flatMap((leg) =>
+            leg.mode === "plane"
+              ? [{ km: leg.distance.value, type: travelType(leg.from, leg.to) }]
+              : [],
+          ),
+      ),
+    ),
     hemispheres: getHemispheres(sleptIn),
     km,
     modes,

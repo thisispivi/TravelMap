@@ -1,4 +1,4 @@
-import { Flight, TravelType } from "@travelmap/core";
+import { TravelType } from "@travelmap/core";
 
 /** What a flight type's segment is sized by. */
 export type FlightMeasure = "count" | "km";
@@ -47,22 +47,30 @@ const DONUT_GAP = 14 / (2 * Math.PI * 52);
 const DONUT_MIN_LENGTH = 0.001;
 
 /**
+ * One flight as the statistics count it.
+ * @property {TravelType} type - How far across borders it reached
+ * @property {number} km - Kilometres flown
+ */
+export interface FlightRecord {
+  type: TravelType;
+  km: number;
+}
+
+/**
  * Counts the flights and adds up the kilometres of each type. A flight with no
  * usable distance still counts as a flight and adds nothing to the kilometres;
  * a type never flown is left out.
- * @param {Pick<Flight, "distanceInKm" | "travelType">[]} flights - The flights taken
+ * @param {FlightRecord[]} flights - The flights taken
  * @returns {FlightTypeStats} The totals and the types flown
  */
-export function getFlightTypeStats(
-  flights: Pick<Flight, "distanceInKm" | "travelType">[],
-): FlightTypeStats {
+export function getFlightTypeStats(flights: FlightRecord[]): FlightTypeStats {
   const types = Object.values(TravelType).flatMap((type) => {
-    const ofType = flights.filter((flight) => flight.travelType === type);
+    const ofType = flights.filter((flight) => flight.type === type);
     if (ofType.length === 0) return [];
     return [
       {
         count: ofType.length,
-        km: ofType.reduce((sum, flight) => sum + (flight.distanceInKm || 0), 0),
+        km: ofType.reduce((sum, flight) => sum + (flight.km || 0), 0),
         type,
       },
     ];

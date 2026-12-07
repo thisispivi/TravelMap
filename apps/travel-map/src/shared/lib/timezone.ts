@@ -2,7 +2,6 @@ import { City } from "@travelmap/core";
 import { filter, pipe, uniqueBy } from "remeda";
 
 import { visitedTrips } from "@/data/world";
-import { getCityTravels } from "@/shared/lib/travelQueries";
 
 import { parameters } from "./parameters";
 import { getCityOffsetMinutesOnDate } from "./timezoneOffset";
@@ -30,6 +29,20 @@ export function getTimeZoneAbbreviation(
 }
 
 /**
+ * Finds when a city was first visited, the date its offset is read at.
+ * @param {City} city - The city
+ * @returns {Date} The first visit's start, or now for a city never visited
+ */
+function firstVisit(city: City): Date {
+  const starts = visitedTrips.flatMap((trip) =>
+    trip.destinations.flatMap((destination) =>
+      destination.city.id === city.id ? [destination.sDate.getTime()] : [],
+    ),
+  );
+  return starts.length > 0 ? new Date(Math.min(...starts)) : new Date();
+}
+
+/**
  * Get the number of timezones jumped.
  * @param {City[]} countries - The list of countries
  * @returns {number} The number of timezones jumped
@@ -39,8 +52,7 @@ export function getNumberOfTimezonesJumped(countries: City[]): number {
   if (!birthCity) return 0;
   return pipe(
     filter(countries, (city) => {
-      const referenceDate =
-        getCityTravels(city, visitedTrips)[0]?.sDate ?? new Date();
+      const referenceDate = firstVisit(city);
       const cityOffset = getCityOffsetMinutesOnDate(
         DEFAULT_LOCALE,
         city,
@@ -54,8 +66,7 @@ export function getNumberOfTimezonesJumped(countries: City[]): number {
       return cityOffset !== birthOffset;
     }),
     uniqueBy((city) => {
-      const referenceDate =
-        getCityTravels(city, visitedTrips)[0]?.sDate ?? new Date();
+      const referenceDate = firstVisit(city);
       return getCityOffsetMinutesOnDate(DEFAULT_LOCALE, city, referenceDate);
     }),
   ).length;
