@@ -112,15 +112,6 @@ export function getCameraOffset(
 }
 
 /**
- * Converts the authored application zoom scale to MapLibre's logarithmic scale.
- * @param {number} zoom - The authored zoom value
- * @returns {number} The equivalent MapLibre zoom
- */
-export function toMapLibreZoom(zoom: number): number {
-  return Math.log2(Math.max(zoom, 1)) + 1;
-}
-
-/**
  * Finds bounds around the meaningful destinations of a trip. Layovers and a
  * domestic origin are excluded when they would pull focus away from the trip.
  * @param {Trip} trip - The trip whose destinations should be framed

@@ -83,9 +83,9 @@ const WALK_THRESHOLD_KM = 8;
 const TAXI_THRESHOLD_KM = 40;
 
 /*
- * MapLibre's zoom is logarithmic while the dataset stores a linear scale (see
- * `toMapLibreZoom` in the public app). Both conversions live here so the editor
- * and the site can never drift apart on what an authored zoom means.
+ * MapLibre's zoom is logarithmic while the dataset stores a linear scale. Both
+ * conversions live here so the editor and the site can never drift apart on
+ * what an authored zoom means.
  */
 const AUTHORED_ZOOM_BASE = 1;
 

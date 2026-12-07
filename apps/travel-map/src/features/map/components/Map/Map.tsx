@@ -1,7 +1,7 @@
 import "./Map.scss";
 import "maplibre-gl/dist/maplibre-gl.css";
 
-import { City } from "@travelmap/core";
+import { City, toMapLibreZoom } from "@travelmap/core";
 import { Loading } from "@travelmap/ui/components/Loading/Loading";
 import { remToPx } from "@travelmap/ui/lib/rem";
 import { BaseMap } from "@travelmap/ui/map/components/BaseMap/BaseMap";
@@ -23,7 +23,6 @@ import {
   MAPLIBRE_MAX_ZOOM,
   MAPLIBRE_MIN_ZOOM,
   SINGLE_DESTINATION_ZOOM,
-  toMapLibreZoom,
   WORLD_CENTER,
 } from "../../lib/mapCamera";
 import { visitedCountryFill } from "../../lib/mapData";
