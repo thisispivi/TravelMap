@@ -13,8 +13,8 @@ import { useNavigate } from "react-router";
 import ContinentsMap from "@/assets/icons/Continents.svg?react";
 import { homeCity, mapSettings } from "@/data/world";
 import { useMapInteraction } from "@/shared/context/MapInteraction.context";
-import { CONTINENT_COLORS } from "@/shared/lib/continentColors";
 
+import { CONTINENT_COLORS } from "../../lib/continentColors";
 import { stats } from "../../lib/stats";
 import { StatBars } from "../StatBars/StatBars";
 import { Card, PlaceNames, Planet, StatNumber } from "./StatsPage.parts";

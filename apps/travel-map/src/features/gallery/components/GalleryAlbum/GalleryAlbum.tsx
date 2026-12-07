@@ -20,8 +20,9 @@ import {
   LoadedAlbum,
   LoadedAlbumSection,
 } from "@/data/albums";
-import { useScrollState } from "@/shared/hooks/useScrollState";
 import { readNavigationState } from "@/shared/lib/navigationState";
+
+import { useScrollState } from "../../hooks/useScrollState";
 
 /**
  * Picks a row height for the album's width, so a phone shows two or three

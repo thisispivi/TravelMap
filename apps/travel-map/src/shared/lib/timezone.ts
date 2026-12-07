@@ -1,11 +1,8 @@
 import { City } from "@travelmap/core";
-import { filter, pipe, uniqueBy } from "remeda";
 
 import { homeCity, visitedTrips } from "@/data/world";
 
 import { getCityOffsetMinutesOnDate } from "./timezoneOffset";
-
-const DEFAULT_LOCALE = "en-US";
 
 /**
  * Get the short abbreviation of a time zone as of now (e.g. "GMT+2", "JST").
@@ -42,31 +39,18 @@ function firstVisit(city: City): Date {
 }
 
 /**
- * Get the number of timezones jumped.
- * @param {City[]} countries - The list of countries
- * @returns {number} The number of timezones jumped
+ * Counts the time zones visited away from home: distinct UTC offsets, each read
+ * on the day the city was first visited, that differ from home's that day.
+ * @param {City[]} cities - The visited cities
+ * @returns {number} How many offsets other than home's were visited
  */
-export function getNumberOfTimezonesJumped(countries: City[]): number {
-  const birthCity = homeCity;
-  if (!birthCity) return 0;
-  return pipe(
-    filter(countries, (city) => {
-      const referenceDate = firstVisit(city);
-      const cityOffset = getCityOffsetMinutesOnDate(
-        DEFAULT_LOCALE,
-        city,
-        referenceDate,
-      );
-      const birthOffset = getCityOffsetMinutesOnDate(
-        DEFAULT_LOCALE,
-        birthCity,
-        referenceDate,
-      );
-      return cityOffset !== birthOffset;
-    }),
-    uniqueBy((city) => {
-      const referenceDate = firstVisit(city);
-      return getCityOffsetMinutesOnDate(DEFAULT_LOCALE, city, referenceDate);
-    }),
-  ).length;
+export function countTimezonesVisited(cities: City[]): number {
+  const home = homeCity;
+  if (!home) return 0;
+  const offsets = cities.flatMap((city) => {
+    const visited = firstVisit(city);
+    const offset = getCityOffsetMinutesOnDate(city, visited);
+    return offset === getCityOffsetMinutesOnDate(home, visited) ? [] : [offset];
+  });
+  return new Set(offsets).size;
 }

@@ -32,6 +32,8 @@ data/                    the author's dataset (git-ignored in a fork)
   goes in `packages/ui`; everything else stays in its app.
 - Inside an app: `app → features → shared → data`. A feature never imports
   another feature; shared code moves down. Lint enforces the direction.
+- A module goes in `shared/` only once `app/` or two features import it;
+  until then it lives in the feature that uses it.
 - One component per folder with its stylesheet (`Marker/Marker.tsx`,
   `Marker/Marker.scss`). A companion module is `<Owner>.<role>.ts(x)`
   (`StatsPage.parts.tsx`). No barrels, no `utils.ts`/`helpers.ts`/`types.ts`;
