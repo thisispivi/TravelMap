@@ -17,7 +17,7 @@ import { LanguageMenu } from "../LanguageMenu/LanguageMenu";
  * @property {string} label - Its visible name
  * @property {LucideIcon} icon - Its icon
  */
-export interface NavRailItem {
+interface NavRailItem {
   id: string;
   href: string;
   label: string;
@@ -41,7 +41,7 @@ function opensElsewhere(event: MouseEvent): boolean {
  * @property {boolean} isActive - Whether the settings page is on screen
  * @property {() => void} onSelect - Opens the page
  */
-export interface NavRailSettings {
+interface NavRailSettings {
   href: string;
   label: string;
   isActive: boolean;

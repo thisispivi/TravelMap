@@ -9,7 +9,7 @@
     "editor": "pnpm --filter travel-map-editor dev",
     "format": "prettier . --write",
     "format:check": "prettier . --check",
-    "knip": "pnpm -r --if-present knip",
+    "knip": "knip",
     "lint": "pnpm -r --if-present lint",
     "lint:fix": "pnpm -r --if-present lint:fix",
     "prepare": "husky",
@@ -32,6 +32,7 @@
     "eslint-plugin-simple-import-sort": "^14.0.0",
     "globals": "^17.15.0",
     "husky": "^9.1.7",
+    "knip": "^6.52.0",
     "lint-staged": "^17.6.3",
     "prettier": "3.10.1"
   }

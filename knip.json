@@ -1,0 +1,22 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "includeEntryExports": true,
+  "workspaces": {
+    ".": {},
+    "apps/travel-map": {
+      "project": ["src/**/*.{ts,tsx,scss,sass}", "vite/*.ts"]
+    },
+    "apps/travel-map-editor": {
+      "entry": ["src/**/*.test.ts", "vite/*.ts"],
+      "project": ["src/**/*.{ts,tsx,scss,sass}", "vite/*.ts"]
+    },
+    "packages/core": {
+      "entry": ["src/**/*.test.ts"],
+      "project": ["src/**/*.ts"]
+    },
+    "packages/ui": {
+      "entry": ["src/**/*.test.{ts,tsx}"],
+      "project": ["src/**/*.{ts,tsx}", "vite/*.ts"]
+    }
+  }
+}

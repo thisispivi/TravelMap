@@ -10,7 +10,6 @@ build step.
 | `schema/`     | The Zod contracts for every authored JSON document              |
 | `world/`      | `buildWorld`, dates, distances, ids, media paths, derived facts |
 | `validation/` | The trip and dataset checks the editor shows its author         |
-| `migration/`  | One-off migrations of older trip files                          |
 
 `buildWorld` is the dataset's single trust boundary: it parses every document
 with its schema, resolves the ids between them, and builds the linked graph
