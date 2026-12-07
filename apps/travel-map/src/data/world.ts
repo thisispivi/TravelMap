@@ -99,5 +99,4 @@ export const futureCities: City[] = unique([
 export const visitedCountries: Country[] = unique(
   visitedCities.map((city) => city.country),
 ).sort((first, second) => first.id.localeCompare(second.id));
-export const takenFlights = visitedTrips.flatMap((trip) => trip.getFlights());
 export const siteConfig = worldConfig;

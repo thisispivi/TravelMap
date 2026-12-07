@@ -7,10 +7,10 @@ describe("getFlightTypeStats", () => {
   it("counts flights and adds up kilometres for every type", () => {
     expect(
       getFlightTypeStats([
-        { distanceInKm: 9000, travelType: TravelType.INTERCONTINENTAL },
-        { distanceInKm: 400, travelType: TravelType.NATIONAL },
-        { distanceInKm: 600, travelType: TravelType.NATIONAL },
-        { distanceInKm: 1500, travelType: TravelType.INTERNATIONAL },
+        { km: 9000, type: TravelType.INTERCONTINENTAL },
+        { km: 400, type: TravelType.NATIONAL },
+        { km: 600, type: TravelType.NATIONAL },
+        { km: 1500, type: TravelType.INTERNATIONAL },
       ]),
     ).toEqual({
       count: 4,
@@ -26,7 +26,7 @@ describe("getFlightTypeStats", () => {
   it("leaves out the types never flown", () => {
     expect(
       getFlightTypeStats([
-        { distanceInKm: 500, travelType: TravelType.INTERNATIONAL },
+        { km: 500, type: TravelType.INTERNATIONAL },
       ]).types.map(({ type }) => type),
     ).toEqual([TravelType.INTERNATIONAL]);
   });
@@ -38,9 +38,9 @@ describe("getFlightTypeStats", () => {
   it("counts a flight with no usable distance without spoiling the kilometres", () => {
     expect(
       getFlightTypeStats([
-        { distanceInKm: Number.NaN, travelType: TravelType.NATIONAL },
-        { distanceInKm: 0, travelType: TravelType.NATIONAL },
-        { distanceInKm: 300, travelType: TravelType.NATIONAL },
+        { km: Number.NaN, type: TravelType.NATIONAL },
+        { km: 0, type: TravelType.NATIONAL },
+        { km: 300, type: TravelType.NATIONAL },
       ]),
     ).toEqual({
       count: 3,

@@ -5,8 +5,8 @@ build step.
 
 | Folder        | Holds                                                           |
 | ------------- | --------------------------------------------------------------- |
-| `classes/`    | Trip, City, Country, Travel, Ferry, Flight, Color               |
-| `typings/`    | Continent, Currency, Localized, Travel                          |
+| `classes/`    | Trip, City, Country, Stamp, Color                               |
+| `typings/`    | Continent, Currency, Localized, Travel (flight reach)           |
 | `schema/`     | The Zod contracts for every authored JSON document              |
 | `world/`      | `buildWorld`, dates, distances, ids, media paths, derived facts |
 | `validation/` | The trip and dataset checks the editor shows its author         |

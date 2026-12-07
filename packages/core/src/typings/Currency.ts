@@ -1,6 +1,7 @@
 /**
- * Every currency in circulation, by its ISO 4217 code. Names and symbols are
- * not stored here: `Intl` gives them in the reader's language.
+ * Every currency in circulation, by its ISO 4217 code. Names come from `Intl`
+ * in the reader's language; `CURRENCY_SYMBOLS` keeps only the sign to fall back
+ * on where `Intl` writes a bare code.
  * @property {string} AED - United Arab Emirates Dirham
  * @property {string} AFN - Afghan Afghani
  * @property {string} ALL - Albanian Lek

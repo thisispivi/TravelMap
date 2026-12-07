@@ -312,7 +312,11 @@ describe("buildWorld", () => {
       path: "Italy/Rome/tr",
       range: undefined,
     });
-    expect(world.trips[0].getCityTravels(tivoli)[0].gallery?.count).toBe(1);
+    expect(
+      world.trips[0].destinations.find(
+        (destination) => destination.city.id === tivoli.id,
+      )?.gallery?.count,
+    ).toBe(1);
   });
 
   it("counts only a stay's own part of a gallery it shares", () => {
@@ -406,9 +410,12 @@ describe("Trip", () => {
   });
 
   it("never counts a flight without an airline as zero kilometres", () => {
-    expect(trip.getFlights().every((flight) => flight.distanceInKm > 0)).toBe(
-      true,
-    );
+    expect(
+      trip
+        .getLegs()
+        .filter((leg) => leg.mode === "plane")
+        .every((leg) => leg.distance.value > 0),
+    ).toBe(true);
   });
 
   it("tells stays, places seen, and places passed through apart", () => {
