@@ -1,0 +1,1 @@
+import{j as e,w as t}from"./index-D2ax30a_.js";var n=[...e,...t];function r(e){let t=[];for(let n of e.toSorted((e,t)=>t.start.getTime()-e.start.getTime())){let e=n.start.getFullYear(),r=t.at(-1);r?.year===e?r.trips.push(n):t.push({trips:[n],year:e})}return t}function i(n){return[...e,...t].find(e=>e.id===n)}export{i as n,r,n as t};

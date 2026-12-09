@@ -203,8 +203,8 @@
       "latest": "Arrivo più tardivo",
       "hour": "{{hour}}: {{departures}} partenze, {{arrivals}} arrivi"
     },
-    "operators": "Compagnie di trasporto",
-    "operatorGroup": {
+    "companies": "Compagnie di trasporto",
+    "companyGroup": {
       "plane": "Compagnie aeree",
       "ferry": "Compagnie di navigazione",
       "bus": "Compagnie di autobus",
