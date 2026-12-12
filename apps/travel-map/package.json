@@ -21,7 +21,7 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "update:packages": "ncu -u --peer --reject prettier,eslint,@eslint/js,typescript",
-    "deploy:pages": "node scripts/check-release.mjs && pnpm run build && gh-pages -d dist --nojekyll"
+    "deploy:pages": "node scripts/check-release.mjs && pnpm run build && gh-pages -d dist --nojekyll --no-history"
   },
   "dependencies": {
     "@travelmap/core": "workspace:*",
