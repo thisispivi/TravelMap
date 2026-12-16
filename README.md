@@ -15,6 +15,16 @@ The [live demo](https://map.pivi.dev/) shows one completed map. A fresh clone
 starts empty, with no trips, places, or media. The [user guide](./docs/GUIDE.md)
 covers the full setup and authoring workflow.
 
+## Screenshots
+
+Taken from the live demo.
+
+![World map with the trip list](./docs/screenshots/home.jpg)
+
+![Travel statistics](./docs/screenshots/stats.jpg)
+
+![Timeline of trips](./docs/screenshots/timeline.jpg)
+
 ## Tech Stack
 
 - **Public app**: React 19, React Router, MapLibre GL, React Map GL, Framer
