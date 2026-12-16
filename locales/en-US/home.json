@@ -1,0 +1,348 @@
+{
+  "continents": {
+    "AFRICA": "Africa",
+    "ANTARCTICA": "Antarctica",
+    "ASIA": "Asia",
+    "EUROPE": "Europe",
+    "NORTH_AMERICA": "North America",
+    "OCEANIA": "Oceania",
+    "SOUTH_AMERICA": "South America"
+  },
+  "nav": {
+    "gallery": "Gallery",
+    "timeline": "Timeline",
+    "stats": "Stats",
+    "settings": "Settings",
+    "journal": "Journal",
+    "passport": "Passport"
+  },
+  "goHome": "Show the whole map",
+  "sheet": {
+    "expand": "Expand panel",
+    "collapse": "Collapse panel",
+    "expandFull": "Expand panel to full height"
+  },
+  "trips": {
+    "title": "Trips",
+    "empty": "No trips yet.",
+    "notFound": "This trip doesn't exist.",
+    "yearCount_one": "{{count}} trip",
+    "yearCount_other": "{{count}} trips",
+    "chooseYear": "Choose a year",
+    "orEarlier": "{{year}} and earlier"
+  },
+  "trip": {
+    "summary": "Trip summary",
+    "days": "Days",
+    "places": "Places",
+    "photos_one": "{{count}} photo",
+    "photos_other": "{{count}} photos",
+    "showMap": "Show map",
+    "mode": {
+      "plane_one": "{{count}} flight",
+      "plane_other": "{{count}} flights",
+      "ferry_one": "{{count}} ferry",
+      "ferry_other": "{{count}} ferries",
+      "train_one": "{{count}} train",
+      "train_other": "{{count}} trains",
+      "bus_one": "{{count}} bus",
+      "bus_other": "{{count}} buses",
+      "car_one": "{{count}} drive",
+      "car_other": "{{count}} drives",
+      "taxi_one": "{{count}} taxi",
+      "taxi_other": "{{count}} taxis",
+      "walk_one": "{{count}} walk",
+      "walk_other": "{{count}} walks"
+    }
+  },
+  "itinerary": {
+    "title": "Itinerary",
+    "start": "Departure",
+    "end": "Back home",
+    "visitedOnTheWay": "Visited on the way",
+    "layoverIn": "{{time}} layover in {{city}}",
+    "changeIn": "Change in {{city}}",
+    "nightAt": "Night in transit at {{city}}",
+    "showOnMap": "Show {{city}} on the map"
+  },
+  "places": {
+    "title": "Places",
+    "summary": "{{cities}} cities · {{countries}} countries",
+    "visited": "Visited",
+    "lived": "Lived",
+    "future": "Next",
+    "allCountries": "All",
+    "visits_one": "{{count}} visit",
+    "visits_other": "{{count}} visits",
+    "photos_one": "{{count}} photo",
+    "photos_other": "{{count}} photos",
+    "openPhotos": "Photos of {{city}}",
+    "showOnMap": "Show {{city}} on the map",
+    "empty": {
+      "visited": "No visited places yet.",
+      "lived": "No former homes yet.",
+      "future": "No places planned yet."
+    },
+    "countriesSelected_one": "{{count}} country",
+    "countriesSelected_other": "{{count}} countries",
+    "filterCountries": "Filter by country"
+  },
+  "gallery": {
+    "title": "Gallery",
+    "empty": "No photos yet.",
+    "photoCount_one": "{{count}} photo",
+    "photoCount_other": "{{count}} photos",
+    "lightbox": "Photo viewer",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "openPhoto": "Open photo {{index}}",
+    "playVideo": "Play video",
+    "video": "YouTube video"
+  },
+  "timeline": {
+    "title": "Timeline",
+    "empty": "No trips yet.",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days"
+  },
+  "stats": {
+    "title": "Statistics",
+    "empty": "No data yet.",
+    "countries": "Countries",
+    "cities": "Cities",
+    "trips": "Trips",
+    "nights": "Nights away",
+    "km": "Kilometres",
+    "continents": "Continents",
+    "byContinent": "Countries by continent",
+    "byCountry": "Cities by country",
+    "currencies": "Currencies used",
+    "modes": "Getting around",
+    "flightTypes": {
+      "title": "Flights by type",
+      "flights_one": "flight",
+      "flights_other": "flights",
+      "measure": "Size the segments by",
+      "byCount": "Flights",
+      "byKm": "Kilometres",
+      "type": {
+        "national": "National",
+        "international": "International",
+        "intercontinental": "Intercontinental"
+      },
+      "typeHeader": "Type",
+      "shareHeader": "Share",
+      "summary": "{{count}} flights: {{types}}",
+      "row": "{{type}} {{count}}, {{share}}%, {{km}} km"
+    },
+    "records": "Records",
+    "runnerUp": "Runner-up",
+    "longestOverland": "Longest overland ride",
+    "longestLayover": "Longest layover",
+    "biggestZoneJump": "Biggest time-zone jump",
+    "visitCount_one": "{{count}} visit",
+    "visitCount_other": "{{count}} visits",
+    "photoCount_one": "{{count}} photo",
+    "photoCount_other": "{{count}} photos",
+    "edges": {
+      "title": "Edges of your map",
+      "north": "North",
+      "south": "South",
+      "east": "East",
+      "west": "West",
+      "letter": {
+        "N": "N",
+        "S": "S",
+        "E": "E",
+        "W": "W"
+      },
+      "home": "Home",
+      "showOnMap": "Show {{city}} on the map",
+      "latitudeSpan": "{{degrees}}° of latitude between north and south",
+      "longitudeSpan": "{{degrees}}° of longitude between west and east"
+    },
+    "hemispheres": {
+      "title": "Hemispheres",
+      "NW": "North-west",
+      "NE": "North-east",
+      "SW": "South-west",
+      "SE": "South-east",
+      "notYet": "Not yet",
+      "more": "+{{count}} more",
+      "halves": "North {{north}} · South {{south}} · East {{east}} · West {{west}}",
+      "citiesIn": "Cities in the {{quarter}}"
+    },
+    "lines": {
+      "title": "Lines crossed",
+      "arctic": "Arctic Circle",
+      "cancer": "Tropic of Cancer",
+      "equator": "Equator",
+      "capricorn": "Tropic of Capricorn",
+      "antarctic": "Antarctic Circle",
+      "primeMeridian": "Prime meridian",
+      "antimeridian": "Date line",
+      "notYet": "Not yet",
+      "more": "+{{count}} more"
+    },
+    "topTrips": {
+      "title": "Biggest trips",
+      "days": "Days",
+      "cities": "Cities"
+    },
+    "topPlaces": {
+      "title": "Top places",
+      "nights": "Nights",
+      "visits": "Returns",
+      "photos": "Photos"
+    },
+    "clock": {
+      "title": "When you travel",
+      "departures": "Departures",
+      "arrivals": "Arrivals",
+      "earliest": "Earliest departure",
+      "latest": "Latest arrival",
+      "hour": "{{hour}}: {{departures}} departures, {{arrivals}} arrivals"
+    },
+    "companies": "Transport companies",
+    "companyGroup": {
+      "plane": "Airlines",
+      "ferry": "Ferry lines",
+      "bus": "Bus companies",
+      "taxi": "Taxi companies"
+    },
+    "longestFlight": "Longest flight",
+    "longestFerry": "Longest ferry",
+    "furthestCity": "Furthest from home",
+    "timezones": "Time zones crossed",
+    "daysPerYear": "Days away per year",
+    "avgTrip": "Average length",
+    "yearsTraveling": "Years travelling",
+    "photos": "Photos & videos",
+    "unesco": "UNESCO sites",
+    "daysUnit_one": "day",
+    "daysUnit_other": "days",
+    "distance": "Distance travelled",
+    "aroundEarth": "around the Earth",
+    "toMoon": "to the Moon",
+    "wayToMoon": "of the way to the Moon",
+    "world": "Countries of the world",
+    "ofCountries": "{{count}} of {{total}} countries",
+    "tripsPerYear": "Trips per year",
+    "countryCount_one": "{{count}} country",
+    "countryCount_other": "{{count}} countries",
+    "cityCount_one": "{{count}} city",
+    "cityCount_other": "{{count}} cities",
+    "tooltip": {
+      "days_one": "{{count}} day",
+      "days_other": "{{count}} days",
+      "trips_one": "{{count}} trip",
+      "trips_other": "{{count}} trips",
+      "share": "{{share}}% of the total",
+      "departures_one": "{{count}} departure",
+      "departures_other": "{{count}} departures",
+      "arrivals_one": "{{count}} arrival",
+      "arrivals_other": "{{count}} arrivals",
+      "flights_one": "{{count}} flight",
+      "flights_other": "{{count}} flights"
+    },
+    "wonders": {
+      "title": "Wonders of the World",
+      "count_one": "{{count}} of {{total}} New7Wonders seen",
+      "count_other": "{{count}} of {{total}} New7Wonders seen",
+      "seen": "Seen",
+      "notSeen": "Not seen yet",
+      "ancient": "The surviving ancient wonder"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "appearance": {
+      "title": "Appearance",
+      "theme": "Theme",
+      "themes": {
+        "light": "Light",
+        "dark": "Dark",
+        "system": "System"
+      },
+      "motion": "Motion",
+      "motions": {
+        "system": "Follow system",
+        "reduce": "Reduce motion"
+      }
+    },
+    "language": {
+      "title": "Language"
+    },
+    "kiosk": {
+      "title": "Kiosk mode",
+      "hint": "For a touchscreen or a display: after a while with nobody using it, the map gives way to a slideshow of trip photos. A tap, click, or key press brings the map back exactly as it was.",
+      "idle": "Start the slideshow after",
+      "minutes_one": "{{count}} min",
+      "minutes_other": "{{count}} min",
+      "photoTime": "Time per photo",
+      "seconds_one": "{{count}} s",
+      "seconds_other": "{{count}} s",
+      "order": "Order",
+      "orders": {
+        "shuffle": "Shuffle",
+        "trips": "Trip order"
+      },
+      "trips": "Trips",
+      "selections": {
+        "all": "All trips",
+        "selected": "Selected trips"
+      },
+      "photos_one": "{{count}} photo",
+      "photos_other": "{{count}} photos",
+      "toggles": {
+        "hasCaptions": "Show the place and trip",
+        "hasTransitions": "Fade between photos",
+        "isFullscreen": "Go full screen",
+        "restoresOnReload": "Stay in kiosk mode after a reload"
+      },
+      "noPhotos": "The chosen trips have no photos to show, so the slideshow cannot start.",
+      "enable": "Enable kiosk mode",
+      "disable": "Disable kiosk mode",
+      "slideshow": "Trip photo slideshow",
+      "wake": "Back to the map"
+    },
+    "about": {
+      "title": "About",
+      "version": "Version",
+      "source": "Source code",
+      "sourceLink": "View on GitHub",
+      "credits": "Credits",
+      "creditTwemoji": "Country flags by Twemoji, CC BY 4.0",
+      "creditNaturalEarth": "Country borders from Natural Earth",
+      "creditMapLibre": "Map rendered with MapLibre GL JS",
+      "creditLucide": "Icons from Lucide, ISC License",
+      "creditGoogleSans": "Google Sans Flex font, SIL Open Font License",
+      "opensInNewTab": "{{name}} (opens in a new tab)"
+    }
+  },
+  "passport": {
+    "planned": "Planned",
+    "issuing": "Issuing country",
+    "issuingLabel": "{{name}}, the issuing country. Show its places",
+    "pageOne_one": "Page {{page}} of {{count}}",
+    "pageOne_other": "Page {{page}} of {{count}}",
+    "pageTwo_one": "Pages {{start}}–{{end}} of {{count}}",
+    "pageTwo_other": "Pages {{start}}–{{end}} of {{count}}",
+    "progress": "{{pages}} · {{continent}} {{stamped}} of {{total}} visited",
+    "folio": "{{continent}} · {{page}}",
+    "previous": "Previous page",
+    "next": "Next page",
+    "stampLabel_one": "{{name}}: first entered {{date}} at {{city}}. Show its places",
+    "stampLabel_other": "{{name}}: first entered {{date}} at {{city}}, {{count}} entries. Show its places",
+    "totals": {
+      "stamps": "Stamps",
+      "continents": "Continents"
+    },
+    "cover": "Cover",
+    "empty": "No stamps yet. Add a trip or a home city to start the passport.",
+    "tooltip": {
+      "entries_one": "Entered once",
+      "entries_other": "Entered {{count}} times"
+    }
+  }
+}

@@ -1,0 +1,348 @@
+{
+  "continents": {
+    "AFRICA": "Africa",
+    "ANTARCTICA": "Antartide",
+    "ASIA": "Asia",
+    "EUROPE": "Europa",
+    "NORTH_AMERICA": "America del Nord",
+    "OCEANIA": "Oceania",
+    "SOUTH_AMERICA": "America del Sud"
+  },
+  "nav": {
+    "gallery": "Galleria",
+    "timeline": "Timeline",
+    "stats": "Statistiche",
+    "settings": "Opzioni",
+    "journal": "Diario",
+    "passport": "Passaporto"
+  },
+  "goHome": "Mostra tutta la mappa",
+  "sheet": {
+    "expand": "Espandi pannello",
+    "collapse": "Riduci pannello",
+    "expandFull": "Espandi il pannello a tutta altezza"
+  },
+  "trips": {
+    "title": "Viaggi",
+    "empty": "Ancora nessun viaggio.",
+    "notFound": "Questo viaggio non esiste.",
+    "yearCount_one": "{{count}} viaggio",
+    "yearCount_other": "{{count}} viaggi",
+    "chooseYear": "Scegli un anno",
+    "orEarlier": "{{year}} e precedenti"
+  },
+  "trip": {
+    "summary": "Riepilogo del viaggio",
+    "days": "Giorni",
+    "places": "Luoghi",
+    "photos_one": "{{count}} foto",
+    "photos_other": "{{count}} foto",
+    "showMap": "Mostra mappa",
+    "mode": {
+      "plane_one": "{{count}} volo",
+      "plane_other": "{{count}} voli",
+      "ferry_one": "{{count}} traghetto",
+      "ferry_other": "{{count}} traghetti",
+      "train_one": "{{count}} treno",
+      "train_other": "{{count}} treni",
+      "bus_one": "{{count}} bus",
+      "bus_other": "{{count}} bus",
+      "car_one": "{{count}} viaggio in auto",
+      "car_other": "{{count}} viaggi in auto",
+      "taxi_one": "{{count}} taxi",
+      "taxi_other": "{{count}} taxi",
+      "walk_one": "{{count}} camminata",
+      "walk_other": "{{count}} camminate"
+    }
+  },
+  "itinerary": {
+    "title": "Itinerario",
+    "start": "Partenza",
+    "end": "Rientro",
+    "visitedOnTheWay": "Visitata lungo il tragitto",
+    "layoverIn": "Scalo di {{time}} a {{city}}",
+    "changeIn": "Cambio a {{city}}",
+    "nightAt": "Notte in transito a {{city}}",
+    "showOnMap": "Mostra {{city}} sulla mappa"
+  },
+  "places": {
+    "title": "Luoghi",
+    "summary": "{{cities}} città · {{countries}} paesi",
+    "visited": "Visitati",
+    "lived": "Vissuti",
+    "future": "Prossimi",
+    "allCountries": "Tutti",
+    "visits_one": "{{count}} visita",
+    "visits_other": "{{count}} visite",
+    "photos_one": "{{count}} foto",
+    "photos_other": "{{count}} foto",
+    "openPhotos": "Foto di {{city}}",
+    "showOnMap": "Mostra {{city}} sulla mappa",
+    "empty": {
+      "visited": "Ancora nessun luogo visitato.",
+      "lived": "Ancora nessun luogo in cui hai vissuto.",
+      "future": "Ancora nessun luogo in programma."
+    },
+    "countriesSelected_one": "{{count}} paese",
+    "countriesSelected_other": "{{count}} paesi",
+    "filterCountries": "Filtra per paese"
+  },
+  "gallery": {
+    "title": "Galleria",
+    "empty": "Ancora nessuna foto.",
+    "photoCount_one": "{{count}} foto",
+    "photoCount_other": "{{count}} foto",
+    "lightbox": "Visualizzatore foto",
+    "previous": "Foto precedente",
+    "next": "Foto successiva",
+    "openPhoto": "Apri foto {{index}}",
+    "playVideo": "Riproduci video",
+    "video": "Video YouTube"
+  },
+  "timeline": {
+    "title": "Timeline",
+    "empty": "Ancora nessun viaggio.",
+    "days_one": "{{count}} giorno",
+    "days_other": "{{count}} giorni"
+  },
+  "stats": {
+    "title": "Statistiche",
+    "empty": "Ancora nessun dato.",
+    "countries": "Paesi",
+    "cities": "Città",
+    "trips": "Viaggi",
+    "nights": "Notti fuori",
+    "km": "Chilometri",
+    "continents": "Continenti",
+    "byContinent": "Paesi per continente",
+    "byCountry": "Città per paese",
+    "currencies": "Valute usate",
+    "modes": "Spostamenti",
+    "flightTypes": {
+      "title": "Voli per tipo",
+      "flights_one": "volo",
+      "flights_other": "voli",
+      "measure": "Dimensiona i segmenti per",
+      "byCount": "Voli",
+      "byKm": "Chilometri",
+      "type": {
+        "national": "Nazionali",
+        "international": "Internazionali",
+        "intercontinental": "Intercontinentali"
+      },
+      "typeHeader": "Tipo",
+      "shareHeader": "Quota",
+      "summary": "{{count}} voli: {{types}}",
+      "row": "{{type}} {{count}}, {{share}}%, {{km}} km"
+    },
+    "records": "Record",
+    "runnerUp": "Secondo posto",
+    "longestOverland": "Tragitto via terra più lungo",
+    "longestLayover": "Scalo più lungo",
+    "biggestZoneJump": "Salto di fuso più grande",
+    "visitCount_one": "{{count}} visita",
+    "visitCount_other": "{{count}} visite",
+    "photoCount_one": "{{count}} foto",
+    "photoCount_other": "{{count}} foto",
+    "edges": {
+      "title": "I confini della tua mappa",
+      "north": "Nord",
+      "south": "Sud",
+      "east": "Est",
+      "west": "Ovest",
+      "letter": {
+        "N": "N",
+        "S": "S",
+        "E": "E",
+        "W": "O"
+      },
+      "home": "Casa",
+      "showOnMap": "Mostra {{city}} sulla mappa",
+      "latitudeSpan": "{{degrees}}° di latitudine tra nord e sud",
+      "longitudeSpan": "{{degrees}}° di longitudine tra ovest ed est"
+    },
+    "hemispheres": {
+      "title": "Emisferi",
+      "NW": "Nord-ovest",
+      "NE": "Nord-est",
+      "SW": "Sud-ovest",
+      "SE": "Sud-est",
+      "notYet": "Non ancora",
+      "more": "+{{count}} altre",
+      "halves": "Nord {{north}} · Sud {{south}} · Est {{east}} · Ovest {{west}}",
+      "citiesIn": "Città nel quadrante {{quarter}}"
+    },
+    "lines": {
+      "title": "Linee attraversate",
+      "arctic": "Circolo polare artico",
+      "cancer": "Tropico del Cancro",
+      "equator": "Equatore",
+      "capricorn": "Tropico del Capricorno",
+      "antarctic": "Circolo polare antartico",
+      "primeMeridian": "Meridiano di Greenwich",
+      "antimeridian": "Linea del cambio di data",
+      "notYet": "Non ancora",
+      "more": "+{{count}} altri"
+    },
+    "topTrips": {
+      "title": "I viaggi più grandi",
+      "days": "Giorni",
+      "cities": "Città"
+    },
+    "topPlaces": {
+      "title": "I tuoi luoghi",
+      "nights": "Notti",
+      "visits": "Ritorni",
+      "photos": "Foto"
+    },
+    "clock": {
+      "title": "Quando viaggi",
+      "departures": "Partenze",
+      "arrivals": "Arrivi",
+      "earliest": "Partenza più mattiniera",
+      "latest": "Arrivo più tardivo",
+      "hour": "{{hour}}: {{departures}} partenze, {{arrivals}} arrivi"
+    },
+    "companies": "Compagnie di trasporto",
+    "companyGroup": {
+      "plane": "Compagnie aeree",
+      "ferry": "Compagnie di navigazione",
+      "bus": "Compagnie di autobus",
+      "taxi": "Compagnie di taxi"
+    },
+    "longestFlight": "Volo più lungo",
+    "longestFerry": "Traghetto più lungo",
+    "furthestCity": "Più lontano da casa",
+    "timezones": "Fusi orari attraversati",
+    "daysPerYear": "Giorni fuori per anno",
+    "avgTrip": "Durata media",
+    "yearsTraveling": "Anni di viaggi",
+    "photos": "Foto e video",
+    "unesco": "Siti UNESCO",
+    "daysUnit_one": "giorno",
+    "daysUnit_other": "giorni",
+    "distance": "Distanza percorsa",
+    "aroundEarth": "il giro della Terra",
+    "toMoon": "fino alla Luna",
+    "wayToMoon": "della strada per la Luna",
+    "world": "Paesi del mondo",
+    "ofCountries": "{{count}} paesi su {{total}}",
+    "tripsPerYear": "Viaggi per anno",
+    "countryCount_one": "{{count}} paese",
+    "countryCount_other": "{{count}} paesi",
+    "cityCount_one": "{{count}} città",
+    "cityCount_other": "{{count}} città",
+    "tooltip": {
+      "days_one": "{{count}} giorno",
+      "days_other": "{{count}} giorni",
+      "trips_one": "{{count}} viaggio",
+      "trips_other": "{{count}} viaggi",
+      "share": "{{share}}% del totale",
+      "departures_one": "{{count}} partenza",
+      "departures_other": "{{count}} partenze",
+      "arrivals_one": "{{count}} arrivo",
+      "arrivals_other": "{{count}} arrivi",
+      "flights_one": "{{count}} volo",
+      "flights_other": "{{count}} voli"
+    },
+    "wonders": {
+      "title": "Meraviglie del mondo",
+      "count_one": "{{count}} delle {{total}} nuove sette meraviglie vista",
+      "count_other": "{{count}} delle {{total}} nuove sette meraviglie viste",
+      "seen": "Vista",
+      "notSeen": "Non ancora vista",
+      "ancient": "L'unica meraviglia antica ancora in piedi"
+    }
+  },
+  "settings": {
+    "title": "Impostazioni",
+    "appearance": {
+      "title": "Aspetto",
+      "theme": "Tema",
+      "themes": {
+        "light": "Chiaro",
+        "dark": "Scuro",
+        "system": "Sistema"
+      },
+      "motion": "Animazioni",
+      "motions": {
+        "system": "Come il sistema",
+        "reduce": "Riduci animazioni"
+      }
+    },
+    "language": {
+      "title": "Lingua"
+    },
+    "kiosk": {
+      "title": "Modalità chiosco",
+      "hint": "Per un touchscreen o uno schermo: dopo un po' che nessuno lo usa, la mappa lascia il posto a una presentazione delle foto dei viaggi. Un tocco, un clic o un tasto riportano la mappa esattamente com'era.",
+      "idle": "Avvia la presentazione dopo",
+      "minutes_one": "{{count}} min",
+      "minutes_other": "{{count}} min",
+      "photoTime": "Durata di ogni foto",
+      "seconds_one": "{{count}} s",
+      "seconds_other": "{{count}} s",
+      "order": "Ordine",
+      "orders": {
+        "shuffle": "Casuale",
+        "trips": "Ordine dei viaggi"
+      },
+      "trips": "Viaggi",
+      "selections": {
+        "all": "Tutti i viaggi",
+        "selected": "Viaggi scelti"
+      },
+      "photos_one": "{{count}} foto",
+      "photos_other": "{{count}} foto",
+      "toggles": {
+        "hasCaptions": "Mostra il luogo e il viaggio",
+        "hasTransitions": "Dissolvenza tra le foto",
+        "isFullscreen": "Schermo intero",
+        "restoresOnReload": "Resta in modalità chiosco dopo un ricaricamento"
+      },
+      "noPhotos": "I viaggi scelti non hanno foto da mostrare, quindi la presentazione non può partire.",
+      "enable": "Attiva la modalità chiosco",
+      "disable": "Disattiva la modalità chiosco",
+      "slideshow": "Presentazione delle foto dei viaggi",
+      "wake": "Torna alla mappa"
+    },
+    "about": {
+      "title": "Informazioni",
+      "version": "Versione",
+      "source": "Codice sorgente",
+      "sourceLink": "Vedi su GitHub",
+      "credits": "Riconoscimenti",
+      "creditTwemoji": "Bandiere dei paesi di Twemoji, CC BY 4.0",
+      "creditNaturalEarth": "Confini dei paesi da Natural Earth",
+      "creditMapLibre": "Mappa disegnata con MapLibre GL JS",
+      "creditLucide": "Icone di Lucide, licenza ISC",
+      "creditGoogleSans": "Font Google Sans Flex, SIL Open Font License",
+      "opensInNewTab": "{{name}} (si apre in una nuova scheda)"
+    }
+  },
+  "passport": {
+    "planned": "In programma",
+    "issuing": "Paese di rilascio",
+    "issuingLabel": "{{name}}, il paese di rilascio. Mostra i suoi luoghi",
+    "pageOne_one": "Pagina {{page}} di {{count}}",
+    "pageOne_other": "Pagina {{page}} di {{count}}",
+    "pageTwo_one": "Pagine {{start}}–{{end}} di {{count}}",
+    "pageTwo_other": "Pagine {{start}}–{{end}} di {{count}}",
+    "progress": "{{pages}} · {{continent}} {{stamped}} su {{total}} visitati",
+    "folio": "{{continent}} · {{page}}",
+    "previous": "Pagina precedente",
+    "next": "Pagina successiva",
+    "stampLabel_one": "{{name}}: primo ingresso il {{date}} a {{city}}. Mostra i suoi luoghi",
+    "stampLabel_other": "{{name}}: primo ingresso il {{date}} a {{city}}, {{count}} ingressi. Mostra i suoi luoghi",
+    "totals": {
+      "stamps": "Timbri",
+      "continents": "Continenti"
+    },
+    "cover": "Copertina",
+    "empty": "Ancora nessun timbro. Aggiungi un viaggio o una città di residenza per iniziare il passaporto.",
+    "tooltip": {
+      "entries_one": "Un ingresso",
+      "entries_other": "{{count}} ingressi"
+    }
+  }
+}
