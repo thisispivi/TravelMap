@@ -33,6 +33,11 @@ const CREDITS = [
   { href: "https://github.com/jdecked/twemoji", id: "creditTwemoji" },
   { href: "https://www.naturalearthdata.com", id: "creditNaturalEarth" },
   { href: "https://maplibre.org", id: "creditMapLibre" },
+  { href: "https://lucide.dev/license", id: "creditLucide" },
+  {
+    href: "https://fonts.google.com/specimen/Google+Sans+Flex",
+    id: "creditGoogleSans",
+  },
 ] as const;
 
 /**
