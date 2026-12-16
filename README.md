@@ -289,6 +289,8 @@ See [ARCHITECTURE.md](./ARCHITECTURE.md) for how the pieces fit together.
 
 ## Credits
 
+Made by [Andrea Piras (Pivi)](https://linktree.pivi.dev/) · [GitHub](https://github.com/thisispivi)
+
 - Country flags are from [Twemoji](https://github.com/jdecked/twemoji) (v17.0.3),
   © Twitter, Inc and other contributors, licensed under
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Only their file
