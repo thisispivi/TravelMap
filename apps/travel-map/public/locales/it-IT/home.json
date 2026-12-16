@@ -315,6 +315,8 @@
       "creditTwemoji": "Bandiere dei paesi di Twemoji, CC BY 4.0",
       "creditNaturalEarth": "Confini dei paesi da Natural Earth",
       "creditMapLibre": "Mappa disegnata con MapLibre GL JS",
+      "creditLucide": "Icone di Lucide, licenza ISC",
+      "creditGoogleSans": "Font Google Sans Flex, SIL Open Font License",
       "opensInNewTab": "{{name}} (si apre in una nuova scheda)"
     }
   },
