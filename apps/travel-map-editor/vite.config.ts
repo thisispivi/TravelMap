@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import { sharedViteConfig } from "@travelmap/ui/vite";
 import { defineConfig, mergeConfig } from "vite";
 
+import { buildInfoDefine } from "../travel-map/vite/buildInfo.ts";
 import { assetWriter } from "./vite/assetWriter.ts";
 import { cityIndex } from "./vite/cityIndex.ts";
 import { dataExport } from "./vite/dataExport.ts";
@@ -12,6 +13,7 @@ import { snapshots } from "./vite/snapshots.ts";
 
 export default defineConfig(
   mergeConfig(sharedViteConfig(import.meta.dirname), {
+    define: buildInfoDefine(resolve(import.meta.dirname, "../travel-map")),
     plugins: [
       dataWriter(resolve(import.meta.dirname, "../../data")),
       dataExport(resolve(import.meta.dirname, "../../data")),

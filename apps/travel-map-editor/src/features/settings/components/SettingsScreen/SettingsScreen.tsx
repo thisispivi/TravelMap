@@ -1,3 +1,5 @@
+import "./SettingsScreen.scss";
+
 import { resolveMapSettings, SiteConfig } from "@travelmap/core";
 import { useLanguage } from "@travelmap/ui/hooks/useLanguage";
 import { ReactNode, useState } from "react";
@@ -7,6 +9,7 @@ import { DocumentScreen } from "@/shared/components/DocumentScreen/DocumentScree
 import { useMapScene } from "@/shared/context/MapScene.context";
 import { isSameJson } from "@/shared/lib/jsonEquality";
 
+import { AboutTab } from "../AboutTab/AboutTab";
 import { BackupPanel } from "../BackupPanel/BackupPanel";
 import { CityRolesSection } from "../CityRolesSection/CityRolesSection";
 import { LocalesSection } from "../LocalesSection/LocalesSection";
@@ -14,6 +17,8 @@ import { MapDefaultsSection } from "../MapDefaultsSection/MapDefaultsSection";
 import { MediaSection } from "../MediaSection/MediaSection";
 import { SiteSection } from "../SiteSection/SiteSection";
 import { UnescoSection } from "../UnescoSection/UnescoSection";
+
+const TABS = ["general", "unesco", "backups", "about"] as const;
 
 /**
  * SettingsScreen component
@@ -33,6 +38,7 @@ export function SettingsScreen({ file }: SettingsScreenProps): ReactNode {
   const [value, setValue] = useState(() => file.value);
   const isDirty = !isSameJson(value, file.value);
   const map = resolveMapSettings(value.map);
+  const [tab, setTab] = useState<(typeof TABS)[number]>("general");
 
   /* The site's default view on the shared map; a press moves its centre. */
   useMapScene(
@@ -73,13 +79,34 @@ export function SettingsScreen({ file }: SettingsScreenProps): ReactNode {
       title={t("configScreen.title")}
       value={value}
     >
-      <SiteSection onChange={setValue} value={value} />
-      <LocalesSection onChange={setValue} value={value} />
-      <CityRolesSection onChange={setValue} value={value} />
-      <MapDefaultsSection onChange={setValue} value={value} />
-      <MediaSection onChange={setValue} value={value} />
-      <UnescoSection onChange={setValue} value={value} />
-      <BackupPanel />
+      <div className="settings-tabs" role="tablist">
+        {TABS.map((id) => (
+          <button
+            aria-selected={tab === id}
+            className="settings-tabs__tab"
+            key={id}
+            onClick={() => setTab(id)}
+            role="tab"
+            type="button"
+          >
+            {t(`configScreen.tabs.${id}`)}
+          </button>
+        ))}
+      </div>
+      {tab === "general" ? (
+        <>
+          <SiteSection onChange={setValue} value={value} />
+          <LocalesSection onChange={setValue} value={value} />
+          <CityRolesSection onChange={setValue} value={value} />
+          <MapDefaultsSection onChange={setValue} value={value} />
+          <MediaSection onChange={setValue} value={value} />
+        </>
+      ) : null}
+      {tab === "unesco" ? (
+        <UnescoSection onChange={setValue} value={value} />
+      ) : null}
+      {tab === "backups" ? <BackupPanel /> : null}
+      {tab === "about" ? <AboutTab /> : null}
     </DocumentScreen>
   );
 }
