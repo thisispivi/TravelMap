@@ -8,43 +8,15 @@ import {
   Trip,
 } from "@travelmap/core";
 import { partition, unique } from "remeda";
-
-import { photoIndex } from "./photos";
-
-/**
- * Extracts eagerly bundled JSON values from Vite's module map.
- * @param {Record<string, { default: unknown }>} modules - Modules returned by Vite
- * @returns {unknown[]} Their JSON default exports
- */
-function values(modules: Record<string, { default: unknown }>): unknown[] {
-  return Object.values(modules).map(({ default: value }) => value);
-}
+import { cities, config, photoIndex, trips } from "virtual:dataset";
 
 /*
  * `data/` is authored by hand and by the editor, so it is validated rather than
- * trusted — but only once, by `buildWorld`, which owns the dataset contract.
- * The globs below deliberately hand over raw JSON.
+ * trusted, by `buildWorld`, which owns the dataset contract. The build has
+ * already left out whatever is not public yet (`vite/publishedDataset.ts`).
  */
-const cities = values(
-  import.meta.glob("../../../../data/cities/*/*/*.json", { eager: true }),
-);
-/*
- * The `published-trip` plugin answers `null` for a trip that has not ended, so
- * its itinerary never reaches the bundle; only the build decides what ships.
- */
-const trips = values(
-  import.meta.glob("../../../../data/trips/*.json", {
-    eager: true,
-    query: "?published-trip",
-  }),
-).filter((trip) => trip !== null);
-const config = import.meta.glob<{ default: unknown }>(
-  "../../../../data/site.config.json",
-  { eager: true },
-);
-const rawWorldConfig = Object.values(config)[0]?.default;
-const worldConfig: SiteConfig | undefined = rawWorldConfig
-  ? SiteConfigSchema.parse(rawWorldConfig)
+const worldConfig: SiteConfig | undefined = config
+  ? SiteConfigSchema.parse(config)
   : undefined;
 const world = buildWorld({
   cities,

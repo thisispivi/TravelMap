@@ -1,10 +1,12 @@
 /*
  * Runs at the start of `deploy:pages`: GitHub Pages only ever serves a released main, so the
  * checkout must be a clean, up-to-date main whose version the Release workflow
- * has already tagged.
+ * has already tagged, with no code added since that tag.
  */
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
+
+import { unreleasedFiles } from "./releaseScope.mjs";
 
 /**
  * Runs git and returns its trimmed output.
@@ -42,5 +44,13 @@ try {
 } catch {
   stop(
     `v${version} is not released yet: wait for the Release workflow on main.`,
+  );
+}
+const unreleased = unreleasedFiles(
+  git("diff", "--name-only", `refs/tags/v${version}`, "HEAD").split("\n"),
+);
+if (unreleased.length > 0) {
+  stop(
+    `${unreleased.length} file(s) changed after v${version} was released, such as ${unreleased[0]}. Merge a pull request that bumps the version first.`,
   );
 }

@@ -13,6 +13,19 @@ const stylesDir = resolve(import.meta.dirname, "../src/styles");
 const publicDir = resolve(import.meta.dirname, "../public");
 const mediaDir = resolve(import.meta.dirname, "../../../media");
 
+/*
+ * What the dev servers never hand out through `/@fs/`: Vite's own defaults,
+ * which setting the list replaces, then the backups and the uploader's folder.
+ */
+const PRIVATE_FILES = [
+  ".env",
+  ".env.*",
+  "*.{crt,pem}",
+  "**/.git/**",
+  "**/.data-snapshots/**",
+  "**/scripts/uploader/**",
+];
+
 /**
  * The Vite configuration both apps start from, so they compile React the same
  * way (with React Compiler), import SVGs as components, and read the shared
@@ -33,6 +46,7 @@ export function sharedViteConfig(appDir: string): UserConfig {
       sharedPublic(publicDir),
       mediaServer(mediaDir),
     ],
+    server: { fs: { deny: PRIVATE_FILES } },
     css: {
       preprocessorOptions: { scss: { loadPaths: [stylesDir] } },
       postcss: { plugins: [autoprefixer({})] },

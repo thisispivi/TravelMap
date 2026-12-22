@@ -6,8 +6,9 @@ import { defineConfig, mergeConfig } from "vite";
 import { qrcode } from "vite-plugin-qrcode";
 
 import { buildInfoDefine } from "./vite/buildInfo.ts";
-import { photoIndex } from "./vite/photoIndex.ts";
-import { publishedTrips } from "./vite/publishedTrips.ts";
+import { contentSecurityPolicy } from "./vite/contentSecurityPolicy.ts";
+import { photoManifests } from "./vite/photoManifests.ts";
+import { publishedDataset } from "./vite/publishedDataset.ts";
 import { siteBranding } from "./vite/siteBranding.ts";
 
 /*
@@ -52,8 +53,11 @@ export default defineConfig(
   mergeConfig(sharedViteConfig(import.meta.dirname), {
     plugins: [
       qrcode(),
-      photoIndex(),
-      publishedTrips(),
+      photoManifests(),
+      publishedDataset(resolve(import.meta.dirname, "../../data")),
+      contentSecurityPolicy(
+        resolve(import.meta.dirname, "../../docker/security-headers.conf"),
+      ),
       siteBranding(siteConfig),
     ],
     base: "/",

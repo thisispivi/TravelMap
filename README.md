@@ -41,7 +41,7 @@ Taken from the live demo.
   interfaces and support for additional authored locales.
 - **Media tools**: the editor's built-in uploader (sharp), optional ffmpeg
   video thumbnails, local media output, and optional BunnyCDN uploads.
-- **Build system**: Vite, TypeScript, pnpm workspaces, and Node.js 22.
+- **Build system**: Vite, TypeScript, pnpm workspaces, and Node.js 26.
 - **Hosting**: Static files, GitHub Pages, or Docker with Nginx.
 - **Quality**: ESLint, Prettier, Vitest, Knip, React Doctor, and
   repository-level type checking.
@@ -110,7 +110,7 @@ content is in files on disk.
 
 ## Getting Started
 
-You need [Node.js](https://nodejs.org/) 22.22 or newer and
+You need [Node.js](https://nodejs.org/) 26 or newer and
 [pnpm](https://pnpm.io/) 12.21 or newer.
 
 ```bash

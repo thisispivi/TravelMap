@@ -43,9 +43,9 @@ data/                    the author's dataset (git-ignored in a fork)
 
 ## Data and trust boundaries
 
-- There is no backend. The dataset is bundled at build time through
-  `import.meta.glob`; `buildWorld` is its single trust boundary and the only
-  place raw JSON becomes domain objects. Do not parse twice.
+- There is no backend. The dataset is bundled at build time; `buildWorld` is
+  its trust boundary in both apps and the only place raw JSON becomes domain
+  objects. The site's build also validates each document, to decide what ships.
 - Other boundaries, each parsed once with Zod: lazily loaded photo manifests
   (`data/photos.ts`), route params, router history state, `localStorage`,
   environment values (`shared/lib/env.ts`), and every editor middleware
@@ -64,9 +64,11 @@ data/                    the author's dataset (git-ignored in a fork)
 
 The build decides what is public; hiding something in the UI does not.
 
-- A trip ships only once it has ended (`vite/publishedTrips.ts`). Ongoing and
-  planned trips never reach the bundle; `VITE_SHOW_FUTURE_TRIPS` previews them
-  on the dev server only.
+- A trip ships only once it has ended (`vite/publishedDataset.ts`), and so do
+  the cities and albums only it refers to: a file name can give a plan away.
+  Read the dataset from `virtual:dataset`, never with a glob over `data/`.
+  A document the build cannot read stops it. `VITE_SHOW_FUTURE_TRIPS` previews
+  unfinished trips on the dev server only.
 - A photo manifest ships only the allowlisted public fields of finished
   entries (`vite/photoIndex.ts`). Unfinished entries ship as `null`, so a
   visit's photo positions stay stable; the count of unfinished photos per
