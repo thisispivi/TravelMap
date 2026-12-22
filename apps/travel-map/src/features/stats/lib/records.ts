@@ -6,7 +6,7 @@ import {
   TripLeg,
   zonedInstant,
 } from "@travelmap/core";
-import { unique, uniqueBy } from "remeda";
+import { unique } from "remeda";
 
 import { getCityOffsetMinutesOnDate } from "@/shared/lib/timezoneOffset";
 
@@ -29,7 +29,7 @@ type RecordUnit = "km" | "minutes";
  * @property {Trip} [trip] - The trip that holds it
  * @property {City[]} [route] - The places a ride or a layover is named by
  */
-export interface RecordHolder {
+interface RecordHolder {
   value: number;
   city?: City;
   trip?: Trip;
@@ -41,13 +41,11 @@ export interface RecordHolder {
  * @property {RecordId} id - Which record it is
  * @property {RecordUnit} unit - What its value counts
  * @property {RecordHolder} best - The holder
- * @property {RecordHolder} [runnerUp] - The next best
  */
 export interface TravelRecord {
   id: RecordId;
   unit: RecordUnit;
   best: RecordHolder;
-  runnerUp?: RecordHolder;
 }
 
 /**
@@ -65,36 +63,20 @@ interface RecordSources {
 const MINUTE_MS = 60_000;
 
 /**
- * Ranks holders and keeps the top two. The sort is stable and every list here is
- * built in travel order, so a tie goes to whatever came first.
+ * Picks the largest holder. Every list here is built in travel order, so a tie
+ * goes to whatever came first.
  * @param {RecordId} id - The record
  * @param {RecordUnit} unit - What its value counts
  * @param {RecordHolder[]} holders - The candidates, oldest first
- * @param {(holder: RecordHolder) => string} [sameAs] - Keeps only the best of candidates sharing a key
  * @returns {TravelRecord[]} The record, or nothing when no candidate exists
  */
 function recordOf(
   id: RecordId,
   unit: RecordUnit,
   holders: RecordHolder[],
-  sameAs?: (holder: RecordHolder) => string,
 ): TravelRecord[] {
-  const ranked = holders.toSorted((a, b) => b.value - a.value);
-  const [best, runnerUp] = sameAs ? uniqueBy(ranked, sameAs) : ranked;
-  return best ? [{ best, id, runnerUp, unit }] : [];
-}
-
-/**
- * Identifies a ride by its two ends in either direction, so the flight home is
- * not the runner-up to the flight out.
- * @param {RecordHolder} holder - The candidate
- * @returns {string} Its route's key
- */
-function routeKey(holder: RecordHolder): string {
-  return (holder.route ?? [])
-    .map((city) => city.id)
-    .toSorted()
-    .join("|");
+  const [best] = holders.toSorted((a, b) => b.value - a.value);
+  return best ? [{ best, id, unit }] : [];
 }
 
 /**
@@ -186,7 +168,6 @@ export function getRecords(sources: RecordSources): TravelRecord[] {
           ? [rideHolder(trip, leg, leg.distance.value)]
           : [],
       ),
-      routeKey,
     ),
     ...recordOf(
       "longestFerry",
@@ -196,7 +177,6 @@ export function getRecords(sources: RecordSources): TravelRecord[] {
           ? [rideHolder(trip, leg, leg.distance.value)]
           : [],
       ),
-      routeKey,
     ),
     ...recordOf(
       "longestOverland",
