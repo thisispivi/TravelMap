@@ -22,7 +22,7 @@ import { useToast } from "@/shared/components/Toast/Toast";
 import { useMapScene } from "@/shared/context/MapScene.context";
 import { useAutosave } from "@/shared/hooks/useAutosave";
 import { useDataset } from "@/shared/hooks/useDataset";
-import { isSameJson } from "@/shared/lib/jsonEquality";
+import { isUnsaved } from "@/shared/lib/jsonEquality";
 
 import { companyRides } from "../../lib/companyRides";
 
@@ -44,13 +44,17 @@ export function TransportCompanies({
   const { showToast } = useToast();
   const [companies, setCompanies] = useState(file.value.companies ?? {});
   const [newCompanyId, setNewCompanyId] = useState("");
-  const isDirty = !isSameJson(companies, file.value.companies ?? {});
-  useAutosave(
-    companies,
-    () => saveDocument(file.path, { ...file.value, companies }),
-    isDirty,
-    { onSaved: () => showToast(t("toast.companiesSaved")) },
-  );
+  const draft = { ...file.value, companies };
+  useAutosave({
+    isDirty: isUnsaved(file.path, draft, {
+      ...file.value,
+      companies: file.value.companies ?? {},
+    }),
+    onSaved: () => showToast(t("toast.companiesSaved")),
+    path: file.path,
+    save: () => saveDocument(file.path, draft),
+    value: companies,
+  });
   const companyIdProblem = idError(newCompanyId, Object.keys(companies));
   const companyIdMessage = companyIdProblem
     ? t(`idProblem.${companyIdProblem.code}`, { id: companyIdProblem.id })

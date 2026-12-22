@@ -6,18 +6,21 @@ import autoprefixer from "autoprefixer";
 import type { UserConfig } from "vite";
 import svgr from "vite-plugin-svgr";
 
+import { mediaServer } from "./mediaServer.ts";
 import { sharedPublic } from "./sharedPublic.ts";
 
 const stylesDir = resolve(import.meta.dirname, "../src/styles");
 const publicDir = resolve(import.meta.dirname, "../public");
+const mediaDir = resolve(import.meta.dirname, "../../../media");
 
 /**
  * The Vite configuration both apps start from, so they compile React the same
  * way (with React Compiler), import SVGs as components, and read the shared
  * design tokens with a bare `@use "variables" as v`. Both also serve the
- * shared public files: flags, map glyphs and common translations. Each app merges its own
- * plugins, server, and build settings on top with `mergeConfig`. In either
- * app, `@/` names the app's own `src`.
+ * shared public files: flags, map glyphs and common translations, and in
+ * development the photos in `media/`. Each app merges its own plugins, server,
+ * and build settings on top with `mergeConfig`. In either app, `@/` names the
+ * app's own `src`.
  * @param {string} appDir - The app's directory
  * @returns {UserConfig} The shared configuration
  */
@@ -28,6 +31,7 @@ export function sharedViteConfig(appDir: string): UserConfig {
       babel({ presets: [reactCompilerPreset()] }),
       svgr(),
       sharedPublic(publicDir),
+      mediaServer(mediaDir),
     ],
     css: {
       preprocessorOptions: { scss: { loadPaths: [stylesDir] } },

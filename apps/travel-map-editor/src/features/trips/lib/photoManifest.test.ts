@@ -7,6 +7,7 @@ import {
   manifestKeyFor,
   manifestPathForVisit,
   parseManifest,
+  photoFolderFor,
 } from "./photoManifest";
 
 const dataset: DatasetSnapshot = {
@@ -150,5 +151,40 @@ describe("parseManifest", () => {
         ]),
       ).problems[0]?.code,
     ).toBe("invalidEntry");
+  });
+});
+
+describe("photoFolderFor", () => {
+  it("names the country in words, as the galleries already do", () => {
+    expect(photoFolderFor(dataset, "Monza")).toEqual({
+      city: "Monza",
+      country: "Italy",
+    });
+  });
+});
+
+describe("video ids in a manifest", () => {
+  const video = {
+    height: 9,
+    thumbnail: "/Travels/a.webp",
+    width: 16,
+    youtube: true,
+  };
+
+  it("stores only the id of a pasted address", () => {
+    const { images, problems } = parseManifest(
+      JSON.stringify([
+        { ...video, original: "https://youtube.com/shorts/lRCx0s2LXGg" },
+      ]),
+    );
+    expect(images[0].original).toBe("lRCx0s2LXGg");
+    expect(problems).toEqual([]);
+  });
+
+  it("asks for the id again when the value is not one", () => {
+    expect(
+      parseManifest(JSON.stringify([{ ...video, original: "/Travels/x" }]))
+        .problems,
+    ).toEqual([{ code: "missingOriginal", index: 0, severity: "warning" }]);
   });
 });

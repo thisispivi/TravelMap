@@ -196,6 +196,16 @@ function readDocument(path: string): unknown {
 }
 
 /**
+ * Reports whether a document still exists, so a late save cannot bring back
+ * one that was deleted or moved.
+ * @param {string} path - Dataset-relative JSON path
+ * @returns {boolean} Whether the dataset holds it
+ */
+export function hasDocument(path: string): boolean {
+  return readDocument(path) !== undefined;
+}
+
+/**
  * Applies a write to the in-memory dataset without touching disk.
  * @param {string} path - Dataset-relative JSON path
  * @param {unknown} value - Parsed JSON value
@@ -299,7 +309,8 @@ export async function saveDocument(
   const base = options.isOverwrite ? undefined : (baselines.get(path) ?? null);
   await callWriter("write", { base, path, value });
   putDocument(path, value);
-  baselines.set(path, value);
+  /* The server stored the parsed document, so the raw draft would read as a conflict next time. */
+  baselines.set(path, readDocument(path));
 }
 
 /**

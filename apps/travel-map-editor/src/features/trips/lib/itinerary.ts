@@ -1,5 +1,6 @@
 import {
   addDays,
+  changeLeg,
   deriveLegDistance,
   deriveTripDateRange,
   guessTransportMode,
@@ -312,9 +313,7 @@ export function updateLeg(
   at: LegAddress,
   leg: TripLegJson,
 ): TripJson {
-  return editChain(trip, at, (legs) =>
-    legs.map((existing, position) => (position === at.leg ? leg : existing)),
-  );
+  return syncTripDates(changeLeg(trip, { ...at, legIndex: at.leg }, () => leg));
 }
 
 /**
@@ -325,41 +324,9 @@ export function updateLeg(
  * @returns {TripJson} The changed trip
  */
 export function removeLeg(trip: TripJson, at: LegAddress): TripJson {
-  return editChain(trip, at, (legs) =>
-    legs.filter((_unused, position) => position !== at.leg),
+  return syncTripDates(
+    changeLeg(trip, { ...at, legIndex: at.leg }, () => null),
   );
-}
-
-/**
- * Applies a change to one chain of legs and drops the chain's container when
- * the change empties it.
- * @param {TripJson} trip - The trip
- * @param {Omit<LegAddress, "leg">} at - The chain
- * @param {(legs: TripLegJson[]) => TripLegJson[]} change - The change
- * @returns {TripJson} The changed trip
- */
-function editChain(
-  trip: TripJson,
-  at: Omit<LegAddress, "leg">,
-  change: (legs: TripLegJson[]) => TripLegJson[],
-): TripJson {
-  const step = trip.steps[at.index];
-  if (!step) return trip;
-  if (step.type === "move") {
-    const legs = change(step.legs);
-    return legs.length > 0
-      ? replaceStep(trip, at.index, { ...step, legs })
-      : removeStep(trip, at.index);
-  }
-
-  return mapStay(trip, at.index, (stay) => ({
-    ...stay,
-    outings: stay.outings?.flatMap((outing, position) => {
-      if (position !== at.outing) return [outing];
-      const legs = change(outing.legs);
-      return legs.length > 0 ? [{ ...outing, legs }] : [];
-    }),
-  }));
 }
 
 /**

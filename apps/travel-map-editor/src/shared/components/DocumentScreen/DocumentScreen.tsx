@@ -59,8 +59,12 @@ export function DocumentScreen({
   const { showToast } = useToast();
   const { confirm, confirmDialog } = useConfirm();
   const [message, setMessage] = useState("");
-  useAutosave(value, onSave, isDirty, {
+  useAutosave({
+    isDirty,
     onSaved: () => showToast(savedMessage ?? t("toast.documentSaved")),
+    path,
+    save: onSave,
+    value,
   });
 
   /**

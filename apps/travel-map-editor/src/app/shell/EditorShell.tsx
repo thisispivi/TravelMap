@@ -2,6 +2,7 @@ import "./EditorShell.scss";
 
 import { useThemeDetector } from "@travelmap/ui/hooks/useThemeDetector";
 import { ReactNode, useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router";
 
 import { EditorMap } from "@/features/map/components/EditorMap/EditorMap";
 import { CommandPalette } from "@/features/palette/components/CommandPalette/CommandPalette";
@@ -10,6 +11,7 @@ import { useSaveStatus } from "@/shared/context/SaveStatus.context";
 
 import { EditorRoutes } from "../routing/EditorRoutes";
 import { EditorNav } from "./EditorShell.nav";
+import { ScreenBoundary } from "./ScreenBoundary";
 
 /**
  * EditorShell component
@@ -44,7 +46,9 @@ export function EditorShell(): ReactNode {
         onToggleTheme={handleDarkModeSwitch}
       />
       <main className="editor__panel" ref={panelRef}>
-        <EditorRoutes />
+        <ScreenBoundary key={useLocation().pathname}>
+          <EditorRoutes />
+        </ScreenBoundary>
       </main>
       {status ? (
         <div className="editor__status">

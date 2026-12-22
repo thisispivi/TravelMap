@@ -60,4 +60,26 @@ describe("dataset persistence", { timeout: 30_000 }, () => {
     expect(fetchMock).toHaveBeenCalledTimes(3);
     expect(fetchMock.mock.calls[2][0]).toBe("/__data/delete");
   });
+
+  it("remembers what the server stored, not the draft with its trailing space", async () => {
+    const store = await import("./store");
+    const fetchMock = vi.fn(() => Promise.resolve(new Response("{}")));
+    vi.stubGlobal("fetch", fetchMock);
+    const path = "cities/IT/AuditTown/AuditTown.json";
+    const city = {
+      coordinates: [9, 45],
+      countryId: "IT",
+      id: "AuditTown",
+      name: "Audit ",
+      timeZone: "Europe/Rome",
+    };
+    await store.saveDocument(path, city);
+    await store.saveDocument(path, { ...city, name: "Audit Town" });
+
+    const [, request] = fetchMock.mock.calls[1] as unknown as [
+      string,
+      { body: string },
+    ];
+    expect(JSON.parse(request.body)).toMatchObject({ base: { name: "Audit" } });
+  });
 });

@@ -17,7 +17,7 @@ import { LocalizedNames } from "@/shared/components/LocalizedNames/LocalizedName
 import { PlaceImport } from "@/shared/components/PlaceImport/PlaceImport";
 import { useMapScene } from "@/shared/context/MapScene.context";
 import { useDataset } from "@/shared/hooks/useDataset";
-import { isSameJson } from "@/shared/lib/jsonEquality";
+import { isUnsaved } from "@/shared/lib/jsonEquality";
 import {
   countryOptions,
   flagIconUrl,
@@ -44,7 +44,7 @@ export function CityScreen({ file }: CityScreenProps): ReactNode {
    * the route keys this screen by file, so opening another file starts fresh.
    */
   const [value, setValue] = useState(() => file.value);
-  const isDirty = !isSameJson(value, file.value);
+  const isDirty = isUnsaved(file.path, value, file.value);
   const dependents = dataset.trips.filter(
     ({ value: trip }) =>
       trip.originCityId === file.value.id ||

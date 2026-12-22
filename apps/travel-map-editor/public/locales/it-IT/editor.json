@@ -2,7 +2,11 @@
   "app": {
     "notFound": "Non trovato",
     "notFoundHint": "Questo documento non è nel dataset.",
-    "backToOverview": "Torna alla panoramica"
+    "backToOverview": "Torna alla panoramica",
+    "crashed": "Questa schermata ha smesso di funzionare",
+    "crashedHint": "Il lavoro salvato è al sicuro. Riprova, oppure torna alla panoramica.",
+    "tryAgain": "Riprova",
+    "saveFailed": "Non è stato possibile salvare l'ultima modifica."
   },
   "nav": {
     "brandHint": "Travel Map",
@@ -310,7 +314,7 @@
     "existing": "File esistente",
     "existingEntries_one": "{{count}} elemento attuale",
     "existingEntries_other": "{{count}} elementi attuali",
-    "youtubeId": "ID YouTube per l'elemento {{position}}",
+    "youtubeId": "ID o link YouTube per l'elemento {{position}}",
     "replace": "Sostituisci",
     "import": "Importa",
     "done": "Il manifest è stato importato e collegato a questo soggiorno.",
@@ -319,7 +323,7 @@
       "invalidJson": "L'input non è un JSON valido.",
       "notArray": "Un manifest fotografico deve essere un array JSON.",
       "invalidEntry": "L'elemento {{position}} richiede miniatura, larghezza e altezza.",
-      "missingOriginal": "L'elemento {{position}} non ha un percorso originale. Aggiungi qui sotto il suo ID YouTube.",
+      "missingOriginal": "L'elemento {{position}} ha bisogno dell'ID o del link di un video YouTube. Aggiungilo qui sotto.",
       "unexpectedRoot": "L'elemento {{position}} usa {{path}}, che non inizia con {{root}}."
     }
   },
@@ -407,6 +411,7 @@
     "unmatched": "Nessuna corrispondenza: aggiungilo a mano",
     "problem": {
       "csvMissingName": "La riga {{position}} non contiene il nome di un luogo.",
+      "csvUnreadableDate": "La riga {{position}} ha una data illeggibile, che è stata ignorata. Usa AAAA-MM-GG o GG/MM/AAAA.",
       "geoJsonNotPoint": "La geometria {{position}} non è un punto.",
       "invalidJson": "L'input sembra JSON ma non può essere analizzato.",
       "invalidXml": "Il file non contiene XML valido.",

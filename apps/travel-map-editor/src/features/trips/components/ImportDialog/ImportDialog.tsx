@@ -157,7 +157,8 @@ export function ImportDialog({
     try {
       await snapshotBeforeChange("before import");
       if (parsed?.trip) {
-        onImported(parsed.trip);
+        /* The open trip keeps its own id, which its file and links are named after. */
+        onImported({ ...parsed.trip, id: trip.id });
         onClose();
         return;
       }

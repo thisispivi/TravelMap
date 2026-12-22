@@ -2,10 +2,10 @@ import type {
   CityJson,
   PhotoRange,
   TripJson,
-  TripLegJson,
   TripStayJson,
   TripStepJson,
 } from "../schema";
+import { changeLeg } from "../world/changeLeg";
 import { parseLocalDate, zonedDurationMinutes } from "../world/date";
 import {
   deriveLegDistance,
@@ -62,44 +62,6 @@ function withStep(
       position === index ? change(step) : step,
     ),
   };
-}
-
-/**
- * Replaces one leg wherever it lives — in a move or in a stay's day trip.
- * @param {TripJson} trip - The trip to copy
- * @param {LocatedLeg} at - Where the leg is
- * @param {(leg: TripLegJson) => TripLegJson | null} change - The replacement, or null to remove it
- * @returns {TripJson} A copy carrying the change
- */
-function withLeg(
-  trip: TripJson,
-  at: Pick<LocatedLeg, "index" | "legIndex" | "outing">,
-  change: (leg: TripLegJson) => TripLegJson | null,
-): TripJson {
-  /**
-   * Applies the change to one chain.
-   * @param {TripLegJson[]} legs - The chain
-   * @returns {TripLegJson[]} The changed chain
-   */
-  const apply = (legs: TripLegJson[]): TripLegJson[] =>
-    legs.flatMap((leg, position) => {
-      if (position !== at.legIndex) return [leg];
-      const next = change(leg);
-      return next ? [next] : [];
-    });
-
-  return withStep(trip, at.index, (step) =>
-    step.type === "move"
-      ? { ...step, legs: apply(step.legs) }
-      : {
-          ...step,
-          outings: step.outings?.map((outing, position) =>
-            position === at.outing
-              ? { ...outing, legs: apply(outing.legs) }
-              : outing,
-          ),
-        },
-  );
 }
 
 /**
@@ -443,7 +405,7 @@ export function validateTrip(
         { city: to, photoPath: leg.photoPath },
         {
           apply: (current) =>
-            withLeg(current, located, (candidate) => ({
+            changeLeg(current, located, (candidate) => ({
               ...candidate,
               photoPath: undefined,
             })),
@@ -470,7 +432,7 @@ export function validateTrip(
         at,
         { city: from, mode: leg.mode },
         {
-          apply: (current) => withLeg(current, located, () => null),
+          apply: (current) => changeLeg(current, located, () => null),
           label: "Remove the ride",
         },
       );
@@ -508,7 +470,7 @@ export function validateTrip(
         { mode: leg.mode },
         {
           apply: (current) =>
-            withLeg(current, located, (candidate) => ({
+            changeLeg(current, located, (candidate) => ({
               ...candidate,
               flight: undefined,
             })),
@@ -524,7 +486,7 @@ export function validateTrip(
         { mode: leg.mode },
         {
           apply: (current) =>
-            withLeg(current, located, (candidate) => ({
+            changeLeg(current, located, (candidate) => ({
               ...candidate,
               ferry: undefined,
             })),
@@ -540,7 +502,7 @@ export function validateTrip(
         { mode: leg.mode },
         {
           apply: (current) =>
-            withLeg(current, located, (candidate) => ({
+            changeLeg(current, located, (candidate) => ({
               ...candidate,
               bus: undefined,
             })),
@@ -556,7 +518,7 @@ export function validateTrip(
         { mode: leg.mode },
         {
           apply: (current) =>
-            withLeg(current, located, (candidate) => ({
+            changeLeg(current, located, (candidate) => ({
               ...candidate,
               taxi: undefined,
             })),

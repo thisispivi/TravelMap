@@ -1,5 +1,6 @@
 import {
   CoordinatesSchema,
+  LocalDateSchema,
   type TransportMode,
   type TripJson,
 } from "@travelmap/core";
@@ -20,6 +21,7 @@ type ImportFormat =
 /** A parser problem that the UI can translate without parsing prose. */
 type ImportProblemCode =
   | "csvMissingName"
+  | "csvUnreadableDate"
   | "geoJsonNotPoint"
   | "invalidJson"
   | "invalidXml"
@@ -92,7 +94,8 @@ const MODE_WORDS: Record<string, TransportMode> = {
   walked: "walk",
 };
 
-const ISO_DATE = /\b(\d{4}-\d{2}-\d{2})\b/;
+/* Ends on "not a digit" rather than a word boundary, so a date with a time still reads. */
+const ISO_DATE = /\b(\d{4}-\d{2}-\d{2})(?!\d)/;
 const SLASH_DATE = /\b(\d{1,2})[/.](\d{1,2})[/.](\d{4})\b/;
 
 /**
@@ -100,15 +103,14 @@ const SLASH_DATE = /\b(\d{1,2})[/.](\d{1,2})[/.](\d{4})\b/;
  * Ambiguous `DD/MM` versus `MM/DD` is resolved as day-first, matching the
  * dataset's European origin; the review table shows the result either way.
  * @param {string} line - The source line
- * @returns {string | undefined} An ISO date when one is present
+ * @returns {string | undefined} An ISO date when a real one is present
  */
 function parseDate(line: string): string | undefined {
-  const iso = ISO_DATE.exec(line);
-  if (iso) return iso[1];
-  const slash = SLASH_DATE.exec(line);
-  if (!slash) return undefined;
-  const [, day, month, year] = slash;
-  return `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
+  const [, day, month, year] = SLASH_DATE.exec(line) ?? [];
+  const date =
+    ISO_DATE.exec(line)?.[1] ??
+    `${year}-${month?.padStart(2, "0")}-${day?.padStart(2, "0")}`;
+  return LocalDateSchema.safeParse(date).success ? date : undefined;
 }
 
 /**
@@ -223,23 +225,55 @@ export function parseText(input: string): ParsedInput {
 }
 
 /**
+ * Splits a delimited table into rows of trimmed cells. A quoted cell may hold
+ * the delimiter, a line break or a doubled quote, as RFC 4180 describes.
+ * @param {string} input - The table
+ * @param {string} delimiter - The character between cells
+ * @returns {{ cells: string[]; line: number }[]} Every row that is not blank, with the line it starts on
+ */
+function splitTable(
+  input: string,
+  delimiter: string,
+): { cells: string[]; line: number }[] {
+  const rows = [{ cells: [""], line: 1 }];
+  let line = 1;
+  let isQuoted = false;
+
+  for (let index = 0; index < input.length; index += 1) {
+    const character = input[index];
+    const { cells } = rows.at(-1)!;
+    if (character === "\n") line += 1;
+    if (isQuoted && character === '"' && input[index + 1] === '"') {
+      cells[cells.length - 1] += '"';
+      index += 1;
+    } else if (character === '"' && (isQuoted || !cells.at(-1)!.trim()))
+      isQuoted = !isQuoted;
+    else if (isQuoted) cells[cells.length - 1] += character;
+    else if (character === delimiter) cells.push("");
+    else if (character === "\n") rows.push({ cells: [""], line });
+    else cells[cells.length - 1] += character;
+  }
+  return rows
+    .map((row) => ({ ...row, cells: row.cells.map((cell) => cell.trim()) }))
+    .filter(({ cells }) => cells.some(Boolean));
+}
+
+/**
  * Reads a delimited table of places, using its header row to find the columns.
  * @param {string} input - The pasted or dropped CSV
  * @returns {ParsedInput} What could be read from it
  */
 export function parseCsv(input: string): ParsedInput {
-  const lines = input.split(/\r?\n/).filter((line) => line.trim());
-  const header = lines[0];
-  if (!header) return { format: "csv", problems: [], rows: [] };
+  const header = input.trimStart().split(/\r?\n/)[0];
 
   const delimiter = header.includes("\t")
     ? "\t"
     : header.includes(";")
       ? ";"
       : ",";
-  const columns = header
-    .split(delimiter)
-    .map((name) => name.trim().toLowerCase());
+  const [heading, ...body] = splitTable(input, delimiter);
+  if (!heading) return { format: "csv", problems: [], rows: [] };
+  const columns = heading.cells.map((name) => name.toLowerCase());
 
   /**
    * Finds the first column matching any of the names a header might use.
@@ -259,22 +293,27 @@ export function parseCsv(input: string): ParsedInput {
   const problems: ImportProblem[] = [];
   const rows: ParsedRow[] = [];
 
-  lines.slice(1).forEach((line, index) => {
-    const cells = line.split(delimiter).map((cell) => cell.trim());
+  body.forEach(({ cells, line }) => {
     const name = (nameAt >= 0 ? cells[nameAt] : cells[0]) ?? "";
     if (!name) {
-      problems.push({ code: "csvMissingName", position: index + 2 });
+      problems.push({ code: "csvMissingName", position: line });
       return;
     }
+    const start = cells[startAt] ?? "";
+    const end = cells[endAt] ?? "";
+    const sDate = parseDate(start);
+    const eDate = parseDate(end);
+    if ((start && !sDate) || (end && !eDate))
+      problems.push({ code: "csvUnreadableDate", position: line });
     const coordinates = parseCoordinates(cells[longitudeAt], cells[latitudeAt]);
     rows.push({
       coordinates,
-      eDate: endAt >= 0 ? cells[endAt] || undefined : undefined,
-      line: index + 2,
+      eDate,
+      line,
       mode: modeAt >= 0 ? parseMode(cells[modeAt] ?? "") : undefined,
       name,
-      sDate: startAt >= 0 ? cells[startAt] || undefined : undefined,
-      text: line,
+      sDate,
+      text: cells.join(delimiter),
     });
   });
   return { format: "csv", problems, rows };

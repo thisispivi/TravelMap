@@ -14,6 +14,7 @@ export * from "./validation/issues";
 export * from "./validation/validateDataset";
 export * from "./validation/validateTrip";
 export * from "./world/buildWorld";
+export * from "./world/changeLeg";
 export * from "./world/date";
 export * from "./world/derive";
 export * from "./world/distance";

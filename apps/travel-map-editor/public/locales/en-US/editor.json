@@ -2,7 +2,11 @@
   "app": {
     "notFound": "Not found",
     "notFoundHint": "That document is not in the dataset.",
-    "backToOverview": "Back to overview"
+    "backToOverview": "Back to overview",
+    "crashed": "This screen stopped working",
+    "crashedHint": "Your saved work is safe. Try again, or go back to the overview.",
+    "tryAgain": "Try again",
+    "saveFailed": "Your last change could not be saved."
   },
   "nav": {
     "brandHint": "Travel Map",
@@ -310,7 +314,7 @@
     "existing": "Existing file",
     "existingEntries_one": "{{count}} current entry",
     "existingEntries_other": "{{count}} current entries",
-    "youtubeId": "YouTube ID for entry {{position}}",
+    "youtubeId": "YouTube ID or link for entry {{position}}",
     "replace": "Replace",
     "import": "Import",
     "done": "The manifest was imported and linked to this stay.",
@@ -319,7 +323,7 @@
       "invalidJson": "The input is not valid JSON.",
       "notArray": "A photo manifest must be a JSON array.",
       "invalidEntry": "Entry {{position}} needs a thumbnail, width, and height.",
-      "missingOriginal": "Entry {{position}} has no original path. Add its YouTube ID below.",
+      "missingOriginal": "Entry {{position}} needs a YouTube video ID or link. Add it below.",
       "unexpectedRoot": "Entry {{position}} uses {{path}}, which does not start with {{root}}."
     }
   },
@@ -407,6 +411,7 @@
     "unmatched": "No match — add it by hand later",
     "problem": {
       "csvMissingName": "Row {{position}} has no place name.",
+      "csvUnreadableDate": "Row {{position}} has a date that could not be read, so it was left out. Use YYYY-MM-DD or DD/MM/YYYY.",
       "geoJsonNotPoint": "Feature {{position}} is not a point.",
       "invalidJson": "The input looks like JSON but could not be parsed.",
       "invalidXml": "The file is not valid XML.",

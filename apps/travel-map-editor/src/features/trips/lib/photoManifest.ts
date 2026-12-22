@@ -3,6 +3,8 @@ import { findCountry, ImageSchema, toId } from "@travelmap/core";
 
 import type { DatasetSnapshot } from "@/data/store";
 
+import { youtubeId } from "./youtubeId";
+
 /** A problem found while reading a photo manifest. */
 type PhotoManifestProblemCode =
   | "invalidJson"
@@ -97,6 +99,25 @@ export function canImportForVisit(
 }
 
 /**
+ * Names the folder a city's photos live in, on the CDN and in the dataset
+ * alike. Both name a country in words rather than by its code.
+ * @param {DatasetSnapshot} dataset - Current editor dataset
+ * @param {string} cityId - The city the photos were taken in
+ * @returns {{ city: string; country: string }} The folder's two segments
+ */
+export function photoFolderFor(
+  dataset: DatasetSnapshot,
+  cityId: string,
+): { city: string; country: string } {
+  const city = dataset.cities.find(({ value }) => value.id === cityId)?.value;
+  if (!city) throw new Error(`Unknown city: ${cityId}`);
+  return {
+    city: city.id,
+    country: toId(findCountry(city.countryId)?.name ?? city.countryId),
+  };
+}
+
+/**
  * Resolves the canonical photo document path from a visit and its city record.
  * @param {DatasetSnapshot} dataset - Current editor dataset
  * @param {PhotoVisit} step - Visit whose city and dates define the path
@@ -106,13 +127,8 @@ export function manifestPathForVisit(
   dataset: DatasetSnapshot,
   step: PhotoVisit,
 ): string {
-  const city = dataset.cities.find(({ value }) => value.id === step.cityId);
-  if (!city) throw new Error(`Unknown city: ${step.cityId}`);
-  /* Photo folders mirror the CDN's, which name a country in words rather than by its code. */
-  const country = toId(
-    findCountry(city.value.countryId)?.name ?? city.value.countryId,
-  );
-  return `photos/${country}/${city.value.id}/tr_${compactDate(step.sDate)}_${compactDate(step.eDate)}.json`;
+  const { city, country } = photoFolderFor(dataset, step.cityId);
+  return `photos/${country}/${city}/tr_${compactDate(step.sDate)}_${compactDate(step.eDate)}.json`;
 }
 
 /**
@@ -162,12 +178,15 @@ export function parseManifest(
     }
 
     /* An empty id is stored as an absent one, so a later read cannot mistake it. */
-    const image: Image = parsed.data.original
-      ? parsed.data
-      : { ...parsed.data, original: undefined };
+    const { original, youtube } = parsed.data;
+    const videoId = youtube ? youtubeId(original) : null;
+    const image: Image = {
+      ...parsed.data,
+      original: videoId ?? (original || undefined),
+    };
     images.push(image);
 
-    if (!image.original)
+    if (youtube && !videoId)
       problems.push({ code: "missingOriginal", index, severity: "warning" });
     const paths = [
       image.thumbnail,
