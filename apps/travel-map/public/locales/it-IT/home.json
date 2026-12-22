@@ -306,16 +306,17 @@
     },
     "about": {
       "title": "Informazioni",
-      "version": "Versione",
       "source": "Codice sorgente",
-      "sourceLink": "Vedi su GitHub",
       "credits": "Riconoscimenti",
-      "creditTwemoji": "Bandiere dei paesi di Twemoji, CC BY 4.0",
-      "creditNaturalEarth": "Confini dei paesi da Natural Earth",
-      "creditMapLibre": "Mappa disegnata con MapLibre GL JS",
-      "creditLucide": "Icone di Lucide, licenza ISC",
-      "creditGoogleSans": "Font Google Sans Flex, SIL Open Font License",
-      "opensInNewTab": "{{name}} (si apre in una nuova scheda)"
+      "creditTwemoji": "Bandiere dei paesi, CC BY 4.0",
+      "creditNaturalEarth": "Confini dei paesi",
+      "creditMapLibre": "Disegno della mappa",
+      "creditLucide": "Icone, licenza ISC",
+      "creditGoogleSans": "Font, SIL Open Font License",
+      "opensInNewTab": "{{name}} (si apre in una nuova scheda)",
+      "githubProfile": "Profilo GitHub",
+      "author": "Autore",
+      "madeBy": "Creato da {{name}}"
     }
   },
   "passport": {

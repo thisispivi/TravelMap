@@ -1,0 +1,28 @@
+@use "variables" as v;
+@use "mixins" as m;
+
+.settings-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: v.$space1;
+
+  &__tab {
+    @include m.bare-button();
+    min-height: 2.25rem;
+    padding: 0.375rem 0.875rem;
+    border-radius: v.$radiusPill;
+    color: v.$ink2;
+    font-size: v.$bodySm;
+    font-weight: 650;
+    cursor: pointer;
+
+    &[aria-selected="true"] {
+      background: v.$accentSoft;
+      color: v.$accentInk;
+    }
+
+    &:focus-visible {
+      @include m.focus-ring();
+    }
+  }
+}

@@ -213,7 +213,13 @@
     "mediaRootHint": "Viene inserita nei percorsi generati dall'uploader. I manifest esistenti non cambiano.",
     "unescoSites": "Siti UNESCO",
     "unescoSitesHint": "Usato solo per contare quanti siti hai visitato. Lascia vuoto per mostrare zero.",
-    "pickCenterOnMap": "Tocca la mappa per impostare il centro predefinito del sito."
+    "pickCenterOnMap": "Tocca la mappa per impostare il centro predefinito del sito.",
+    "tabs": {
+      "general": "Generali",
+      "unesco": "UNESCO",
+      "backups": "Backup",
+      "about": "Informazioni"
+    }
   },
   "library": {
     "chooseYear": "Scegli un anno",
@@ -640,5 +646,18 @@
     "connectionLost": "La connessione con l'editor si è interrotta.",
     "unreadableResponse": "L'editor ha risposto con qualcosa di illeggibile.",
     "requestFailed": "La richiesta non è riuscita (stato {{status}})."
+  },
+  "about": {
+    "source": "Codice sorgente",
+    "githubProfile": "Profilo GitHub",
+    "author": "Autore",
+    "madeBy": "Creato da {{name}}",
+    "creditTwemoji": "Bandiere dei paesi, CC BY 4.0",
+    "creditNaturalEarth": "Confini dei paesi",
+    "creditMapLibre": "Disegno della mappa",
+    "creditLucide": "Icone, licenza ISC",
+    "creditGoogleSans": "Font, SIL Open Font License",
+    "credits": "Riconoscimenti",
+    "opensInNewTab": "{{name}} (si apre in una nuova scheda)"
   }
 }

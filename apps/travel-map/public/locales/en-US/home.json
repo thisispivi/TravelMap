@@ -306,16 +306,17 @@
     },
     "about": {
       "title": "About",
-      "version": "Version",
       "source": "Source code",
-      "sourceLink": "View on GitHub",
       "credits": "Credits",
-      "creditTwemoji": "Country flags by Twemoji, CC BY 4.0",
-      "creditNaturalEarth": "Country borders from Natural Earth",
-      "creditMapLibre": "Map rendered with MapLibre GL JS",
-      "creditLucide": "Icons from Lucide, ISC License",
-      "creditGoogleSans": "Google Sans Flex font, SIL Open Font License",
-      "opensInNewTab": "{{name}} (opens in a new tab)"
+      "creditTwemoji": "Country flags, CC BY 4.0",
+      "creditNaturalEarth": "Country borders",
+      "creditMapLibre": "Map rendering",
+      "creditLucide": "Icons, ISC License",
+      "creditGoogleSans": "Font, SIL Open Font License",
+      "opensInNewTab": "{{name}} (opens in a new tab)",
+      "githubProfile": "GitHub profile",
+      "author": "Author",
+      "madeBy": "Made by {{name}}"
     }
   },
   "passport": {
