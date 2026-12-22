@@ -24,6 +24,11 @@ const CREDITS = [
     id: "creditGoogleSans",
     name: "Google Sans Flex",
   },
+  {
+    href: "https://data.unesco.org/explore/dataset/whc001",
+    id: "creditUnesco",
+    name: "UNESCO DataHub",
+  },
 ] as const;
 
 /**
