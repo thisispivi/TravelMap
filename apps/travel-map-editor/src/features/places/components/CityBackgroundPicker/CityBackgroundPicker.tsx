@@ -1,11 +1,15 @@
 import "./CityBackgroundPicker.scss";
 
 import { hasSource, PublishedImage, walkTripLegs } from "@travelmap/core";
+import { Button } from "@travelmap/ui/components/Button/Button";
 import { useLanguage } from "@travelmap/ui/hooks/useLanguage";
-import { ReactNode } from "react";
+import { ReactNode, useState } from "react";
 
 import { resolveMediaUrl } from "@/data/dataset";
 import { DatasetSnapshot } from "@/data/store";
+
+/** How many thumbnails each batch adds: a city can have hundreds. */
+const PHOTO_BATCH = 24;
 
 /**
  * A gallery photo that can become a city card background.
@@ -84,8 +88,13 @@ export function CityBackgroundPicker({
   value = [],
 }: CityBackgroundPickerProps): ReactNode {
   const { t } = useLanguage(["editor"]);
-  const photos = cityBackgroundPhotos(dataset, cityId);
+  const [limit, setLimit] = useState(PHOTO_BATCH);
+  const gallery = cityBackgroundPhotos(dataset, cityId);
   const selectedPath = value[0];
+  const photos =
+    selectedPath && !gallery.some(({ original }) => original === selectedPath)
+      ? [{ original: selectedPath, thumbnail: selectedPath }, ...gallery]
+      : gallery;
 
   return (
     <div className="city-background-picker">
@@ -95,7 +104,7 @@ export function CityBackgroundPicker({
       </div>
       {photos.length > 0 ? (
         <div className="city-background-picker__grid">
-          {photos.map((photo, index) => {
+          {photos.slice(0, limit).map((photo, index) => {
             const isSelected = photo.original === selectedPath;
             return (
               <button
@@ -127,6 +136,14 @@ export function CityBackgroundPicker({
               </button>
             );
           })}
+          {photos.length > limit ? (
+            <Button
+              className="city-background-picker__more"
+              onClick={() => setLimit(limit + PHOTO_BATCH)}
+            >
+              {t("cityScreen.morePhotos", { count: photos.length - limit })}
+            </Button>
+          ) : null}
         </div>
       ) : (
         <p className="editor-panel__hint">{t("cityScreen.noTripPhotos")}</p>

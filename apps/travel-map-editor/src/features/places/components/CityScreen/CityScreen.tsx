@@ -228,6 +228,7 @@ export function CityScreen({ file }: CityScreenProps): ReactNode {
         <CityBackgroundPicker
           cityId={value.id}
           dataset={dataset}
+          key={value.id}
           onChange={(backgroundImages) =>
             setValue({ ...value, backgroundImages })
           }
