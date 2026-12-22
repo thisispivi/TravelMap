@@ -4,14 +4,15 @@ import { City, TransportModeSchema } from "@travelmap/core";
 import { Button } from "@travelmap/ui/components/Button/Button";
 import { CountryFlag } from "@travelmap/ui/components/CountryFlag/CountryFlag";
 import { CoverImage } from "@travelmap/ui/components/CoverImage/CoverImage";
-import { EmptyState } from "@travelmap/ui/components/EmptyState/EmptyState";
+import { PageHeading } from "@travelmap/ui/components/PageHeading/PageHeading";
 import { PanelFrame } from "@travelmap/ui/components/PanelFrame/PanelFrame";
+import { PanelHeader } from "@travelmap/ui/components/PanelHeader/PanelHeader";
 import { TransportModeIcon } from "@travelmap/ui/components/TransportModeIcon/TransportModeIcon";
 import { useLanguage } from "@travelmap/ui/hooks/useLanguage";
 import { formatDateRangeShort } from "@travelmap/ui/i18n/date";
 import { formatMileage } from "@travelmap/ui/i18n/format";
 import { ArrowLeft, Images, Map as MapIcon } from "lucide-react";
-import { ReactNode, useEffect } from "react";
+import { ReactNode, useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 
 import { findTripAlbum } from "@/data/albums";
@@ -42,17 +43,31 @@ export function TripDetail(): ReactNode {
     useMapInteraction();
   const { setIsPanelOpen } = usePanel();
   const { isCompact } = useResponsive();
-  const trip = findTrip(tripDetailId) ?? selectedTrip;
+  /* The panel keeps rendering its trip while it animates out, after the route has moved on. */
+  const [openedId] = useState(tripDetailId);
+  const trip = findTrip(openedId);
 
   /*
    * A trip reached by its URL rather than from the list still has to draw its
    * route, which lives in shell-owned state.
    */
   useEffect(() => {
-    if (trip && selectedTrip?.id !== trip.id) setSelectedTrip(trip);
-  }, [selectedTrip?.id, setSelectedTrip, trip]);
+    if (trip && tripDetailId === trip.id && selectedTrip?.id !== trip.id)
+      setSelectedTrip(trip);
+  }, [selectedTrip?.id, setSelectedTrip, trip, tripDetailId]);
 
-  if (!trip) return <EmptyState message={t("trips.notFound")} />;
+  if (!trip)
+    return (
+      <PanelFrame header={<PanelHeader title={t("trips.notFound")} />}>
+        <Button
+          className="trip-detail__missing"
+          onClick={() => navigate("/trips")}
+          variant="primary"
+        >
+          {t("trips.title")}
+        </Button>
+      </PanelFrame>
+    );
 
   const totals = totalsOf(trip);
   const album = findTripAlbum(trip.id);
@@ -87,10 +102,7 @@ export function TripDetail(): ReactNode {
           />
           <button
             className="trip-detail__back"
-            onClick={() => {
-              setSelectedTrip(null);
-              void navigate("/trips");
-            }}
+            onClick={() => navigate("/trips")}
             type="button"
           >
             <ArrowLeft aria-hidden="true" className="trip-detail__back-icon" />
@@ -113,9 +125,10 @@ export function TripDetail(): ReactNode {
                 start: trip.start,
               })}
             </p>
-            <h1 className="trip-detail__title">
-              {trip.getLocalizedTitle(currLanguage)}
-            </h1>
+            <PageHeading
+              className="trip-detail__title"
+              name={trip.getLocalizedTitle(currLanguage)}
+            />
           </div>
         </header>
 

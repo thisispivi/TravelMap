@@ -26,7 +26,7 @@
   &__grip {
     display: flex;
     justify-content: center;
-    padding: v.$space2 0 v.$space1;
+    padding: 0.25rem 0;
     cursor: grab;
     touch-action: none;
   }
@@ -37,7 +37,7 @@
     align-items: center;
     justify-content: center;
     width: 3rem;
-    height: 1.25rem;
+    height: 1.5rem;
     border-radius: v.$radiusPill;
 
     &::before {

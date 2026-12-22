@@ -1,3 +1,4 @@
+import { PageHeading } from "@travelmap/ui/components/PageHeading/PageHeading";
 import { useLanguage } from "@travelmap/ui/hooks/useLanguage";
 import { ReactNode } from "react";
 import { Link, Route, Routes, useParams } from "react-router";
@@ -33,15 +34,15 @@ function findById<T extends { id: string }>(
 function MissingDocument(): ReactNode {
   const { t } = useLanguage(["editor"]);
   return (
-    <main className="editor__screen">
+    <div className="editor__screen">
       <div className="editor__empty">
-        <h1>{t("app.notFound")}</h1>
+        <PageHeading name={t("app.notFound")} />
         <p>{t("app.notFoundHint")}</p>
         <Link className="button button--primary" to="/">
           {t("app.backToOverview")}
         </Link>
       </div>
-    </main>
+    </div>
   );
 }
 

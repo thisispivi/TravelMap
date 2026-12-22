@@ -183,4 +183,8 @@
     margin-top: v.$space2;
     font-size: v.$caption;
   }
+
+  &__missing {
+    margin: 0 v.$space4;
+  }
 }

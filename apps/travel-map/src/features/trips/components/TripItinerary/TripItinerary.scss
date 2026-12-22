@@ -230,7 +230,8 @@ $stayCapLift: 0.0625rem;
     flex: none;
     align-items: center;
     gap: 0.375rem;
-    color: var(--mode-color);
+    /* The mode's own colour is too pale for text this small. */
+    color: color-mix(in srgb, var(--mode-color) 45%, v.$ink);
     font-size: v.$micro;
     font-weight: 800;
     letter-spacing: 0.06em;

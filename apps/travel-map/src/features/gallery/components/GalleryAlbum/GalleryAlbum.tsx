@@ -3,6 +3,7 @@ import "react-photo-album/rows.css";
 
 import { mediaUrl } from "@travelmap/core";
 import { CountryFlag } from "@travelmap/ui/components/CountryFlag/CountryFlag";
+import { PageHeading } from "@travelmap/ui/components/PageHeading/PageHeading";
 import { PanelFrame } from "@travelmap/ui/components/PanelFrame/PanelFrame";
 import { useLanguage } from "@travelmap/ui/hooks/useLanguage";
 import { formatDateRangeShort } from "@travelmap/ui/i18n/date";
@@ -124,6 +125,12 @@ function AlbumSectionView({
     alt: photo.alt ?? "",
     height: photo.height,
     key: `${section.key}-${index}`,
+    /* Names the button around the photo, which most photos have no words for. */
+    label:
+      photo.alt ||
+      t(photo.youtube ? "gallery.playVideo" : "gallery.openPhoto", {
+        index: section.offset + index + 1,
+      }),
     src: mediaUrl(photo.thumbnail),
     width: photo.width,
     youtube: photo.youtube,
@@ -140,12 +147,7 @@ function AlbumSectionView({
         render={{
           image: (props, { photo }) => (
             <span className="gallery-album__tile">
-              <img
-                {...props}
-                alt={photo.alt || (photo.youtube ? t("gallery.playVideo") : "")}
-                decoding="async"
-                loading="lazy"
-              />
+              <img {...props} alt={photo.alt} decoding="async" loading="lazy" />
               {/*
                * The album already wraps each tile in a button that opens it,
                * so the play mark is decoration; a second button inside would
@@ -239,7 +241,7 @@ export function GalleryAlbum(): ReactNode {
                 className="gallery-album__back-icon"
               />
             </button>
-            <h1 className="gallery-album__title">
+            <PageHeading className="gallery-album__title" name={title}>
               <span className="gallery-album__title-text">{title}</span>
               {countries.map((country) => (
                 <CountryFlag
@@ -248,7 +250,7 @@ export function GalleryAlbum(): ReactNode {
                   key={country.id}
                 />
               ))}
-            </h1>
+            </PageHeading>
             <span className="gallery-album__count">
               {t("gallery.photoCount", { count: album.count })}
             </span>

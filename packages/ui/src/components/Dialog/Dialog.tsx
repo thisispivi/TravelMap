@@ -3,6 +3,7 @@ import "./Dialog.scss";
 import { ReactNode, useEffect, useId, useRef } from "react";
 
 import { classNames } from "../../lib/classNames";
+import { focusPageHeading } from "../../lib/focus";
 
 /** How wide a dialog opens: a question, a short form, or a table. */
 type DialogSize = "small" | "medium" | "large";
@@ -34,7 +35,8 @@ interface DialogProps {
  * A modal over the whole window, in the panel's frosted glass: a native
  * `<dialog>` opened with `showModal`, so the browser traps focus, makes the
  * page behind inert, and closes it on Escape. It opens when mounted; the
- * owner closes it by unmounting it.
+ * owner closes it by unmounting it, which gives focus back to the control that
+ * opened it, or to the page's heading once that control is gone.
  * @component
  * @param {DialogProps} props - The dialog props
  * @param {ReactNode} props.title - The heading, which also names the dialog
@@ -58,10 +60,21 @@ export function Dialog({
   className,
 }: DialogProps): ReactNode {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const openerRef = useRef<Element>(null);
   const titleId = useId();
 
   useEffect(() => {
-    dialogRef.current?.showModal();
+    const dialog = dialogRef.current;
+    openerRef.current ??= document.activeElement;
+    dialog?.showModal();
+    return () => {
+      /* Focus that has already moved on, such as to a new page, is left there. */
+      if (dialog?.isConnected || document.activeElement !== document.body)
+        return;
+      const opener = openerRef.current;
+      if (opener instanceof HTMLElement && opener.isConnected) opener.focus();
+      else focusPageHeading();
+    };
   }, []);
 
   return (

@@ -30,7 +30,13 @@
     min-width: 0;
   }
 
+  &__title {
+    font-size: v.$headingLg;
+    font-weight: 700;
+  }
+
   &--page &__title {
+    font-weight: 750;
     font-size: v.$headingXl;
 
     @include m.compact() {

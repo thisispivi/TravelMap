@@ -67,6 +67,8 @@ $ink2: var(--c-ink-2);
 $ink3: var(--c-ink-3);
 $line: var(--c-line);
 $accent: var(--c-accent);
+$accentFill: var(--c-accent-fill);
+$accentFillHover: var(--c-accent-fill-hover);
 $accentSoft: var(--c-accent-soft);
 $accentInk: var(--c-accent-ink);
 $onAccent: var(--c-on-accent);
@@ -134,8 +136,11 @@ $glassShadowLight:
 $passportPaperLight: #f7f1e1;
 $passportPaperDark: #2a2823;
 
-/* The logo's pin red is the accent; its green and blue are the secondaries. */
-$accentPrimary: #ea4335;
+/*
+ * The accent is the logo's pin red, darkened until white text on it reads; the
+ * map's pins keep the logo's own red. Its green and blue are the secondaries.
+ */
+$accentPrimary: #d93025;
 $accentSoftLight: #fdecea;
 $accentSoftDark: rgba(234, 67, 53, 0.2);
 $accentOnDark: #f2665a;

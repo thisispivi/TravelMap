@@ -3,17 +3,17 @@ import { City, Trip } from "@travelmap/core";
 /**
  * Adds a city when no regular marker already represents it.
  * @param {City | undefined} city - The optional city to add
- * @param {Set<string>} knownCityNames - Names represented by regular markers
+ * @param {Set<string>} knownCityIds - Ids represented by regular markers
  * @param {Map<string, City>} auxiliaryCities - Auxiliary markers collected so far
  * @returns {void}
  */
 function addAuxiliaryCity(
   city: City | undefined,
-  knownCityNames: Set<string>,
+  knownCityIds: Set<string>,
   auxiliaryCities: Map<string, City>,
 ): void {
-  if (city && !knownCityNames.has(city.name)) {
-    auxiliaryCities.set(city.name, city);
+  if (city && !knownCityIds.has(city.id)) {
+    auxiliaryCities.set(city.id, city);
   }
 }
 
@@ -28,7 +28,7 @@ export function getTripLayoverCities(
   trip: Trip,
   existingCities: City[],
 ): City[] {
-  const knownCityNames = new Set(existingCities.map((city) => city.name));
+  const knownCityIds = new Set(existingCities.map((city) => city.id));
   const auxiliaryCities = new Map<string, City>();
 
   for (const city of [
@@ -36,7 +36,7 @@ export function getTripLayoverCities(
     ...trip.getLegs().flatMap((leg) => [leg.from, leg.to]),
     trip.returnTo,
   ])
-    addAuxiliaryCity(city, knownCityNames, auxiliaryCities);
+    addAuxiliaryCity(city, knownCityIds, auxiliaryCities);
 
   return Array.from(auxiliaryCities.values());
 }

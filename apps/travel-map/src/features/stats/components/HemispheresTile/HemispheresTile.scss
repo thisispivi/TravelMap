@@ -35,7 +35,7 @@
   &__more {
     @include m.bare-button();
     border-radius: v.$radiusXs;
-    color: v.$accent;
+    color: v.$accentInk;
     font: inherit;
     text-decoration: underline;
     text-decoration-thickness: 0.0625rem;

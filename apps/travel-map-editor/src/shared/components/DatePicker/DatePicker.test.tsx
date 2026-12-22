@@ -32,12 +32,28 @@ describe("DatePicker", () => {
     await userEvent.click(
       screen.getByRole("button", { name: "datePicker.chooseMonth" }),
     );
-    const march = new Intl.DateTimeFormat(undefined, { month: "short" }).format(
+    const march = new Intl.DateTimeFormat("en-US", { month: "short" }).format(
       new Date(2024, 2, 1),
     );
     await userEvent.click(screen.getByRole("button", { name: march }));
-    await userEvent.click(screen.getByRole("button", { name: "12" }));
+    await userEvent.click(screen.getByRole("button", { name: "Mar 12, 2014" }));
 
     expect(onChange).toHaveBeenCalledWith("2014-03-12");
+  });
+
+  it("is used with the keyboard alone, and gives focus back", async () => {
+    const onChange = vi.fn();
+    render(<DatePicker label="Start" onChange={onChange} value="2026-10-31" />);
+    const trigger = screen.getByRole("button", { name: /^Start/ });
+
+    trigger.focus();
+    await userEvent.keyboard("{Enter}");
+    expect(document.activeElement?.textContent).toBe("31");
+    await userEvent.keyboard("{Escape}");
+    expect(document.activeElement).toBe(trigger);
+
+    await userEvent.keyboard("{Enter}{ArrowRight}{ArrowDown}{Enter}");
+    expect(onChange).toHaveBeenCalledWith("2026-11-08");
+    expect(document.activeElement).toBe(trigger);
   });
 });

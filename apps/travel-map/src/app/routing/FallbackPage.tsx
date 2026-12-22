@@ -1,12 +1,11 @@
 import "./FallbackPage.scss";
 
 import { Button } from "@travelmap/ui/components/Button/Button";
+import { PageHeading } from "@travelmap/ui/components/PageHeading/PageHeading";
 import { getWithExpiry, setWithExpiry } from "@travelmap/ui/lib/storage";
 import { ReactNode, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { isRouteErrorResponse, useNavigate, useRouteError } from "react-router";
-
-import { useResponsive } from "@/shared/hooks/useResponsive";
 
 /*
  * Long enough that a single stale-chunk reload settles, short enough that a
@@ -26,7 +25,6 @@ export function FallbackPage(): ReactNode {
   const routerError = useRouteError();
   const { t } = useTranslation(["error"]);
   const navigate = useNavigate();
-  const responsive = useResponsive();
 
   const isHttpError = isRouteErrorResponse(routerError);
 
@@ -39,6 +37,11 @@ export function FallbackPage(): ReactNode {
       : routerError;
 
   const error = rawError instanceof Error ? rawError : null;
+
+  /* The reader gets a plain message; the details are for whoever opens the console. */
+  useEffect(() => {
+    if (!isHttpError) console.error(rawError);
+  }, [isHttpError, rawError]);
 
   useEffect(() => {
     if (
@@ -53,43 +56,19 @@ export function FallbackPage(): ReactNode {
     }
   }, [error, isHttpError]);
 
-  const stack = responsive.window.width > 980 ? error?.stack : undefined;
-
-  if (isHttpError) {
-    const is404 = routerError.status === 404;
-    return (
-      <div className="fallback-page">
-        <div className="fallback-page__content">
-          <span className="fallback-page__code">{routerError.status}</span>
-          <h1 className="fallback-page__title">
-            {is404 ? t("notFound.title") : t("details.title")}
-          </h1>
-          <p className="fallback-page__subtitle">
-            {is404 ? t("notFound.subtitle") : routerError.statusText}
-          </p>
-          <Button
-            className="fallback-page__button"
-            onClick={() => navigate("/")}
-            variant="primary"
-          >
-            {t("goToHome")}
-          </Button>
-        </div>
-      </div>
-    );
-  }
-
-  const errorMessage =
-    error?.message ??
-    (typeof rawError === "string" ? rawError : t("details.subtitle"));
-
+  const is404 = isHttpError && routerError.status === 404;
+  const message = is404 ? "notFound" : "details";
   return (
-    <div className="fallback-page">
+    <main className="fallback-page">
       <div className="fallback-page__content">
-        <h1 className="fallback-page__title">{t("details.title")}</h1>
-        <p className="fallback-page__subtitle">{t("details.subtitle")}</p>
-        <p className="fallback-page__message">{errorMessage}</p>
-        {stack ? <pre className="fallback-page__stack">{stack}</pre> : null}
+        {isHttpError ? (
+          <span className="fallback-page__code">{routerError.status}</span>
+        ) : null}
+        <PageHeading
+          className="fallback-page__title"
+          name={t(`${message}.title`)}
+        />
+        <p className="fallback-page__subtitle">{t(`${message}.subtitle`)}</p>
         <Button
           className="fallback-page__button"
           onClick={() => navigate("/")}
@@ -98,6 +77,6 @@ export function FallbackPage(): ReactNode {
           {t("goToHome")}
         </Button>
       </div>
-    </div>
+    </main>
   );
 }

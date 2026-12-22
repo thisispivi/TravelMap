@@ -1,7 +1,7 @@
 import { buildWorld } from "@travelmap/core";
 import { describe, expect, it } from "vitest";
 
-import { getTripCityIds } from "./mapTripCities";
+import { getTripCityIds, getTripLayoverCities } from "./mapTripCities";
 
 const [stayOnlyTrip] = buildWorld({
   cities: [
@@ -43,5 +43,17 @@ describe("getTripCityIds", () => {
 
   it("tells apart a city that only shares the stay's name", () => {
     expect(getTripCityIds(stayOnlyTrip).has("valencia-ve")).toBe(false);
+  });
+});
+
+describe("getTripLayoverCities", () => {
+  it("still marks a place whose name another city's pin already carries", () => {
+    const { origin } = stayOnlyTrip;
+    const namesake: typeof origin = Object.assign(Object.create(origin), {
+      id: "cagliari-elsewhere",
+    });
+
+    expect(getTripLayoverCities(stayOnlyTrip, [namesake])).toEqual([origin]);
+    expect(getTripLayoverCities(stayOnlyTrip, [origin])).toEqual([]);
   });
 });

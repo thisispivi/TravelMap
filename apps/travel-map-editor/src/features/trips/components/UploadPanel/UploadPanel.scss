@@ -29,7 +29,7 @@
     }
 
     &--selected {
-      background: v.$accent;
+      background: v.$accentFill;
       color: v.$onAccent;
     }
 
@@ -73,7 +73,7 @@
   &__drop-icon {
     width: 2rem;
     height: 2rem;
-    color: v.$accent;
+    color: v.$accentInk;
   }
 
   &__drop-text {

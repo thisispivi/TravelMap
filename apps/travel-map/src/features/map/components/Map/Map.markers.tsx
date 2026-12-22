@@ -9,6 +9,7 @@ import { Marker, MarkerVariant } from "../Marker/Marker";
  * Properties accepted by the grouped map markers.
  * @property {City | null} hoveredCity - The currently highlighted city
  * @property {City[]} layoverCities - Auxiliary cities shown as layovers
+ * @property {(city: City) => void} onFocusCity - Brings a city reached with the keyboard into view
  * @property {(city: City | null) => void} onHoverCity - Updates the highlighted city
  * @property {(city: City) => void} onSelectCity - Selects a city marker
  * @property {Set<string> | null} tripCityIds - The open trip's cities, whose
@@ -17,6 +18,7 @@ import { Marker, MarkerVariant } from "../Marker/Marker";
 interface MapMarkersProps {
   hoveredCity: City | null;
   layoverCities: City[];
+  onFocusCity: (city: City) => void;
   onHoverCity: (city: City | null) => void;
   onSelectCity: (city: City) => void;
   tripCityIds: Set<string> | null;
@@ -48,6 +50,7 @@ function sortByCoordinates(firstCity: City, secondCity: City): number {
  * @param {MapMarkersProps} props
  * @param {City | null} props.hoveredCity - The currently highlighted city
  * @param {City[]} props.layoverCities - Auxiliary cities shown as layovers
+ * @param {(city: City) => void} props.onFocusCity - Brings a city reached with the keyboard into view
  * @param {(city: City | null) => void} props.onHoverCity - Updates the highlighted city
  * @param {(city: City) => void} props.onSelectCity - Selects a city marker
  * @param {Set<string> | null} props.tripCityIds - The open trip's cities, or
@@ -57,6 +60,7 @@ function sortByCoordinates(firstCity: City, secondCity: City): number {
 export function MapMarkers({
   hoveredCity,
   layoverCities,
+  onFocusCity,
   onHoverCity,
   onSelectCity,
   tripCityIds,
@@ -78,7 +82,8 @@ export function MapMarkers({
               city={city}
               hoveredCity={hoveredCity}
               isMuted={tripCityIds ? !tripCityIds.has(city.id) : false}
-              key={`${variant}-${city.name}`}
+              key={`${variant}-${city.id}`}
+              onFocusCity={onFocusCity}
               onHoverCity={onHoverCity}
               onSelectCity={onSelectCity}
               variant={variant}

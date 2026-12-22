@@ -239,6 +239,7 @@ export function MapShellLayout({
   /* Once a route beside the map has shown it, it stays mounted for every page after. */
   if (surface !== "page" && !isMapWanted) setIsMapWanted(true);
   const isSideDocked = surface === "side" && !responsive.isCompact;
+  const isMapAlone = surface === "map" || (isSideDocked && !isPanelOpen);
   /* A photo opening inside an album is the album's own business, not a new page. */
   const pageKey = pageKeyOf(pathname);
   const journalPage = JOURNAL_PAGES.find((page) => page.path === pathname);
@@ -251,77 +252,84 @@ export function MapShellLayout({
 
   return (
     <div className="map-shell__layout">
-      {isMapWanted ? (
-        <Suspense fallback={<PanelFallback />}>
-          <Map isDarkTheme={isDarkTheme} responsive={responsive} />
-        </Suspense>
-      ) : null}
-
       <AppNav responsive={responsive} />
 
-      <AnimatePresence>
-        {isSideDocked && isPanelOpen ? (
-          <m.aside
-            animate={{ opacity: 1, x: 0 }}
-            className="map-shell__side"
-            exit={{ opacity: 0, x: -32 }}
-            initial={{ opacity: 0, x: -32 }}
-            key="side"
-            transition={panelSpring}
-          >
-            <SideContent />
-          </m.aside>
+      <main className="map-shell__main">
+        {isMapAlone ? (
+          <h1 className="visually-hidden">{t("common:map.title")}</h1>
         ) : null}
-        {isSideDocked && !isPanelOpen ? (
-          <m.button
-            animate={{ opacity: 1, scale: 1 }}
-            className="map-shell__reopen"
-            exit={{ opacity: 0, scale: 0.9 }}
-            initial={{ opacity: 0, scale: 0.9 }}
-            key="reopen"
-            onClick={() => setIsPanelOpen(true)}
-            transition={panelSpring}
-            type="button"
-          >
-            <PanelLeftOpen
-              aria-hidden="true"
-              className="map-shell__reopen-icon"
-            />
-            {t(`nav.${activeTab ?? "trips"}`)}
-          </m.button>
-        ) : null}
-      </AnimatePresence>
+        <AnimatePresence>
+          {isSideDocked && isPanelOpen ? (
+            <m.div
+              animate={{ opacity: 1, x: 0 }}
+              className="map-shell__side"
+              exit={{ opacity: 0, x: -32 }}
+              initial={{ opacity: 0, x: -32 }}
+              key="side"
+              transition={panelSpring}
+            >
+              <SideContent />
+            </m.div>
+          ) : null}
+          {isSideDocked && !isPanelOpen ? (
+            <m.button
+              animate={{ opacity: 1, scale: 1 }}
+              className="map-shell__reopen"
+              exit={{ opacity: 0, scale: 0.9 }}
+              initial={{ opacity: 0, scale: 0.9 }}
+              key="reopen"
+              onClick={() => setIsPanelOpen(true)}
+              transition={panelSpring}
+              type="button"
+            >
+              <PanelLeftOpen
+                aria-hidden="true"
+                className="map-shell__reopen-icon"
+              />
+              {t(`nav.${activeTab ?? "trips"}`)}
+            </m.button>
+          ) : null}
+        </AnimatePresence>
 
-      {/* A loaded page replaces its spinner fully painted, without exposing the old outlet. */}
-      {surface === "page" ? (
-        <main className="map-shell__page">
-          <div className="map-shell__page-content">
-            {shownJournalPage ? (
-              <div className="map-shell__journal-header">
-                <PanelHeader surface="page" title={t(shownJournalPage.title)}>
-                  <JournalSwitcher responsive={responsive} />
-                </PanelHeader>
+        {/* A loaded page replaces its spinner fully painted, without exposing the old outlet. */}
+        {surface === "page" ? (
+          <div className="map-shell__page">
+            <div className="map-shell__page-content">
+              {shownJournalPage ? (
+                <div className="map-shell__journal-header">
+                  <PanelHeader surface="page" title={t(shownJournalPage.title)}>
+                    <JournalSwitcher responsive={responsive} />
+                  </PanelHeader>
+                </div>
+              ) : null}
+              <div className="map-shell__outlet">
+                <div className="map-shell__route" key={pageKey}>
+                  <Suspense fallback={<PanelFallback />}>
+                    {outlet}
+                    <PageReady onReady={() => setIsMapWanted(true)} />
+                  </Suspense>
+                </div>
+                {isJournalNavigation ? (
+                  <PendingNavigation isWithinPage />
+                ) : null}
               </div>
-            ) : null}
-            <div className="map-shell__outlet">
-              <div className="map-shell__route" key={pageKey}>
-                <Suspense fallback={<PanelFallback />}>
-                  {outlet}
-                  <PageReady onReady={() => setIsMapWanted(true)} />
-                </Suspense>
-              </div>
-              {isJournalNavigation ? <PendingNavigation isWithinPage /> : null}
             </div>
           </div>
-        </main>
-      ) : null}
+        ) : null}
 
-      {surface === "side" && responsive.isCompact ? (
-        <BottomSheet isOpen={isPanelOpen} onOpenChange={setIsPanelOpen}>
-          <SideContent />
-        </BottomSheet>
-      ) : null}
-      {!isJournalNavigation ? <PendingNavigation /> : null}
+        {surface === "side" && responsive.isCompact ? (
+          <BottomSheet isOpen={isPanelOpen} onOpenChange={setIsPanelOpen}>
+            <SideContent />
+          </BottomSheet>
+        ) : null}
+        {!isJournalNavigation ? <PendingNavigation /> : null}
+        {/* Last, so Tab reaches the panel before the map's many pins. */}
+        {isMapWanted ? (
+          <Suspense fallback={<PanelFallback />}>
+            <Map isDarkTheme={isDarkTheme} responsive={responsive} />
+          </Suspense>
+        ) : null}
+      </main>
       {siteConfig?.kioskMode ? <KioskHost /> : null}
     </div>
   );

@@ -1,4 +1,4 @@
-import { data, LoaderFunctionArgs } from "react-router";
+import { LoaderFunctionArgs, replace } from "react-router";
 
 import { Album, LoadedAlbum } from "@/data/albums";
 
@@ -15,8 +15,8 @@ export interface LightboxRouteData {
 }
 
 /**
- * Resolves the lightbox route on top of its album, answering a photo index
- * past the end with a 404.
+ * Resolves the lightbox route on top of its album, falling back to the
+ * album itself for a photo that is not in it.
  * @param {LoaderFunctionArgs} args - React Router loader arguments
  * @param {Album["kind"]} kind - Which kind of album the route serves
  * @returns {Promise<LightboxRouteData>} The album and photo index
@@ -28,7 +28,7 @@ export async function lightboxLoader(
   const album = await albumLoader(args, kind);
   const photoIdx = IndexParamSchema.safeParse(args.params.photoIdx);
   if (!photoIdx.success || photoIdx.data >= album.count)
-    throw data(null, { status: 404 });
+    throw replace(`/gallery/${kind}/${encodeURIComponent(album.id)}`);
 
   return { album, photoIdx: photoIdx.data };
 }
