@@ -2,7 +2,12 @@ import { readdir, readFile, rm, rmdir } from "node:fs/promises";
 import { dirname, sep } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 
-import type { Plugin, ViteDevServer } from "vite";
+import {
+  type HotUpdateOptions,
+  normalizePath,
+  type Plugin,
+  type ViteDevServer,
+} from "vite";
 import { z } from "zod";
 
 import {
@@ -143,9 +148,33 @@ async function isUnchanged(
 export function dataWriter(dataRoot: string): Plugin {
   /* Serialize the conflict check and write across tabs; a rejected write cannot block the queue. */
   let pending = Promise.resolve();
+  /* What this server last wrote to each file, or null where it deleted one. */
+  const ownWrites = new Map<string, string | null>();
   return {
     name: "data-writer",
     apply: "serve",
+
+    /*
+     * The page already holds what it just saved. Letting the change through
+     * would reload its document store mid-edit, and the saves still running in
+     * the old copy would leave the new one with a stale baseline. A change made
+     * by anything else still arrives.
+     */
+    hotUpdate: {
+      order: "post",
+
+      /**
+       * Drops the update for a file the editor itself changed.
+       * @param {HotUpdateOptions} update - The changed file
+       * @returns {Promise<[] | undefined>} No modules, or nothing to leave them alone
+       */
+      async handler({ file, read, type }: HotUpdateOptions) {
+        const written = ownWrites.get(file);
+        if (written === undefined) return undefined;
+        const current = type === "delete" ? null : await read();
+        return current === written ? [] : undefined;
+      },
+    },
 
     /**
      * Installs the local JSON endpoints on the development server.
@@ -212,14 +241,14 @@ export function dataWriter(dataRoot: string): Plugin {
                 path: payload.path,
                 value: payload.value,
               });
-              await writeAtomically(
-                path,
-                `${JSON.stringify(document.value, null, 2)}\n`,
-              );
+              const contents = `${JSON.stringify(document.value, null, 2)}\n`;
+              ownWrites.set(normalizePath(path), contents);
+              await writeAtomically(path, contents);
               sendJson(response, 200, { ok: true });
               return;
             }
             if (request.url === "/delete") {
+              ownWrites.set(normalizePath(path), null);
               await rm(path);
               await pruneEmptyDirectories(dataRoot, dirname(path));
               sendJson(response, 200, { ok: true });

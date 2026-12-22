@@ -84,6 +84,11 @@
   }
 
   &__title-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  &__header--condensed &__title-text {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -187,6 +192,11 @@
   }
 
   &__label-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  &__line-text--current &__label-text {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;

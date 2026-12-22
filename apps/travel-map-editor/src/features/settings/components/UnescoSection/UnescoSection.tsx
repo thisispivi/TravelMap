@@ -48,7 +48,6 @@ export function UnescoSection({
 
   return (
     <section className="editor-panel">
-      <h2 className="editor-panel__legend">{t("configScreen.unescoSites")}</h2>
       <p className="editor-panel__hint">{t("configScreen.unescoSitesHint")}</p>
       <TextField
         label={t("configScreen.unescoSearch")}

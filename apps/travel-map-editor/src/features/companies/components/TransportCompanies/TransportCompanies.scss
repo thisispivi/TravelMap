@@ -18,6 +18,15 @@
     .button {
       margin-top: 1.4rem;
     }
+
+    @include m.compact() {
+      grid-template-columns: minmax(0, 1fr);
+
+      .button {
+        justify-self: start;
+        margin-top: 0;
+      }
+    }
   }
 
   &__company {

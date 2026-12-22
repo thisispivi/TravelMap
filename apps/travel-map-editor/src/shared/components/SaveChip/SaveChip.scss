@@ -15,6 +15,11 @@
   svg {
     width: 0.85rem;
     height: 0.85rem;
+    flex: none;
+  }
+
+  .button {
+    flex: none;
   }
 
   &__label {
@@ -32,6 +37,7 @@
   }
 
   &--failed {
+    white-space: normal;
     background: v.$visitedSoft;
     color: v.$visitedInk;
   }

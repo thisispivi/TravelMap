@@ -12,7 +12,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { unzipSync } from "fflate";
-import { createServer as createViteServer, type ViteDevServer } from "vite";
+import {
+  createServer as createViteServer,
+  normalizePath,
+  type ViteDevServer,
+} from "vite";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { assetWriter } from "./assetWriter.ts";
@@ -89,6 +93,26 @@ describe("local editor endpoints", () => {
     expect((await readdir(root)).some((name) => name.endsWith(".tmp"))).toBe(
       false,
     );
+  });
+
+  it("keeps the page from reloading its store for the editor's own saves", async () => {
+    const path = "site.config.json";
+    await post("/__data/write", { base: null, path, value: {} });
+    const hook = vite.config.plugins.find(
+      ({ name }) => name === "data-writer",
+    )?.hotUpdate;
+    if (typeof hook !== "object") throw new Error("Missing hot update hook");
+    const file = normalizePath(join(root, path));
+    const saved = await readFile(join(root, path), "utf8");
+
+    /** Passes the file through the hook, holding the given contents. */
+    const update = (contents: string): unknown =>
+      Reflect.apply(hook.handler, undefined, [
+        { file, read: () => contents, type: "update" },
+      ]);
+
+    expect(await update(saved)).toEqual([]);
+    expect(await update('{"locales":[]}')).toBeUndefined();
   });
 
   it("allows only one of two concurrent writes from the same baseline", async () => {

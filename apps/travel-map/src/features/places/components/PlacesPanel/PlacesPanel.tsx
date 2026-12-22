@@ -289,10 +289,10 @@ export function PlacesPanel(): ReactNode {
     <PanelFrame
       header={
         <PanelHeader
-          subtitle={t("places.summary", {
-            cities: CITIES[filter].length,
-            countries: groups.length,
-          })}
+          subtitle={[
+            t("common:cityCount", { count: CITIES[filter].length }),
+            t("common:countryCount", { count: groups.length }),
+          ].join(" · ")}
           title={t("places.title")}
         >
           <div className="places-panel__filters">

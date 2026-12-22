@@ -38,8 +38,9 @@ export function MapDefaultsSection({
 
   return (
     <section className="editor-panel">
-      <h2 className="editor-panel__legend">{t("configScreen.mapDefaults")}</h2>
-      <p className="editor-panel__hint">{t("configScreen.pickCenterOnMap")}</p>
+      <p className="editor-panel__hint editor__map-hint">
+        {t("configScreen.pickCenterOnMap")}
+      </p>
       <div className="editor-panel__row">
         <NumberField
           label={t("cityScreen.longitude")}

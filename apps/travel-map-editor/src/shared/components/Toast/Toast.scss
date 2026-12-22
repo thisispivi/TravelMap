@@ -11,6 +11,12 @@
   flex-direction: column;
   gap: 0.6rem;
   pointer-events: none;
+
+  /* Clear of the title, and of a failed save, which sits above the tabs. */
+  @include m.compact() {
+    top: auto;
+    bottom: calc(#{v.$tabBarHeight} + 4.5rem);
+  }
 }
 
 .toast {
@@ -84,11 +90,5 @@
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@media (max-width: 42rem) {
-  .toast-host {
-    top: 0.75rem;
   }
 }

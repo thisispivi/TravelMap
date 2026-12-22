@@ -185,7 +185,6 @@
   "configScreen": {
     "kind": "Settings",
     "title": "Configuration",
-    "siteMetadata": "Site metadata",
     "siteName": "Name",
     "siteNamePlaceholder": "My travels",
     "domain": "Domain",
@@ -197,7 +196,7 @@
     "commaSeparated": "Comma separated.",
     "kioskMode": "Offer kiosk mode in the site settings",
     "keywords": "Keywords",
-    "locales": "Locales",
+    "locales": "Languages",
     "localesHint": "Every country, city, and trip can carry a translated name for each locale listed here.",
     "removeLocale": "Remove {{locale}}",
     "addLocale": "Add locale",
@@ -209,7 +208,6 @@
     "nationalityHint": "Colours the cover of the site's passport like your own. Without one, the home city's country is used.",
     "formerHomes": "Former homes",
     "futureCities": "Future cities",
-    "mapDefaults": "Map defaults",
     "defaultZoom": "Default zoom",
     "hoveredCityZoom": "Hovered-city zoom",
     "mediaPaths": "Media paths",
@@ -218,17 +216,22 @@
     "unescoSites": "UNESCO sites",
     "unescoSitesHint": "Only used to count how many sites you have visited. Leave empty to show a zero.",
     "pickCenterOnMap": "Tap the map to set the site's default centre.",
-    "tabs": {
-      "general": "General",
-      "unesco": "UNESCO",
-      "backups": "Backups",
-      "about": "About"
-    },
     "unescoCount": "{{seen}} of {{total}}",
     "unescoCustomCount": "+ {{extra}} custom",
     "unescoSearch": "Search sites",
     "unescoCustom": "Custom site",
-    "unescoAdd": "Add"
+    "unescoAdd": "Add",
+    "site": "Site details",
+    "map": "Map",
+    "hints": {
+      "site": "Name, address, description, and where photos live",
+      "languages": "Extra languages for the names you write",
+      "cities": "Home, former homes, future cities, and nationality",
+      "map": "Where the map starts and how far it zooms",
+      "unesco": "World Heritage sites you have visited",
+      "backups": "Snapshots of your content, and a zip of everything",
+      "about": "Version, author, and credits"
+    }
   },
   "library": {
     "chooseYear": "Choose a year",
@@ -244,7 +247,6 @@
     "blockingBadge_one": "{{count}} problem",
     "blockingBadge_other": "{{count}} problems",
     "places": "Countries and cities",
-    "placesCount": "{{countries}} countries, {{cities}} cities",
     "countries": "Countries",
     "cities": "Cities",
     "archive": "Trip archive",
@@ -296,11 +298,12 @@
     "restore": "Restore",
     "discard": "Discard",
     "draftBackupFailed": "This browser cannot keep a backup of unsaved changes. Changes still save to disk.",
-    "summary": "{{places}} places, {{nights}} nights",
     "more": "More actions",
     "noIssues": "No problems",
     "issueCount_one": "{{count}} problem",
-    "issueCount_other": "{{count}} problems"
+    "issueCount_other": "{{count}} problems",
+    "placeCount_one": "{{count}} place",
+    "placeCount_other": "{{count}} places"
   },
   "photoImport": {
     "title": "Import photo manifest",
@@ -656,20 +659,5 @@
     "connectionLost": "The connection to the editor was lost.",
     "unreadableResponse": "The editor sent back something unreadable.",
     "requestFailed": "The request failed (status {{status}})."
-  },
-  "about": {
-    "source": "Source code",
-    "githubProfile": "GitHub profile",
-    "author": "Author",
-    "madeBy": "Made by {{name}}",
-    "creditTwemoji": "Country flags, CC BY 4.0",
-    "creditNaturalEarth": "Country borders",
-    "creditMapLibre": "Map rendering",
-    "creditLucide": "Icons, ISC License",
-    "creditGoogleSans": "Font, SIL Open Font License",
-    "credits": "Credits",
-    "opensInNewTab": "{{name}} (opens in a new tab)",
-    "creditUnesco": "UNESCO World Heritage List, CC BY-SA 4.0",
-    "liveDemo": "Live demo"
   }
 }

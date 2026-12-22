@@ -1,128 +1,140 @@
 import "./About.scss";
 
-import {
-  ArrowUpRight,
-  Code,
-  FolderGit2,
-  Globe,
-  LucideIcon,
-  UserRound,
-} from "lucide-react";
-import { ReactNode } from "react";
+import { ReactNode, useId } from "react";
 
 import author from "../../assets/author.png";
 import logo from "../../assets/logo.png";
-
-/** Where a link of the About card leads; each has its own icon. */
-type AboutLinkKind = "demo" | "source" | "profile" | "author";
+import { useLanguage } from "../../hooks/useLanguage";
+import { formatDateMedium } from "../../i18n/date";
 
 const REPOSITORY = "https://github.com/thisispivi/TravelMap";
 
-const LINKS: { [kind in AboutLinkKind]: { href: string; Icon: LucideIcon } } = {
-  demo: { href: "https://map.pivi.dev/", Icon: Globe },
-  source: { href: REPOSITORY, Icon: Code },
-  profile: { href: "https://github.com/thisispivi", Icon: FolderGit2 },
-  author: { href: "https://linktree.pivi.dev/", Icon: UserRound },
-};
+const LINKS = [
+  { href: "https://map.pivi.dev/", id: "liveDemo" },
+  { href: REPOSITORY, id: "source" },
+  { href: "https://github.com/thisispivi", id: "githubProfile" },
+  { href: "https://linktree.pivi.dev/", id: "author" },
+] as const;
+
+/*
+ * What the project is made of. The map has no tile source, so nothing from
+ * OpenStreetMap.
+ */
+const CREDITS = [
+  {
+    href: "https://github.com/jdecked/twemoji",
+    id: "creditTwemoji",
+    name: "Twemoji",
+  },
+  {
+    href: "https://www.naturalearthdata.com",
+    id: "creditNaturalEarth",
+    name: "Natural Earth",
+  },
+  {
+    href: "https://maplibre.org",
+    id: "creditMapLibre",
+    name: "MapLibre GL JS",
+  },
+  { href: "https://lucide.dev/license", id: "creditLucide", name: "Lucide" },
+  {
+    href: "https://fonts.google.com/specimen/Google+Sans+Flex",
+    id: "creditGoogleSans",
+    name: "Google Sans Flex",
+  },
+  {
+    href: "https://data.unesco.org/explore/dataset/whc001",
+    id: "creditUnesco",
+    name: "UNESCO DataHub",
+  },
+] as const;
 
 /**
  * Properties accepted by the About component.
  * @property {string} version - The released version, without its leading `v`
- * @property {string} [detail] - What else is known about this build
- * @property {string} madeBy - The translated sentence naming the author
- * @property {{ demo: string; source: string; profile: string; author: string }} linkLabels - Translated link texts
- * @property {string} creditsTitle - The translated heading of the credits
- * @property {{ href: string; name: string; use: string }[]} credits - What the app is made of
- * @property {(name: string) => string} newTabLabel - Says a link opens in a new tab
+ * @property {string} [commit] - The short commit, unknown without `.git`
+ * @property {string} date - The build's ISO instant
  */
 interface AboutProps {
   version: string;
-  detail?: string;
-  madeBy: string;
-  linkLabels: { [kind in AboutLinkKind]: string };
-  creditsTitle: string;
-  credits: readonly { href: string; name: string; use: string }[];
-  newTabLabel: (name: string) => string;
+  commit?: string;
+  date: string;
 }
 
 /**
  * About component
- * Who made TravelMap and what it is made of: the version linking to its release,
- * the author, the project's links and the credits. It credits the project, not
- * the site, so a fork still names the author and links the upstream repository.
+ * Who made TravelMap and what it is made of, the same in both apps: the version
+ * linking to its release, the author, the project's links and the credits. It
+ * credits the project, not the site, so a fork still names the author and links
+ * the upstream repository.
  * @component
- * @param {AboutProps} props - The card props
- * @returns {ReactNode} The about card
+ * @param {AboutProps} props - The build's facts
+ * @param {string} props.version - The released version, without its leading `v`
+ * @param {string} [props.commit] - The short commit, unknown without `.git`
+ * @param {string} props.date - The build's ISO instant
+ * @returns {ReactNode} What the About card holds
  */
-export function About({
-  version,
-  detail,
-  madeBy,
-  linkLabels,
-  creditsTitle,
-  credits,
-  newTabLabel,
-}: AboutProps): ReactNode {
+export function About({ version, commit, date }: AboutProps): ReactNode {
+  const { t, currLanguage } = useLanguage(["common"]);
+  const creditsId = useId();
+
+  /** The attributes every link here shares. */
+  const external = { rel: "noopener noreferrer", target: "_blank" };
+
   return (
     <div className="about">
-      <div className="about__hero">
+      <div className="about__project">
         <img alt="" className="about__logo" src={logo} />
-        <div className="about__identity">
-          <p className="about__name">
-            TravelMap
+        <div>
+          <p className="about__name">TravelMap</p>
+          <p className="about__build">
             <a
-              aria-label={newTabLabel(`v${version}`)}
-              className="about__version"
+              {...external}
+              aria-label={t("about.opensInNewTab", { name: `v${version}` })}
+              className="about__link"
               href={`${REPOSITORY}/releases/tag/v${version}`}
-              rel="noopener noreferrer"
-              target="_blank"
             >
               v{version}
             </a>
+            {[commit, formatDateMedium(date, currLanguage)]
+              .filter(Boolean)
+              .map((fact) => ` · ${fact}`)}
           </p>
-          <p className="about__author">
-            <img alt="" className="about__avatar" src={author} />
-            {madeBy}
-          </p>
-          {detail ? <p className="about__detail">{detail}</p> : null}
         </div>
       </div>
+      <p className="about__author">
+        <img alt="" className="about__avatar" src={author} />
+        {t("about.madeBy", { name: "Andrea Piras (Pivi)" })}
+      </p>
       <ul className="about__links">
-        {(Object.keys(LINKS) as AboutLinkKind[]).map((kind) => {
-          const { href, Icon } = LINKS[kind];
-          return (
-            <li key={kind}>
-              <a
-                aria-label={newTabLabel(linkLabels[kind])}
-                className="about__link"
-                href={href}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <Icon aria-hidden="true" />
-                {linkLabels[kind]}
-              </a>
-            </li>
-          );
-        })}
-      </ul>
-      <h3 className="about__heading">{creditsTitle}</h3>
-      <ul className="about__credits">
-        {credits.map((credit) => (
-          <li key={credit.name}>
+        {LINKS.map(({ href, id }) => (
+          <li key={id}>
             <a
-              aria-label={newTabLabel(`${credit.name}: ${credit.use}`)}
-              className="about__card"
-              href={credit.href}
-              rel="noopener noreferrer"
-              target="_blank"
+              {...external}
+              aria-label={t("about.opensInNewTab", { name: t(`about.${id}`) })}
+              className="about__link"
+              href={href}
             >
-              <span className="about__credit">
-                <strong>{credit.name}</strong>
-                <small>{credit.use}</small>
-              </span>
-              <ArrowUpRight aria-hidden="true" />
+              {t(`about.${id}`)}
             </a>
+          </li>
+        ))}
+      </ul>
+      <p className="about__heading" id={creditsId}>
+        {t("about.credits")}
+      </p>
+      <ul aria-labelledby={creditsId} className="about__credits">
+        {CREDITS.map(({ href, id, name }) => (
+          <li className="about__credit" key={id}>
+            <a
+              {...external}
+              aria-label={t("about.opensInNewTab", { name })}
+              className="about__link"
+              href={href}
+            >
+              {name}
+            </a>
+            <span className="about__use">{t(`about.${id}`)}</span>
           </li>
         ))}
       </ul>

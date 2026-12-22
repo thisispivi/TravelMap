@@ -41,7 +41,7 @@ export function TopTripsTile(): ReactNode {
           display:
             measure === "days"
               ? `${value} ${t("stats.daysUnit", { count: value })}`
-              : t("stats.cityCount", { count: value }),
+              : t("common:cityCount", { count: value }),
           key: trip.id,
           label: (
             <Link

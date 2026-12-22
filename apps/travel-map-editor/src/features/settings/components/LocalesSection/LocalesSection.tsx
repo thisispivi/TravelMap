@@ -54,7 +54,6 @@ export function LocalesSection({
 
   return (
     <section className="editor-panel">
-      <h2 className="editor-panel__legend">{t("configScreen.locales")}</h2>
       {confirmDialog}
       <p className="editor-panel__hint">{t("configScreen.localesHint")}</p>
       {locales.length > 0 ? (

@@ -185,7 +185,6 @@
   "configScreen": {
     "kind": "Impostazioni",
     "title": "Configurazione",
-    "siteMetadata": "Metadati del sito",
     "siteName": "Nome",
     "siteNamePlaceholder": "I miei viaggi",
     "domain": "Dominio",
@@ -209,7 +208,6 @@
     "nationalityHint": "Dà alla copertina del passaporto del sito il colore del tuo. Senza, si usa il paese della città natale.",
     "formerHomes": "Ex residenze",
     "futureCities": "Città future",
-    "mapDefaults": "Impostazioni mappa predefinite",
     "defaultZoom": "Zoom predefinito",
     "hoveredCityZoom": "Zoom al passaggio del mouse",
     "mediaPaths": "Percorsi multimediali",
@@ -218,17 +216,22 @@
     "unescoSites": "Siti UNESCO",
     "unescoSitesHint": "Usato solo per contare quanti siti hai visitato. Lascia vuoto per mostrare zero.",
     "pickCenterOnMap": "Tocca la mappa per impostare il centro predefinito del sito.",
-    "tabs": {
-      "general": "Generali",
-      "unesco": "UNESCO",
-      "backups": "Backup",
-      "about": "Informazioni"
-    },
     "unescoCount": "{{seen}} di {{total}}",
     "unescoCustomCount": "+ {{extra}} personalizzati",
     "unescoSearch": "Cerca siti",
     "unescoCustom": "Sito personalizzato",
-    "unescoAdd": "Aggiungi"
+    "unescoAdd": "Aggiungi",
+    "site": "Dettagli del sito",
+    "map": "Mappa",
+    "hints": {
+      "site": "Nome, indirizzo, descrizione e cartella delle foto",
+      "languages": "Altre lingue per i nomi che scrivi",
+      "cities": "Città natale, ex residenze, città future e nazionalità",
+      "map": "Dove parte la mappa e quanto ingrandisce",
+      "unesco": "Siti del Patrimonio Mondiale che hai visitato",
+      "backups": "Copie dei tuoi contenuti e uno zip di tutto",
+      "about": "Versione, autore e crediti"
+    }
   },
   "library": {
     "chooseYear": "Scegli un anno",
@@ -244,7 +247,6 @@
     "blockingBadge_one": "{{count}} problema",
     "blockingBadge_other": "{{count}} problemi",
     "places": "Paesi e città",
-    "placesCount": "{{countries}} paesi, {{cities}} città",
     "countries": "Paesi",
     "cities": "Città",
     "archive": "Archivio viaggi",
@@ -296,11 +298,12 @@
     "restore": "Ripristina",
     "discard": "Scarta",
     "draftBackupFailed": "Questo browser non può conservare una copia delle modifiche non salvate. Le modifiche vengono comunque salvate su disco.",
-    "summary": "{{places}} posti, {{nights}} notti",
     "more": "Altre azioni",
     "noIssues": "Nessun problema",
     "issueCount_one": "{{count}} problema",
-    "issueCount_other": "{{count}} problemi"
+    "issueCount_other": "{{count}} problemi",
+    "placeCount_one": "{{count}} posto",
+    "placeCount_other": "{{count}} posti"
   },
   "photoImport": {
     "title": "Importa manifest fotografico",
@@ -656,20 +659,5 @@
     "connectionLost": "La connessione con l'editor si è interrotta.",
     "unreadableResponse": "L'editor ha risposto con qualcosa di illeggibile.",
     "requestFailed": "La richiesta non è riuscita (stato {{status}})."
-  },
-  "about": {
-    "source": "Codice sorgente",
-    "githubProfile": "Profilo GitHub",
-    "author": "Autore",
-    "madeBy": "Creato da {{name}}",
-    "creditTwemoji": "Bandiere dei paesi, CC BY 4.0",
-    "creditNaturalEarth": "Confini dei paesi",
-    "creditMapLibre": "Disegno della mappa",
-    "creditLucide": "Icone, licenza ISC",
-    "creditGoogleSans": "Font, SIL Open Font License",
-    "credits": "Riconoscimenti",
-    "opensInNewTab": "{{name}} (si apre in una nuova scheda)",
-    "creditUnesco": "Lista del Patrimonio Mondiale UNESCO, CC BY-SA 4.0",
-    "liveDemo": "Demo online"
   }
 }

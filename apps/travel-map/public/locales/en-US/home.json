@@ -67,7 +67,6 @@
   },
   "places": {
     "title": "Places",
-    "summary": "{{cities}} cities · {{countries}} countries",
     "visited": "Visited",
     "lived": "Lived",
     "future": "Next",
@@ -132,8 +131,9 @@
       },
       "typeHeader": "Type",
       "shareHeader": "Share",
-      "summary": "{{count}} flights: {{types}}",
-      "row": "{{type}} {{count}}, {{share}}%, {{km}} km"
+      "row": "{{type}} {{count}}, {{share}}%, {{km}} km",
+      "summary_one": "{{count}} flight: {{types}}",
+      "summary_other": "{{count}} flights: {{types}}"
     },
     "records": "Records",
     "longestOverland": "Longest overland ride",
@@ -227,10 +227,6 @@
     "world": "Countries of the world",
     "ofCountries": "{{count}} of {{total}} countries",
     "tripsPerYear": "Trips per year",
-    "countryCount_one": "{{count}} country",
-    "countryCount_other": "{{count}} countries",
-    "cityCount_one": "{{count}} city",
-    "cityCount_other": "{{count}} cities",
     "tooltip": {
       "days_one": "{{count}} day",
       "days_other": "{{count}} days",
@@ -303,21 +299,6 @@
       "disable": "Disable kiosk mode",
       "slideshow": "Trip photo slideshow",
       "wake": "Back to the map"
-    },
-    "about": {
-      "title": "About",
-      "source": "Source code",
-      "credits": "Credits",
-      "creditTwemoji": "Country flags, CC BY 4.0",
-      "creditNaturalEarth": "Country borders",
-      "creditMapLibre": "Map rendering",
-      "creditLucide": "Icons, ISC License",
-      "creditGoogleSans": "Font, SIL Open Font License",
-      "opensInNewTab": "{{name}} (opens in a new tab)",
-      "githubProfile": "GitHub profile",
-      "author": "Author",
-      "madeBy": "Made by {{name}}",
-      "liveDemo": "Live demo"
     }
   },
   "passport": {

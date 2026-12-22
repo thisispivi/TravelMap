@@ -145,7 +145,9 @@ export function CityScreen({ file }: CityScreenProps): ReactNode {
             }))
           }
         />
-        <p className="editor-panel__hint">{t("cityScreen.pickOnMap")}</p>
+        <p className="editor-panel__hint editor__map-hint">
+          {t("cityScreen.pickOnMap")}
+        </p>
         <div className="editor-panel__row">
           <NumberField
             label={t("cityScreen.longitude")}

@@ -94,7 +94,6 @@ export function BackupPanel(): ReactNode {
   return (
     <section className="editor-panel backup-panel">
       {confirmDialog}
-      <h2 className="editor-panel__legend">{t("backup.title")}</h2>
       <p className="editor-panel__hint">{t("backup.hint")}</p>
       <div className="backup-panel__actions">
         <Button onClick={handleSnapshot} variant="primary">

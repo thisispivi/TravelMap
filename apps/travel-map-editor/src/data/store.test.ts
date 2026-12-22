@@ -61,6 +61,21 @@ describe("dataset persistence", { timeout: 30_000 }, () => {
     expect(fetchMock.mock.calls[2][0]).toBe("/__data/delete");
   });
 
+  it("sends a second save of a file only once the first is stored", async () => {
+    const store = await import("./store");
+    const bodies: string[] = [];
+    vi.stubGlobal("fetch", (_url: string, { body }: { body: string }) => {
+      bodies.push(body);
+      return Promise.resolve(new Response("{}"));
+    });
+    const first = { locales: ["it-IT"] };
+    await Promise.all([
+      store.saveDocument("site.config.json", first),
+      store.saveDocument("site.config.json", { locales: [] }),
+    ]);
+    expect(JSON.parse(bodies[1] ?? "").base).toEqual(first);
+  });
+
   it("remembers what the server stored, not the draft with its trailing space", async () => {
     const store = await import("./store");
     const fetchMock = vi.fn(() => Promise.resolve(new Response("{}")));

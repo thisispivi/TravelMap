@@ -4,6 +4,7 @@
   &__row {
     display: flex;
     flex-wrap: wrap;
+    align-items: flex-end;
     gap: 0.65rem;
 
     > * {

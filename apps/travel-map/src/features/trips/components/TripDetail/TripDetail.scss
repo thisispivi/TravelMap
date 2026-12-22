@@ -9,7 +9,8 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    height: 13rem;
+    gap: v.$space3;
+    min-height: 13rem;
     padding: v.$space4 v.$space4 2.75rem;
     overflow: hidden;
     border-radius: v.$radiusLg;
@@ -40,6 +41,7 @@
     position: relative;
     z-index: 1;
     display: inline-flex;
+    flex: none;
     align-items: center;
     align-self: flex-start;
     gap: v.$space1;
@@ -80,6 +82,7 @@
 
   &__title {
     font-size: v.$headingXl;
+    overflow-wrap: anywhere;
     text-shadow: 0 0.0625rem 0.75rem
       color-mix(in srgb, var(--c-shade) 25%, transparent);
   }

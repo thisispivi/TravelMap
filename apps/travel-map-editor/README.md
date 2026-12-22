@@ -21,7 +21,7 @@ hands presses on its pins, rides and empty ground back to that screen.
 | `/places/cities/:id`    | One city; pressing the map moves it                    |
 | `/places/countries/:id` | One country and its cities                             |
 | `/companies`            | Transport companies, with their rides on the map       |
-| `/settings`             | Site, locales, map defaults, and backups               |
+| `/settings/:section?`   | The settings list, or one of its pages                 |
 
 `app/routing/EditorRoutes.tsx` maps these routes to screens. The editor uses
 plain URLs (`BrowserRouter`) because it only ever runs on its dev server,

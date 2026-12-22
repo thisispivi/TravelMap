@@ -20,23 +20,27 @@
     @include m.back-link();
   }
 
+  /* The buttons drop below the title when the two do not fit side by side. */
   &__bar {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: v.$space1;
   }
 
   &__identity {
-    flex: 1;
+    flex: 1 1 12rem;
+
+    @include m.compact() {
+      flex-basis: 100%;
+    }
     min-width: 0;
   }
 
   &__title {
-    overflow: hidden;
     font-size: v.$headingLg;
     line-height: 1.2;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
   }
 
   &__summary {
@@ -53,6 +57,7 @@
     flex: none;
     align-items: center;
     gap: v.$space1;
+    min-height: 1.75rem;
     padding: v.$space1 v.$space3;
     border-radius: v.$radiusPill;
     background: var(--issues-tint);
