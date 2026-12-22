@@ -79,3 +79,8 @@ shows over its map; the editor's screens each describe what its map draws.
   including the layer boundaries above.
 - `pnpm check` runs typecheck, lint, formatting, tests, knip, React Doctor and
   the audit across all four projects.
+- Both apps load their Vite configs with the default `bundle` loader, on
+  purpose. `--configLoader native` would need the code the configs reach to be
+  valid for Node's type stripping (no enums or parameter properties, and
+  extensions on relative imports), which is a change across `packages/core`
+  with no gain today. Revisit when Vite makes `native` the default.
