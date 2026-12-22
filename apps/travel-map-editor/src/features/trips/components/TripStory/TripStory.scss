@@ -27,7 +27,7 @@ $nodeSize: 1.75rem;
 
   &__start {
     display: grid;
-    grid-template-columns: #{$nodeSize} 2fr 1fr;
+    grid-template-columns: #{$nodeSize} minmax(0, 1fr) minmax(11rem, 1fr);
     align-items: end;
     gap: v.$space3;
   }
