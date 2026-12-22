@@ -20,7 +20,20 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           cache: pnpm
-          node-version: 24.22.1
+          node-version-file: .nvmrc
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
       - run: pnpm build
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker build --file docker/Dockerfile --tag travel-map .
+      - name: Open the site in the container
+        run: |
+          docker run --detach --name site --publish 8080:8080 travel-map
+          curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-delay 1 http://localhost:8080/ | grep -q '<div id="root">'

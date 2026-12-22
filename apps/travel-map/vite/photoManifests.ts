@@ -10,9 +10,6 @@ import {
   type PublishedImage,
 } from "../../../packages/core/src/schema/index.ts";
 
-/** The import query that asks for a manifest's publish flags instead of its entries. */
-const PHOTO_INDEX_QUERY = "photo-index";
-
 /** The import query that asks for the part of a manifest the public site may ship. */
 const PHOTO_MANIFEST_QUERY = "photo-manifest";
 
@@ -53,18 +50,27 @@ function readManifest(path: string): Image[] {
 }
 
 /**
- * Serves photo manifests to the site in the two shapes it ships. `photo-index`
- * reduces a manifest to one character per entry, `1` where it can be
+ * Reduces a manifest to one character per entry, `1` where it can be
  * published, so the world graph can count every visit's photos without the
- * entry chunk carrying thousands of paths. `photo-manifest` is the lazy chunk
- * an album loads: every publishable entry with only its public fields, and
- * `null` in place of an unfinished one, so nothing of a draft ships while the
- * visits' ranges still count the author's positions.
- * @returns {Plugin} Vite plugin answering `*.json?photo-index` and `*.json?photo-manifest` imports
+ * entry chunk carrying thousands of paths.
+ * @param {string} path - The manifest file
+ * @returns {string} The publish flags, in authored order
  */
-export function photoIndex(): Plugin {
+export function photoFlags(path: string): string {
+  return readManifest(path)
+    .map((image) => (hasSource(image) ? "1" : "0"))
+    .join("");
+}
+
+/**
+ * Serves the lazy chunk an album loads: every publishable entry with only its
+ * public fields, and `null` in place of an unfinished one, so nothing of a
+ * draft ships while the visits' ranges still count the author's positions.
+ * @returns {Plugin} Vite plugin answering `*.json?photo-manifest` imports
+ */
+export function photoManifests(): Plugin {
   return {
-    name: "photo-index",
+    name: "photo-manifests",
     enforce: "pre",
 
     /**
@@ -78,15 +84,6 @@ export function photoIndex(): Plugin {
       const [path = "", query = ""] = id.split("?");
       /* Vite adds its own parameters, such as an HMR timestamp, after ours. */
       const params = new URLSearchParams(query);
-      if (params.has(PHOTO_INDEX_QUERY)) {
-        const flags = readManifest(path)
-          .map((image) => (hasSource(image) ? "1" : "0"))
-          .join("");
-        return {
-          code: `export default ${JSON.stringify(flags)};`,
-          moduleType: "js",
-        };
-      }
       if (params.has(PHOTO_MANIFEST_QUERY)) {
         const entries = readManifest(path).map((image) =>
           hasSource(image) ? publicEntry(image) : null,

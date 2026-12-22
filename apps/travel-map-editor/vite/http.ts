@@ -28,8 +28,9 @@ export class RequestError extends Error {
 }
 
 /**
- * Confirms that a mutating editor request came through the loopback-bound Vite
- * server and, when a browser supplies an Origin, from that same origin.
+ * Confirms that an editor request came through the loopback-bound Vite server
+ * and from the editor itself. Browsers leave `Origin` out of a plain GET, so
+ * `Sec-Fetch-Site` is what tells another website's request apart there.
  * @param {IncomingMessage} request - Incoming editor request
  * @returns {void}
  */
@@ -45,7 +46,11 @@ export function assertLocalRequest(request: IncomingMessage): void {
     throw new RequestError("localOnly", "Local requests only.", 403);
 
   const origin = request.headers.origin;
-  if (origin && origin !== `http://${host}`)
+  const site = request.headers["sec-fetch-site"] ?? "same-origin";
+  if (
+    (origin && origin !== `http://${host}`) ||
+    (site !== "same-origin" && site !== "none")
+  )
     throw new RequestError(
       "crossOrigin",
       "Cross-origin editor requests are not allowed.",

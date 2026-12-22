@@ -17,26 +17,16 @@ allowBuilds:
   "esbuild": false
   "msgpackr-extract": true
 
-# eslint-plugin-react still declares an ESLint peer below 10; it works with 10.
-peerDependencyRules:
-  allowedVersions:
-    "eslint-plugin-react>eslint": "10"
 # semver 6.3.1 lost provenance in a republish; the code is unchanged.
 trustPolicyExclude:
   - semver@6.3.1
 
 overrides:
+  # eslint-plugin-react still declares an ESLint peer below 10; it works with 10.
+  "eslint-plugin-react>eslint:peer": ">=9"
   "terser@>=5.0.0 <5.51.3": ^5.51.3
   # Security floor for ESLint's minimatch (dev tooling). It applies only to the
   # vulnerable range; drop it once no consumer asks for one.
   "minimatch@>=7 <11.0.1": ^11.0.1
   # GHSA-ghv9-86vm-4v8m: ESLint still asks for cross-spawn 7.0.
   "cross-spawn@>=7.0.0 <7.1.0": ^7.1.2
-
-auditConfig:
-  ignoreGhsas:
-    # picomatch ReDoS on repeated extglobs: every release up to 4.0.7 is affected
-    # and no fix exists yet. It is reached only through build and lint tooling
-    # that matches glob patterns this repository writes itself. Drop this entry
-    # once picomatch publishes a patched release.
-    - GHSA-fc5q-39xc-vjpf

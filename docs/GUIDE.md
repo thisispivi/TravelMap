@@ -21,7 +21,7 @@ it is built.
 
 ## 1. First-time setup
 
-You need Node 22.22+ and pnpm 12.21+. Video thumbnails also need ffmpeg.
+You need Node 26+ and pnpm 12.21+. Video thumbnails also need ffmpeg.
 
 ```bash
 pnpm install

@@ -5,14 +5,21 @@ name: Release
 # tag yet, this workflow tags it and publishes the GitHub release. Nothing is
 # committed back to main. Optional secret RELEASE_TOKEN (a fine-grained token
 # with Contents: write) publishes releases as you instead of github-actions.
+#
+# Two things are accepted rather than guarded against:
+# - Merges in quick succession can skip the release of a version in between. The
+#   next release's notes cover it, since they start from the last tag.
+# - Two open pull requests can claim the same version. The second to merge is
+#   then not released, and `pnpm deploy:pages` refuses to publish it unbumped.
 
 on:
   pull_request:
+    # "edited" reruns the version check when only the title changes.
+    types: [opened, synchronize, reopened, edited]
   workflow_run:
     workflows: [CI]
     types: [completed]
     branches: [main]
-  workflow_dispatch:
 
 permissions:
   contents: read
@@ -56,7 +63,7 @@ jobs:
 
   release:
     name: Publish release
-    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -67,7 +74,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          ref: ${{ github.event.workflow_run.head_sha }}
           fetch-depth: 0
           persist-credentials: false
       - name: Tag and publish the version

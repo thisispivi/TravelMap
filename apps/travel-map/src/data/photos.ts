@@ -5,51 +5,7 @@ import {
   ImageSchema,
   PublishedImage,
 } from "@travelmap/core";
-
-/**
- * Turns a manifest's module path into the key trips name it by.
- * @param {string} path - The module path Vite reports
- * @returns {string} The manifest key, relative to `data/photos` and without `.json`
- */
-function manifestKey(path: string): string {
-  return path.replace(/^.*\/data\/photos\//, "").replace(/\.json$/, "");
-}
-
-/**
- * Re-keys a Vite module map by manifest key.
- * @param {Record<string, T>} modules - Modules keyed by path
- * @returns {Record<string, T>} The same modules keyed by manifest key
- */
-function byManifestKey<T>(modules: Record<string, T>): Record<string, T> {
-  return Object.fromEntries(
-    Object.entries(modules).map(([path, value]) => [manifestKey(path), value]),
-  );
-}
-
-/*
- * Each manifest's publish flags, built by the `photo-index` Vite plugin. This is
- * all the first page needs to count photos; it is raw data that `buildWorld`
- * validates.
- */
-export const photoIndex: Record<string, unknown> = byManifestKey(
-  import.meta.glob("../../../../data/photos/**/*.json", {
-    eager: true,
-    import: "default",
-    query: "?photo-index",
-  }),
-);
-
-/*
- * Every manifest is its own chunk, fetched only by the album that shows it. The
- * `photo-manifest` plugin query ships only published entries' public fields and
- * leaves `null` where an unfinished one stands.
- */
-const manifests = byManifestKey(
-  import.meta.glob<unknown>("../../../../data/photos/**/*.json", {
-    import: "default",
-    query: "?photo-manifest",
-  }),
-);
+import { manifests } from "virtual:dataset";
 
 /** The shape of a shipped manifest: an entry, or `null` for an unfinished one. */
 const ShippedManifestSchema = ImageSchema.nullable().array();

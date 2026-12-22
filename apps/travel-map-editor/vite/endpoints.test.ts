@@ -175,6 +175,20 @@ describe("local editor endpoints", () => {
     await rm(outside, { recursive: true, force: true });
   });
 
+  it("refuses a read another website triggers, which carries no Origin", async () => {
+    const statuses = await Promise.all(
+      ["cross-site", "same-site", "same-origin", "none"].map(
+        async (site) =>
+          (
+            await fetch(`${origin}/__export`, {
+              headers: { "Sec-Fetch-Site": site },
+            })
+          ).status,
+      ),
+    );
+    expect(statuses).toEqual([403, 403, 200, 200]);
+  });
+
   it("rejects cross-origin requests and returns responses for unsupported methods", async () => {
     const response = await fetch(`${origin}/__data/write`, {
       method: "POST",
