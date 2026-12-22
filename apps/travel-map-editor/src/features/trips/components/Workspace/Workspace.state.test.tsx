@@ -19,6 +19,7 @@ vi.mock("@/data/store", () => {
   };
   return {
     getDataset: () => dataset,
+    hasDocument: () => true,
     saveDocument: () => Promise.resolve(),
     subscribeToDataset: () => () => undefined,
   };

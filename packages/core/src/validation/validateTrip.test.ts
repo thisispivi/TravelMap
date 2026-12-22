@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { PhotoRange, TripJson } from "../schema";
+import { type PhotoRange, type TripJson, TripJsonSchema } from "../schema";
 import { validateTrip } from "./validateTrip";
 
 const context = {
@@ -65,5 +65,21 @@ describe("validateTrip photo ranges", () => {
     expect(codesOf(tripWith({ from: 539, to: 2000 }))).not.toContain(
       "stay.rangePastGallery",
     );
+  });
+});
+
+describe("the fix for a ride that goes nowhere", () => {
+  it("removes the whole journey when that was its only ride", () => {
+    const trip: TripJson = {
+      ...tripWith({}),
+      steps: [{ legs: [{ mode: "car", toId: "cagliari" }], type: "move" }],
+    };
+    const issue = validateTrip(trip, context, "trips/australia.json").find(
+      ({ code }) => code === "leg.identicalEndpoints",
+    );
+    const fixed = issue?.fix?.apply(trip);
+
+    expect(fixed?.steps).toEqual([]);
+    expect(TripJsonSchema.safeParse(fixed).success).toBe(true);
   });
 });

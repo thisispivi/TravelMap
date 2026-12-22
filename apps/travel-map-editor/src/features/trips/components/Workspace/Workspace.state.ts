@@ -14,7 +14,7 @@ import { DataFile, saveDocument } from "@/data/store";
 import { useToast } from "@/shared/components/Toast/Toast";
 import { useAutosave } from "@/shared/hooks/useAutosave";
 import { useDataset } from "@/shared/hooks/useDataset";
-import { isSameJson } from "@/shared/lib/jsonEquality";
+import { isSameJson, isUnsaved } from "@/shared/lib/jsonEquality";
 
 import { commit, createHistory, redo, undo } from "../../lib/history";
 
@@ -136,15 +136,16 @@ export function useTripWorkspace(
   );
 
   const trip = history.present;
-  const isDirty = !isSameJson(trip, file.value);
+  const isDirty = isUnsaved(file.path, trip, file.value);
   const selection = decodeSelection(searchParams.get("sel"));
 
-  useAutosave(
-    trip,
-    async (value: TripJson) => saveDocument(file.path, value),
+  useAutosave({
     isDirty,
-    { onSaved },
-  );
+    onSaved,
+    path: file.path,
+    save: () => saveDocument(file.path, trip),
+    value: trip,
+  });
 
   const cities = new Map(dataset.cities.map(({ value }) => [value.id, value]));
   const issues = validateTrip(

@@ -20,6 +20,7 @@ import {
   parseManifest,
   PhotoVisit,
 } from "../../lib/photoManifest";
+import { youtubeId } from "../../lib/youtubeId";
 
 /** Which stage of the photo import the author is reviewing. */
 type Stage = "input" | "review" | "done";
@@ -64,10 +65,10 @@ export function PhotoImportDialog({
       (problem) =>
         problem.code !== "missingOriginal" ||
         problem.index === undefined ||
-        !images[problem.index]?.original?.trim(),
+        !youtubeId(images[problem.index]?.original),
     ) ?? [];
   const hasMissingVideoId = missingVideoIndexes.some(
-    (index) => !images[index]?.original?.trim(),
+    (index) => !youtubeId(images[index]?.original),
   );
 
   /**
@@ -100,7 +101,7 @@ export function PhotoImportDialog({
   /**
    * Adds the YouTube identifier required by an uploader video entry.
    * @param {number} index - Manifest entry position
-   * @param {string} original - YouTube video identifier
+   * @param {string} original - YouTube id or address, as typed
    * @returns {void}
    */
   function setYoutubeId(index: number, original: string): void {
@@ -113,13 +114,15 @@ export function PhotoImportDialog({
 
   /**
    * Narrows reviewed entries to the complete public manifest shape.
-   * @returns {Image[]} Complete entries, or an empty list while an id is missing
+   * @returns {Image[]} The complete entries, fewer than reviewed while an id is missing
    */
   function completedImages(): Image[] {
-    if (images.some((image) => !image.original?.trim())) return [];
-    return images.flatMap((image) =>
-      image.original ? [{ ...image, original: image.original.trim() }] : [],
-    );
+    return images.flatMap((image) => {
+      const original = image.youtube
+        ? youtubeId(image.original)
+        : image.original?.trim();
+      return original ? [{ ...image, original }] : [];
+    });
   }
 
   /**

@@ -160,3 +160,25 @@ describe("parseXmlPlaces", () => {
     ).toEqual([{ code: "invalidXml" }]);
   });
 });
+
+describe("parseCsv", () => {
+  it("reads day-first dates and quoted cells", () => {
+    const { problems, rows } = parseCsv(
+      'name,start,end\n"Washington, D.C.",12/05/2024,14/05/2024\n"The ""Hague""",2024-05-14T10:00,',
+    );
+    expect(problems).toEqual([]);
+    expect(rows).toMatchObject([
+      { eDate: "2024-05-14", name: "Washington, D.C.", sDate: "2024-05-12" },
+      { name: 'The "Hague"', sDate: "2024-05-14" },
+    ]);
+  });
+
+  it("reports a date it cannot read and keeps the place", () => {
+    const { problems, rows } = parseCsv("name,start\nRome,12/25/2024\nOslo,");
+    expect(problems).toEqual([{ code: "csvUnreadableDate", position: 2 }]);
+    expect(rows.map(({ name, sDate }) => [name, sDate])).toEqual([
+      ["Rome", undefined],
+      ["Oslo", undefined],
+    ]);
+  });
+});

@@ -171,9 +171,7 @@ export function planImport(
       if (!pending.has(cityId)) {
         writes.push(...plan.writes);
         pending.add(cityId);
-        for (const write of plan.writes)
-          if (write.path.split("/").length === 3)
-            coordinates.set(cityId, matched.chosen.coordinates);
+        coordinates.set(cityId, matched.chosen.coordinates);
         created += 1;
       } else reused += 1;
     } else if (cityId) reused += 1;

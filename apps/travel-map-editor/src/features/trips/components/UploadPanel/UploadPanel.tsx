@@ -5,15 +5,23 @@ import { Dialog } from "@travelmap/ui/components/Dialog/Dialog";
 import { useLanguage } from "@travelmap/ui/hooks/useLanguage";
 import { classNames } from "@travelmap/ui/lib/classNames";
 import { CloudUpload, HardDrive, Upload, X } from "lucide-react";
-import { ChangeEvent, DragEvent, ReactNode, useEffect, useState } from "react";
+import {
+  ChangeEvent,
+  DragEvent,
+  ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
 import { snapshotBeforeChange } from "@/data/snapshots";
-import { applyWrites, DatasetSnapshot } from "@/data/store";
+import { applyWrites, DatasetSnapshot, getDataset } from "@/data/store";
 import { errorText } from "@/shared/lib/editorError";
 
 import {
   manifestKeyFor,
   manifestPathForVisit,
+  photoFolderFor,
   PhotoVisit,
 } from "../../lib/photoManifest";
 import {
@@ -75,9 +83,8 @@ export function UploadPanel({
       .catch(() => setMessage(t("upload.configFailed")));
   }, [t]);
 
-  const countryId =
-    dataset.cities.find(({ value }) => value.id === visit.cityId)?.value
-      .countryId ?? "";
+  /* Batches run one after another, so none works from a gallery another is changing. */
+  const batchesRef = useRef(Promise.resolve());
   const path = manifestPathForVisit(dataset, visit);
   const isBusy = items.some(({ status }) =>
     ["waiting", "uploading", "processing"].includes(status),
@@ -116,7 +123,7 @@ export function UploadPanel({
         try {
           const image = await uploadFile(
             item.file,
-            { city: visit.cityId, country: countryId, target },
+            { ...photoFolderFor(dataset, visit.cityId), target },
             (progress) =>
               patch(id, {
                 progress,
@@ -140,9 +147,10 @@ export function UploadPanel({
     if (finished.length === 0) return;
 
     try {
-      const existing =
-        dataset.photos.find((file) => file.path === path)?.value ?? [];
       await snapshotBeforeChange("before photo upload");
+      /* Read now: an earlier batch may have written since this panel rendered. */
+      const existing =
+        getDataset().photos.find((file) => file.path === path)?.value ?? [];
       await applyWrites([
         {
           path,
@@ -160,6 +168,15 @@ export function UploadPanel({
     } catch (error) {
       setMessage(errorText(error, t, "upload.saveFailed"));
     }
+  }
+
+  /**
+   * Runs a set of rows once every earlier set has reached the gallery.
+   * @param {UploadItem[]} batch - Rows to upload
+   * @returns {void}
+   */
+  function enqueue(batch: UploadItem[]): void {
+    batchesRef.current = batchesRef.current.then(() => runQueue(batch));
   }
 
   /**
@@ -181,7 +198,7 @@ export function UploadPanel({
       ...current.filter((item) => !added.some(({ id }) => id === item.id)),
       ...added,
     ]);
-    void runQueue(added);
+    enqueue(added);
   }
 
   /**
@@ -320,7 +337,7 @@ export function UploadPanel({
                       })}
               </span>
               {item.status === "failed" ? (
-                <Button disabled={isBusy} onClick={() => void runQueue([item])}>
+                <Button disabled={isBusy} onClick={() => enqueue([item])}>
                   {t("upload.retry")}
                 </Button>
               ) : null}

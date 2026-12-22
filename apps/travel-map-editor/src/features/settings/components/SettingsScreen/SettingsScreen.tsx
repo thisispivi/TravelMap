@@ -7,7 +7,7 @@ import { ReactNode, useState } from "react";
 import { DataFile, saveDocument } from "@/data/store";
 import { DocumentScreen } from "@/shared/components/DocumentScreen/DocumentScreen";
 import { useMapScene } from "@/shared/context/MapScene.context";
-import { isSameJson } from "@/shared/lib/jsonEquality";
+import { isUnsaved } from "@/shared/lib/jsonEquality";
 
 import { AboutTab } from "../AboutTab/AboutTab";
 import { BackupPanel } from "../BackupPanel/BackupPanel";
@@ -36,7 +36,7 @@ export function SettingsScreen({ file }: SettingsScreenProps): ReactNode {
    * the route keys this screen by file, so opening another file starts fresh.
    */
   const [value, setValue] = useState(() => file.value);
-  const isDirty = !isSameJson(value, file.value);
+  const isDirty = isUnsaved(file.path, value, file.value);
   const map = resolveMapSettings(value.map);
   const [tab, setTab] = useState<(typeof TABS)[number]>("general");
 
