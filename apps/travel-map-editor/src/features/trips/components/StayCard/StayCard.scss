@@ -65,12 +65,43 @@
 
   &__fields {
     display: grid;
-    grid-template-columns: 2fr 1.5fr 1fr;
+    grid-template-columns: minmax(10rem, 1.4fr) 1fr 1.2fr;
+    align-items: start;
     gap: 0.75rem;
+
+    > :first-child,
+    > .editor-field--checkbox {
+      grid-column: 1 / -1;
+    }
+
+    > .editor-field--checkbox {
+      flex-direction: row-reverse;
+      justify-content: flex-end;
+      align-items: center;
+      gap: v.$space2;
+
+      .editor-field__label {
+        text-transform: none;
+        letter-spacing: normal;
+        font-size: v.$bodySm;
+      }
+    }
 
     @media (max-width: 40rem) {
       grid-template-columns: 1fr;
     }
+  }
+
+  &__left-on {
+    display: flex;
+    min-height: 2.5rem;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  &__subheading {
+    margin: v.$space2 0 0;
+    font-size: v.$headingMd;
   }
 
   /* A day trip is a tinted box, as the day boxes are on the public page. */

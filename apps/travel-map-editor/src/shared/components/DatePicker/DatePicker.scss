@@ -17,6 +17,11 @@
     padding-right: 2rem;
     text-align: left;
     cursor: pointer;
+
+    /* Only a time may drop below the date; the date itself stays beside its icon. */
+    &:not(:has(.date-picker__time-badge)) {
+      flex-wrap: nowrap;
+    }
   }
 
   &__icon {

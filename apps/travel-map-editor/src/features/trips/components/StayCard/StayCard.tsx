@@ -217,7 +217,6 @@ export function StayCard({
           withTime={false}
         />
         <NumberField
-          hint={t("story.leftOn", { date: stay.checkOut })}
           label={t("story.howManyNights")}
           min={0}
           onChange={(next) =>
@@ -225,6 +224,12 @@ export function StayCard({
           }
           value={nights}
         />
+        <div className="editor-field">
+          <span className="editor-field__label">{t("story.leftOn")}</span>
+          <output className="stay-card__left-on">
+            {formatStoryDays(stay.checkOut, stay.checkOut, lang)}
+          </output>
+        </div>
         {/* Only the wonders standing in the stay's own country are offered. */}
         {WONDERS.filter(
           ({ countryId }) => countryId === cityJson?.countryId,
@@ -255,6 +260,9 @@ export function StayCard({
         }}
       />
 
+      {outings.length > 0 ? (
+        <h4 className="stay-card__subheading">{t("story.dayTrips")}</h4>
+      ) : null}
       {outings.map((outing, outingIndex) => (
         <div
           className="stay-card__outing"

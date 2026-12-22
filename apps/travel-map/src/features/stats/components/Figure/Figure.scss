@@ -3,8 +3,7 @@
 
 .stats-tile {
   &--figure {
-    justify-content: space-between;
-    gap: v.$space3;
+    gap: v.$space2;
   }
 
   /* A habit in a short tile: label on the left, value on the right. */
@@ -67,7 +66,7 @@
 
   &__value {
     color: v.$ink;
-    font-size: v.$headingXl;
+    font-size: v.$headingLg;
     font-weight: 750;
     letter-spacing: -0.02em;
     line-height: 1.1;
