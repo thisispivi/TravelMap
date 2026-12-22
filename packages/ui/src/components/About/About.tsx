@@ -4,20 +4,25 @@ import {
   ArrowUpRight,
   Code,
   FolderGit2,
+  Globe,
   LucideIcon,
   UserRound,
 } from "lucide-react";
 import { ReactNode } from "react";
 
 import author from "../../assets/author.png";
+import logo from "../../assets/logo.png";
 
 /** Where a link of the About card leads; each has its own icon. */
-type AboutLinkKind = "source" | "profile" | "author";
+type AboutLinkKind = "demo" | "source" | "profile" | "author";
+
+const REPOSITORY = "https://github.com/thisispivi/TravelMap";
 
 const LINKS: { [kind in AboutLinkKind]: { href: string; Icon: LucideIcon } } = {
-  author: { href: "https://linktree.pivi.dev/", Icon: UserRound },
+  demo: { href: "https://map.pivi.dev/", Icon: Globe },
+  source: { href: REPOSITORY, Icon: Code },
   profile: { href: "https://github.com/thisispivi", Icon: FolderGit2 },
-  source: { href: "https://github.com/thisispivi/TravelMap", Icon: Code },
+  author: { href: "https://linktree.pivi.dev/", Icon: UserRound },
 };
 
 /**
@@ -25,7 +30,7 @@ const LINKS: { [kind in AboutLinkKind]: { href: string; Icon: LucideIcon } } = {
  * @property {string} version - The released version, without its leading `v`
  * @property {string} [detail] - What else is known about this build
  * @property {string} madeBy - The translated sentence naming the author
- * @property {{ source: string; profile: string; author: string }} linkLabels - Translated link texts
+ * @property {{ demo: string; source: string; profile: string; author: string }} linkLabels - Translated link texts
  * @property {string} creditsTitle - The translated heading of the credits
  * @property {{ href: string; name: string; use: string }[]} credits - What the app is made of
  * @property {(name: string) => string} newTabLabel - Says a link opens in a new tab
@@ -61,32 +66,35 @@ export function About({
   return (
     <div className="about">
       <div className="about__hero">
-        <p className="about__name">
-          TravelMap
-          <a
-            aria-label={newTabLabel(`v${version}`)}
-            className="about__version"
-            href={`${LINKS.source.href}/releases/tag/v${version}`}
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            v{version}
-          </a>
-        </p>
-        {detail ? <p className="about__detail">{detail}</p> : null}
-        <p className="about__author">
-          <img alt="" className="about__avatar" src={author} />
-          {madeBy}
-        </p>
+        <img alt="" className="about__logo" src={logo} />
+        <div className="about__identity">
+          <p className="about__name">
+            TravelMap
+            <a
+              aria-label={newTabLabel(`v${version}`)}
+              className="about__version"
+              href={`${REPOSITORY}/releases/tag/v${version}`}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              v{version}
+            </a>
+          </p>
+          <p className="about__author">
+            <img alt="" className="about__avatar" src={author} />
+            {madeBy}
+          </p>
+          {detail ? <p className="about__detail">{detail}</p> : null}
+        </div>
       </div>
-      <ul className="about__list">
+      <ul className="about__links">
         {(Object.keys(LINKS) as AboutLinkKind[]).map((kind) => {
           const { href, Icon } = LINKS[kind];
           return (
             <li key={kind}>
               <a
                 aria-label={newTabLabel(linkLabels[kind])}
-                className="about__row"
+                className="about__link"
                 href={href}
                 rel="noopener noreferrer"
                 target="_blank"
@@ -99,12 +107,12 @@ export function About({
         })}
       </ul>
       <h3 className="about__heading">{creditsTitle}</h3>
-      <ul className="about__list">
+      <ul className="about__credits">
         {credits.map((credit) => (
           <li key={credit.name}>
             <a
               aria-label={newTabLabel(`${credit.name}: ${credit.use}`)}
-              className="about__row"
+              className="about__card"
               href={credit.href}
               rel="noopener noreferrer"
               target="_blank"

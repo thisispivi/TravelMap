@@ -316,7 +316,8 @@
       "opensInNewTab": "{{name}} (si apre in una nuova scheda)",
       "githubProfile": "Profilo GitHub",
       "author": "Autore",
-      "madeBy": "Creato da {{name}}"
+      "madeBy": "Creato da {{name}}",
+      "liveDemo": "Demo online"
     }
   },
   "passport": {

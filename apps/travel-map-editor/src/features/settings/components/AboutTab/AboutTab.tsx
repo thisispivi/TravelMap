@@ -51,6 +51,7 @@ export function AboutTab(): ReactNode {
         creditsTitle={t("about.credits")}
         detail={import.meta.env.VITE_BUILD_COMMIT}
         linkLabels={{
+          demo: t("about.liveDemo"),
           author: t("about.author"),
           profile: t("about.githubProfile"),
           source: t("about.source"),

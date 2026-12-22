@@ -664,6 +664,7 @@
     "creditGoogleSans": "Font, SIL Open Font License",
     "credits": "Riconoscimenti",
     "opensInNewTab": "{{name}} (si apre in una nuova scheda)",
-    "creditUnesco": "Lista del Patrimonio Mondiale UNESCO, CC BY-SA 4.0"
+    "creditUnesco": "Lista del Patrimonio Mondiale UNESCO, CC BY-SA 4.0",
+    "liveDemo": "Demo online"
   }
 }
