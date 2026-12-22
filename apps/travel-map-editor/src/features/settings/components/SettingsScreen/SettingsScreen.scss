@@ -16,7 +16,7 @@
     font-weight: 650;
     cursor: pointer;
 
-    &[aria-selected="true"] {
+    &[aria-pressed="true"] {
       background: v.$accentSoft;
       color: v.$accentInk;
     }
