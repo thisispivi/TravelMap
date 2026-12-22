@@ -10,13 +10,9 @@
   },
   "nav": {
     "brandHint": "Travel Map",
-    "breadcrumb": "Breadcrumb",
-    "home": "Home",
     "companies": "Companies",
     "settings": "Settings",
-    "configuration": "Configuration",
-    "english": "English",
-    "italian": "Italian"
+    "configuration": "Configuration"
   },
   "editorForm": {
     "deleteError": "Could not delete the file.",
@@ -31,32 +27,15 @@
   "trip": {
     "titles": "Titles",
     "canonicalHint": "Shown on trip cards and the trip page.",
-    "start": "Start",
     "end": "End",
-    "origin": "Origin",
-    "returnTo": "Return to",
     "coverImage": "Cover image",
     "coverImageHint": "Relative to the CDN base URL.",
     "noSteps": "No steps yet. Add a stop for each place you stayed, and a transport step for each leg between them.",
-    "stay": "Stay",
-    "layover": "Layover",
-    "dayTrip": "Day trip",
-    "titleRequired": "A title is required.",
-    "moveEarlier": "Move step {{index}} earlier",
-    "moveLater": "Move step {{index}} later",
-    "removeStep": "Remove step {{index}}"
+    "titleRequired": "A title is required."
   },
   "stepFields": {
     "city": "City",
-    "arrival": "Arrival",
-    "departure": "Departure",
-    "photoManifest": "Photo manifest",
     "noPhotos": "No photos",
-    "layover": "Layover",
-    "roundTrip": "Returns to departure (day trip)",
-    "mode": "Mode",
-    "from": "From",
-    "to": "To",
     "distanceKm": "Distance km",
     "durationMinutes": "Duration minutes",
     "viaCities": "Via cities",
@@ -117,10 +96,6 @@
     "typeAtLeastTwo": "Type at least two letters",
     "searching": "Searching…",
     "noMatchingCity": "No matching city"
-  },
-  "colorField": {
-    "hexValue": "{{label}} hex value",
-    "useSwatch": "Use {{hex}}"
   },
   "localizedNames": {
     "canonical": "Canonical",
@@ -183,7 +158,6 @@
     "originRequired": "Pick where the trip started."
   },
   "configScreen": {
-    "kind": "Settings",
     "title": "Configuration",
     "siteName": "Name",
     "siteNamePlaceholder": "My travels",
@@ -246,29 +220,18 @@
     "warningBadge_other": "{{count}} warnings",
     "blockingBadge_one": "{{count}} problem",
     "blockingBadge_other": "{{count}} problems",
-    "places": "Countries and cities",
-    "countries": "Countries",
-    "cities": "Cities",
-    "archive": "Trip archive",
-    "allTrips": "All trips",
     "tripCount_one": "{{count}} trip across your map",
     "tripCount_other": "{{count}} trips across your map",
     "drafts": "Drafts",
     "noDates": "Dates not set",
-    "explore": "Place library",
-    "operators": "Transport library",
     "companyCount_one": "{{count}} company available",
     "companyCount_other": "{{count}} companies available",
-    "previousPage": "Previous page",
-    "nextPage": "Next page",
-    "page": "Page {{current}} of {{total}}",
     "searchTrips": "Search trips",
-    "searchCountries": "Search countries",
     "searchCities": "Search cities",
-    "noMatches": "Nothing matches that search."
+    "noMatches": "Nothing matches that search.",
+    "noPlaces": "No places yet. Add one here, or let a trip add them for you."
   },
   "companyEditor": {
-    "title": "Transport companies",
     "hint": "Manage the airlines and the ferry, bus and taxi companies available on rides.",
     "addCompanyId": "New company id",
     "readyToAdd": "Ready to add.",
@@ -284,9 +247,7 @@
     },
     "logo": "Logo",
     "removeCompany": "Remove {{id}}",
-    "remove": "Remove",
     "empty": "No transport companies yet.",
-    "manage": "Manage companies",
     "rideCount_one": "{{count}} ride",
     "rideCount_other": "{{count}} rides"
   },
@@ -331,9 +292,7 @@
     }
   },
   "map": {
-    "fitToTrip": "Fit to trip",
     "useThisView": "Use this view",
-    "selectStop": "Select stop {{position}}, {{city}}",
     "travelTo": "Travel to {{city}}"
   },
   "save": {
@@ -393,7 +352,6 @@
     "noMatches": "Nothing matches.",
     "openLibrary": "Go to trips",
     "openSettings": "Go to settings",
-    "sortByDate": "Sort itinerary by date",
     "trip": "Trip",
     "city": "City"
   },
@@ -594,8 +552,7 @@
     },
     "restore": {
       "title": "Restore {{name}}?",
-      "message": "Every file in data/ is replaced with this snapshot. Changes made since then are lost unless you take a snapshot first.",
-      "action": "Restore"
+      "message": "Every file in data/ is replaced with this snapshot. Changes made since then are lost unless you take a snapshot first."
     },
     "removeStay": {
       "title": "Remove the stay in {{city}}?",

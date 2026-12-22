@@ -114,3 +114,11 @@ img {
   justify-content: center;
   background-color: v.$ground;
 }
+
+/*
+ * A page heading takes focus only so a screen reader announces the new screen;
+ * it does nothing when pressed, so it is not drawn as a control.
+ */
+h1[tabindex="-1"]:focus-visible {
+  outline: none;
+}

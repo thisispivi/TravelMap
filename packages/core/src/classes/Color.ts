@@ -34,14 +34,6 @@ export class Color {
   }
 
   /**
-   * Serializes the color as a CSS HSL value.
-   * @returns {string} The CSS HSL color
-   */
-  toHSL(): string {
-    return `hsl(${this.h}, ${this.s}%, ${this.l}%)`;
-  }
-
-  /**
    * Serializes the color as a CSS HSLA value.
    * @param {number} alpha - The alpha channel from zero to one
    * @returns {string} The CSS HSLA color

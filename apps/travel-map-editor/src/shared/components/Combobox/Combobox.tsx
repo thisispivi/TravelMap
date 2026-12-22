@@ -267,7 +267,11 @@ export function Combobox({
      */
     itemToKey: (option) => option?.value,
     itemToString: (option) => option?.label ?? "",
-    onInputValueChange: ({ inputValue }) => setTerm(inputValue ?? ""),
+    onInputValueChange: ({ inputValue, type }) => {
+      /* Typing is read from the field itself: this runs after a render, and would overwrite letters typed since. */
+      if (type !== useCombobox.stateChangeTypes.InputChange)
+        setTerm(inputValue ?? "");
+    },
     onIsOpenChange: ({ isOpen: nextIsOpen }) => {
       if (!nextIsOpen) setTerm("");
     },
@@ -297,6 +301,7 @@ export function Combobox({
             placeholder: isOpen
               ? t("combobox.typeToSearch")
               : (selected?.label ?? placeholder ?? t("combobox.select")),
+            onChange: (event) => setTerm(event.currentTarget.value),
           })}
           value={isOpen ? term : (selected?.label ?? "")}
         />
@@ -401,7 +406,11 @@ export function MultiCombobox({
      */
     itemToKey: (option) => option?.value,
     itemToString: (option) => option?.label ?? "",
-    onInputValueChange: ({ inputValue }) => setTerm(inputValue ?? ""),
+    onInputValueChange: ({ inputValue, type }) => {
+      /* Typing is read from the field itself: this runs after a render, and would overwrite letters typed since. */
+      if (type !== useCombobox.stateChangeTypes.InputChange)
+        setTerm(inputValue ?? "");
+    },
     onSelectedItemChange: ({ selectedItem }) => {
       if (!selectedItem) return;
       onChange([...value, selectedItem.value]);
@@ -457,12 +466,13 @@ export function MultiCombobox({
       <div className="combobox__control" ref={controlRef}>
         <input
           className="editor-field__control combobox__input"
-          {...getInputProps(
-            getDropdownProps({
+          {...getInputProps({
+            ...getDropdownProps({
               placeholder: t("combobox.typeToSearch"),
               preventKeyAction: isOpen,
             }),
-          )}
+            onChange: (event) => setTerm(event.currentTarget.value),
+          })}
         />
       </div>
       <ComboboxMenu

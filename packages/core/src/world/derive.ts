@@ -211,12 +211,10 @@ export function resolveLegDistance(
     leg.flight?.distanceInKm ?? leg.ferry?.distanceInKm ?? leg.distanceInKm;
   if (authored !== undefined) return { estimated: false, value: authored };
 
-  const straight = path
-    .slice(1)
-    .reduce(
-      (sum, point, index) => sum + getCoordinatesDistance(path[index], point),
-      0,
-    );
+  const straight = path.reduce((sum, point, index) => {
+    const next = path[index + 1];
+    return next ? sum + getCoordinatesDistance(point, next) : sum;
+  }, 0);
   const factor =
     leg.mode === "plane" || leg.mode === "ferry" ? 1 : SURFACE_DETOUR_FACTOR;
   return { estimated: true, value: Math.round(straight * factor) };

@@ -48,10 +48,9 @@
     height: 2.25rem;
     padding: 0 v.$space3 0 v.$space2;
     border-radius: v.$radiusPill;
-    background: color-mix(in srgb, var(--c-on-media) 20%, transparent);
-    -webkit-backdrop-filter: blur(0.75rem);
-    backdrop-filter: blur(0.75rem);
-    color: var(--c-on-media);
+    @include m.over-media(
+      color-mix(in srgb, var(--c-on-media) 20%, transparent)
+    );
     font-size: v.$bodySm;
     font-weight: 650;
 

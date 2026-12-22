@@ -1,7 +1,7 @@
 {
   "name": "travel-map",
   "private": true,
-  "version": "1.7.6",
+  "version": "1.7.7",
   "type": "module",
   "homepage": "https://map.pivi.dev",
   "packageManager": "pnpm@12.30.1",

@@ -15,6 +15,8 @@ are in the file, not a precedent.
 - Comments say why, never what. Only exported declarations need a JSDoc block,
   and it says what the signature cannot: what a boundary rejects, what a
   failure leaves behind. No `//` comments (lint).
+- An array index may miss: `packages/core` compiles with
+  `noUncheckedIndexedAccess`. The apps do not yet; write new code as if they did.
 - One home per fact. A vocabulary the dataset owns (transport modes, operators)
   is derived from its schema, never retyped.
 
@@ -59,6 +61,15 @@ data/                    the author's dataset (git-ignored in a fork)
 - Validation is not authorization: editor write endpoints also check the
   request is loopback with a same-origin `Origin`, and that the path stays
   inside `data/` or `media/`.
+- Identify cities by `id`; `name` is for display only.
+- Every import format goes through the same date and place parsing.
+
+## Saving in the editor
+
+- After a save, the baseline is the value the server stored, never the draft.
+- After an `await`, read the dataset again before writing.
+- A delayed save finishes when its screen closes.
+- A validation fix uses the same functions as the editor's own actions.
 
 ## What the public site may ship
 
@@ -94,9 +105,11 @@ The build decides what is public; hiding something in the UI does not.
   `.block--modifier`; a modifier never replaces its base class; no generic
   `.active` or `.container`.
 - `rem`, not `px`. Colours and shadows come from the tokens in
-  `packages/ui/styles`; one rule serves both themes, so no `--dark` modifiers.
+  `packages/ui/src/styles`; one rule serves both themes, so no `--dark`
+  modifiers.
 - Panels use `m.panel()`, content cards `m.pass-card()`, floating controls
-  `m.glass()`. Never hand-roll a `backdrop-filter`.
+  `m.glass()`, controls on a photo `m.over-media()`. Never hand-roll a
+  `backdrop-filter`.
 - Reduced motion is handled once in `_global.scss` and by `MotionConfig`; add a
   local carve-out only for JS-driven animation.
 

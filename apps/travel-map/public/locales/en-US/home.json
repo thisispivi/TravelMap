@@ -26,8 +26,6 @@
     "title": "Trips",
     "empty": "No trips yet.",
     "notFound": "This trip doesn't exist.",
-    "yearCount_one": "{{count}} trip",
-    "yearCount_other": "{{count}} trips",
     "chooseYear": "Choose a year",
     "orEarlier": "{{year}} and earlier"
   },

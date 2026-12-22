@@ -125,10 +125,7 @@
     height: 1.75rem;
     padding: 0 v.$space2;
     border-radius: v.$radiusPill;
-    background: color-mix(in srgb, var(--c-scrim) 45%, transparent);
-    -webkit-backdrop-filter: blur(0.5rem);
-    backdrop-filter: blur(0.5rem);
-    color: var(--c-on-media);
+    @include m.over-media(color-mix(in srgb, var(--c-scrim) 45%, transparent));
     font-size: v.$caption;
     font-weight: 700;
 

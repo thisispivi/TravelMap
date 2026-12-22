@@ -10,13 +10,9 @@
   },
   "nav": {
     "brandHint": "Travel Map",
-    "breadcrumb": "Percorso",
-    "home": "Home",
     "companies": "Compagnie",
     "settings": "Opzioni",
-    "configuration": "Configurazione",
-    "english": "Inglese",
-    "italian": "Italiano"
+    "configuration": "Configurazione"
   },
   "editorForm": {
     "deleteError": "Non è stato possibile eliminare il file.",
@@ -31,32 +27,15 @@
   "trip": {
     "titles": "Titoli",
     "canonicalHint": "Mostrato sulle card dei viaggi e sulla pagina del viaggio.",
-    "start": "Inizio",
     "end": "Fine",
-    "origin": "Partenza",
-    "returnTo": "Ritorno a",
     "coverImage": "Immagine di copertina",
     "coverImageHint": "Relativo all'URL base del CDN.",
     "noSteps": "Ancora nessuna tappa. Aggiungi una sosta per ogni luogo in cui sei stato e un trasporto per ogni tratta tra di essi.",
-    "stay": "Soggiorno",
-    "layover": "Scalo",
-    "dayTrip": "Gita in giornata",
-    "titleRequired": "Il titolo è obbligatorio.",
-    "moveEarlier": "Sposta la tappa {{index}} prima",
-    "moveLater": "Sposta la tappa {{index}} dopo",
-    "removeStep": "Rimuovi la tappa {{index}}"
+    "titleRequired": "Il titolo è obbligatorio."
   },
   "stepFields": {
     "city": "Città",
-    "arrival": "Arrivo",
-    "departure": "Partenza",
-    "photoManifest": "Manifest foto",
     "noPhotos": "Nessuna foto",
-    "layover": "Scalo",
-    "roundTrip": "Ritorno alla partenza (gita in giornata)",
-    "mode": "Modalità",
-    "from": "Da",
-    "to": "A",
     "distanceKm": "Distanza km",
     "durationMinutes": "Durata minuti",
     "viaCities": "Città di passaggio",
@@ -117,10 +96,6 @@
     "typeAtLeastTwo": "Digita almeno due lettere",
     "searching": "Ricerca in corso…",
     "noMatchingCity": "Nessuna città corrispondente"
-  },
-  "colorField": {
-    "hexValue": "Valore hex di {{label}}",
-    "useSwatch": "Usa {{hex}}"
   },
   "localizedNames": {
     "canonical": "Canonico",
@@ -183,7 +158,6 @@
     "originRequired": "Scegli da dove è partito il viaggio."
   },
   "configScreen": {
-    "kind": "Impostazioni",
     "title": "Configurazione",
     "siteName": "Nome",
     "siteNamePlaceholder": "I miei viaggi",
@@ -246,29 +220,18 @@
     "warningBadge_other": "{{count}} avvisi",
     "blockingBadge_one": "{{count}} problema",
     "blockingBadge_other": "{{count}} problemi",
-    "places": "Paesi e città",
-    "countries": "Paesi",
-    "cities": "Città",
-    "archive": "Archivio viaggi",
-    "allTrips": "Tutti i viaggi",
     "tripCount_one": "{{count}} viaggio nella mappa",
     "tripCount_other": "{{count}} viaggi nella mappa",
     "drafts": "Bozze",
     "noDates": "Date non impostate",
-    "explore": "Raccolta luoghi",
-    "operators": "Raccolta trasporti",
     "companyCount_one": "{{count}} compagnia disponibile",
     "companyCount_other": "{{count}} compagnie disponibili",
-    "previousPage": "Pagina precedente",
-    "nextPage": "Pagina successiva",
-    "page": "Pagina {{current}} di {{total}}",
     "searchTrips": "Cerca viaggi",
-    "searchCountries": "Cerca paesi",
     "searchCities": "Cerca città",
-    "noMatches": "Nessun risultato per questa ricerca."
+    "noMatches": "Nessun risultato per questa ricerca.",
+    "noPlaces": "Ancora nessun luogo. Aggiungine uno qui, o lascia che li aggiunga un viaggio."
   },
   "companyEditor": {
-    "title": "Compagnie di trasporto",
     "hint": "Gestisci le compagnie aeree, di traghetti, di autobus e di taxi disponibili nelle tratte.",
     "addCompanyId": "Id nuova compagnia",
     "readyToAdd": "Pronto per l'aggiunta.",
@@ -284,9 +247,7 @@
     },
     "logo": "Logo",
     "removeCompany": "Rimuovi {{id}}",
-    "remove": "Rimuovi",
     "empty": "Nessuna compagnia di trasporto.",
-    "manage": "Gestisci compagnie",
     "rideCount_one": "{{count}} tratta",
     "rideCount_other": "{{count}} tratte"
   },
@@ -331,9 +292,7 @@
     }
   },
   "map": {
-    "fitToTrip": "Inquadra il viaggio",
     "useThisView": "Usa questa vista",
-    "selectStop": "Seleziona la tappa {{position}}, {{city}}",
     "travelTo": "Vai a {{city}}"
   },
   "save": {
@@ -393,7 +352,6 @@
     "noMatches": "Nessun risultato.",
     "openLibrary": "Vai ai viaggi",
     "openSettings": "Vai alle impostazioni",
-    "sortByDate": "Ordina l'itinerario per data",
     "trip": "Viaggio",
     "city": "Città"
   },
@@ -594,8 +552,7 @@
     },
     "restore": {
       "title": "Ripristinare {{name}}?",
-      "message": "Tutti i file in data/ vengono sostituiti con questo backup. Le modifiche successive vanno perse se non fai prima un backup.",
-      "action": "Ripristina"
+      "message": "Tutti i file in data/ vengono sostituiti con questo backup. Le modifiche successive vanno perse se non fai prima un backup."
     },
     "removeStay": {
       "title": "Rimuovere il soggiorno a {{city}}?",
