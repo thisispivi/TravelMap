@@ -28,6 +28,13 @@
     padding: v.$space3 0.3125rem;
     overflow: hidden;
     border-radius: v.$radiusXl;
+
+    @include m.compact() {
+      right: v.$shellGap;
+      bottom: calc(#{v.$tabBarHeight} + #{v.$shellGap});
+      left: v.$shellGap;
+      width: auto;
+    }
   }
 
   &__status {
@@ -62,5 +69,9 @@
 @media (max-width: 58rem) {
   .editor__screen {
     padding-bottom: 7rem;
+
+    @include m.compact() {
+      padding-bottom: v.$space3;
+    }
   }
 }

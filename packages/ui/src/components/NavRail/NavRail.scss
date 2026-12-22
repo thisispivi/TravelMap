@@ -27,6 +27,7 @@
     bottom: 0;
     left: 0;
     flex-direction: row;
+    gap: v.$space1;
     width: auto;
     height: v.$tabBarHeight;
     padding: v.$space1 v.$space2
@@ -42,7 +43,11 @@
     height: 2.75rem;
     border-radius: 50%;
 
-    /* A phone on its side: every tab staying in view matters more than the logo. */
+    /* On a phone, every tab staying in view matters more than the logo. */
+    @include m.compact() {
+      display: none;
+    }
+
     @media (max-height: 26rem) {
       display: none;
     }
@@ -145,6 +150,13 @@
     font-size: v.$micro;
     font-weight: 650;
     letter-spacing: 0.01em;
+
+    @include m.compact() {
+      max-width: 100%;
+      overflow: hidden;
+      letter-spacing: 0;
+      text-overflow: ellipsis;
+    }
   }
 
   &__tools {
@@ -154,6 +166,11 @@
     align-items: center;
     gap: v.$space1;
     width: 100%;
+
+    @include m.compact() {
+      gap: 0;
+      width: auto;
+    }
   }
 
   &__tool {
@@ -165,6 +182,11 @@
     height: 2.5rem;
     border-radius: 50%;
     color: v.$ink2;
+
+    @include m.compact() {
+      width: 2rem;
+      height: 2rem;
+    }
 
     @include m.hover() {
       background: v.$cardSunken;

@@ -72,7 +72,7 @@
     width: 2rem;
     height: 2rem;
     flex: none;
-    border: 1px solid v.$line;
+    border: 0.0625rem solid v.$line;
     border-radius: 50%;
     background: v.$card;
   }
@@ -127,7 +127,7 @@
 
   &__link {
     padding: 0 v.$space3;
-    border: 1px solid v.$line;
+    border: 0.0625rem solid v.$line;
     border-radius: v.$radiusPill;
   }
 

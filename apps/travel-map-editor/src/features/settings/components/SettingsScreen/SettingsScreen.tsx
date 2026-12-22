@@ -79,14 +79,17 @@ export function SettingsScreen({ file }: SettingsScreenProps): ReactNode {
       title={t("configScreen.title")}
       value={value}
     >
-      <div className="settings-tabs" role="tablist">
+      <div
+        aria-label={t("configScreen.title")}
+        className="settings-tabs"
+        role="group"
+      >
         {TABS.map((id) => (
           <button
-            aria-selected={tab === id}
+            aria-pressed={tab === id}
             className="settings-tabs__tab"
             key={id}
             onClick={() => setTab(id)}
-            role="tab"
             type="button"
           >
             {t(`configScreen.tabs.${id}`)}

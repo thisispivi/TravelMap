@@ -33,6 +33,13 @@ Never use real credentials or upload media merely to verify a code change.
 Inspect every changed file before finishing and resolve all guideline
 violations introduced or exposed by the change.
 
+## Visual style
+
+New UI follows the app's own style (the Styling rules in
+`CODING_GUIDELINES.md` and the tokens and mixins in `packages/ui/src/styles/`)
+unless the task says otherwise. A design
+borrowed from another project lends its layout, not its look.
+
 ## Versioning and releases
 
 `apps/travel-map/package.json` holds the version, and a change to it is what
