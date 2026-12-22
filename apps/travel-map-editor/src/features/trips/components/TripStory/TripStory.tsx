@@ -304,7 +304,9 @@ function NextStep({
           : t("story.whatNext", { city: here })}
       </h3>
       {isHome ? null : (
-        <p className="trip-story__next-hint">{t("story.drawHint")}</p>
+        <p className="trip-story__next-hint editor__map-hint">
+          {t("story.drawHint")}
+        </p>
       )}
       <div className="trip-story__next-actions">
         {last?.type === "move" && !isHome ? (

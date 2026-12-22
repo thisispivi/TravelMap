@@ -119,7 +119,7 @@ export function EditorRoutes(): ReactNode {
       <Route element={<Library />} path="/" />
       <Route element={<PlacesRoute />} path="/places" />
       <Route element={<CompaniesRoute />} path="/companies" />
-      <Route element={<SettingsRoute />} path="/settings" />
+      <Route element={<SettingsRoute />} path="/settings/:section?" />
       <Route element={<TripRoute />} path="/trip/:id" />
       <Route element={<CityRoute />} path="/places/cities/:id" />
       <Route element={<MissingDocument />} path="*" />

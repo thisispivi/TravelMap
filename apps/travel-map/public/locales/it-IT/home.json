@@ -67,7 +67,6 @@
   },
   "places": {
     "title": "Luoghi",
-    "summary": "{{cities}} città · {{countries}} paesi",
     "visited": "Visitati",
     "lived": "Vissuti",
     "future": "Prossimi",
@@ -132,8 +131,9 @@
       },
       "typeHeader": "Tipo",
       "shareHeader": "Quota",
-      "summary": "{{count}} voli: {{types}}",
-      "row": "{{type}} {{count}}, {{share}}%, {{km}} km"
+      "row": "{{type}} {{count}}, {{share}}%, {{km}} km",
+      "summary_one": "{{count}} volo: {{types}}",
+      "summary_other": "{{count}} voli: {{types}}"
     },
     "records": "Record",
     "longestOverland": "Tragitto via terra più lungo",
@@ -227,10 +227,6 @@
     "world": "Paesi del mondo",
     "ofCountries": "{{count}} paesi su {{total}}",
     "tripsPerYear": "Viaggi per anno",
-    "countryCount_one": "{{count}} paese",
-    "countryCount_other": "{{count}} paesi",
-    "cityCount_one": "{{count}} città",
-    "cityCount_other": "{{count}} città",
     "tooltip": {
       "days_one": "{{count}} giorno",
       "days_other": "{{count}} giorni",
@@ -303,21 +299,6 @@
       "disable": "Disattiva la modalità chiosco",
       "slideshow": "Presentazione delle foto dei viaggi",
       "wake": "Torna alla mappa"
-    },
-    "about": {
-      "title": "Informazioni",
-      "source": "Codice sorgente",
-      "credits": "Riconoscimenti",
-      "creditTwemoji": "Bandiere dei paesi, CC BY 4.0",
-      "creditNaturalEarth": "Confini dei paesi",
-      "creditMapLibre": "Disegno della mappa",
-      "creditLucide": "Icone, licenza ISC",
-      "creditGoogleSans": "Font, SIL Open Font License",
-      "opensInNewTab": "{{name}} (si apre in una nuova scheda)",
-      "githubProfile": "Profilo GitHub",
-      "author": "Autore",
-      "madeBy": "Creato da {{name}}",
-      "liveDemo": "Demo online"
     }
   },
   "passport": {

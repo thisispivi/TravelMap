@@ -245,7 +245,7 @@ needs no extra step.
 
 ## 9. Site settings
 
-The editor's **Settings** screen holds every global setting:
+The editor's **Settings** screen holds every global setting, one page per group:
 
 | Setting                                | What it does                                                                                                     |
 | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |

@@ -392,9 +392,7 @@ $stayCapLift: 0.0625rem;
 
   &__name {
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
   }
 
   &__flag {

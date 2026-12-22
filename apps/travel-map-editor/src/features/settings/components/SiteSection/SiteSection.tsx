@@ -40,7 +40,6 @@ export function SiteSection({ value, onChange }: SiteSectionProps): ReactNode {
 
   return (
     <section className="editor-panel">
-      <h2 className="editor-panel__legend">{t("configScreen.siteMetadata")}</h2>
       <div className="editor-panel__row">
         {SITE_FIELDS.map(([key, labelKey, placeholder]) => (
           <TextField

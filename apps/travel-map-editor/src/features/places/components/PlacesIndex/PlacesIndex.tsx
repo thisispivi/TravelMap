@@ -72,12 +72,13 @@ export function PlacesIndex(): ReactNode {
               {t("places.add")}
             </Button>
           }
-          subtitle={t("library.placesCount", {
-            cities: dataset.cities.length,
-            countries: new Set(
-              dataset.cities.map(({ value }) => value.countryId),
-            ).size,
-          })}
+          subtitle={[
+            t("common:countryCount", {
+              count: new Set(dataset.cities.map(({ value }) => value.countryId))
+                .size,
+            }),
+            t("common:cityCount", { count: dataset.cities.length }),
+          ].join(" · ")}
           title={t("common:nav.places")}
         >
           <SearchField

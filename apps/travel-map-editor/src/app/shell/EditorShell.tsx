@@ -25,6 +25,7 @@ import { ScreenBoundary } from "./ScreenBoundary";
 export function EditorShell(): ReactNode {
   const { isDarkTheme, handleDarkModeSwitch } = useThemeDetector();
   const { status } = useSaveStatus();
+  const { pathname } = useLocation();
   const panelRef = useRef<HTMLElement>(null);
   const [insetLeft, setInsetLeft] = useState(0);
 
@@ -46,7 +47,10 @@ export function EditorShell(): ReactNode {
         onToggleTheme={handleDarkModeSwitch}
       />
       <main className="editor__panel" ref={panelRef}>
-        <ScreenBoundary key={useLocation().pathname}>
+        {/* The settings pages edit one draft, so they stay one screen. */}
+        <ScreenBoundary
+          key={pathname.startsWith("/settings") ? "/settings" : pathname}
+        >
           <EditorRoutes />
         </ScreenBoundary>
       </main>

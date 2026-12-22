@@ -293,6 +293,24 @@ export interface WriteOptions {
   isOverwrite?: boolean;
 }
 
+const lastWrites = new Map<string, Promise<void>>();
+
+/**
+ * Runs a document's writes one after another. Two screens can edit one file, and
+ * a second write sent before the first is acknowledged would carry a baseline
+ * the server has just replaced, and be refused as a conflict.
+ * @param {string} path - Dataset-relative JSON path
+ * @param {() => Promise<void>} write - The write, which reads its baseline when it runs
+ * @returns {Promise<void>} The write's own outcome
+ */
+function inTurn(path: string, write: () => Promise<void>): Promise<void> {
+  const previous = lastWrites.get(path) ?? Promise.resolve();
+  /* An earlier failure was reported to its own caller. */
+  const turn = previous.catch(() => undefined).then(write);
+  lastWrites.set(path, turn);
+  return turn;
+}
+
 /**
  * Publishes a document only after disk acknowledges it. The screen owns its
  * draft; publishing earlier would mark a failed save clean and erase recovery.
@@ -301,16 +319,20 @@ export interface WriteOptions {
  * @param {WriteOptions} [options] - How to treat what is already on disk
  * @returns {Promise<void>} Completion once the write is acknowledged
  */
-export async function saveDocument(
+export function saveDocument(
   path: string,
   value: unknown,
   options: WriteOptions = {},
 ): Promise<void> {
-  const base = options.isOverwrite ? undefined : (baselines.get(path) ?? null);
-  await callWriter("write", { base, path, value });
-  putDocument(path, value);
-  /* The server stored the parsed document, so the raw draft would read as a conflict next time. */
-  baselines.set(path, readDocument(path));
+  return inTurn(path, async () => {
+    const base = options.isOverwrite
+      ? undefined
+      : (baselines.get(path) ?? null);
+    await callWriter("write", { base, path, value });
+    putDocument(path, value);
+    /* The server stored the parsed document, so the raw draft would read as a conflict next time. */
+    baselines.set(path, readDocument(path));
+  });
 }
 
 /**
@@ -318,10 +340,12 @@ export async function saveDocument(
  * @param {string} path - Dataset-relative JSON path
  * @returns {Promise<void>} Completion once the delete is acknowledged
  */
-export async function deleteDocument(path: string): Promise<void> {
-  await callWriter("delete", { base: baselines.get(path) ?? null, path });
-  dropDocument(path);
-  baselines.delete(path);
+export function deleteDocument(path: string): Promise<void> {
+  return inTurn(path, async () => {
+    await callWriter("delete", { base: baselines.get(path) ?? null, path });
+    dropDocument(path);
+    baselines.delete(path);
+  });
 }
 
 /**

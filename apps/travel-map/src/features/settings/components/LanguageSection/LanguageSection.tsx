@@ -8,7 +8,7 @@ import { ReactNode } from "react";
 
 import { siteConfig } from "@/data/world";
 
-import { offeredLocales } from "../../lib/about";
+import { offeredLocales } from "../../lib/offeredLocales";
 import { SettingsSection } from "../SettingsSection/SettingsSection";
 
 /**

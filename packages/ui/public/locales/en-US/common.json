@@ -46,5 +46,25 @@
     "tajMahal": "Taj Mahal",
     "christTheRedeemer": "Christ the Redeemer",
     "gizaPyramid": "Great Pyramid of Giza"
+  },
+  "cityCount_one": "{{count}} city",
+  "cityCount_other": "{{count}} cities",
+  "countryCount_one": "{{count}} country",
+  "countryCount_other": "{{count}} countries",
+  "about": {
+    "title": "About",
+    "source": "Source code",
+    "credits": "Credits",
+    "creditTwemoji": "Country flags, CC BY 4.0",
+    "creditNaturalEarth": "Country borders",
+    "creditMapLibre": "Map rendering",
+    "creditLucide": "Icons, ISC License",
+    "creditGoogleSans": "Font, SIL Open Font License",
+    "opensInNewTab": "{{name}} (opens in a new tab)",
+    "githubProfile": "GitHub profile",
+    "author": "Author",
+    "madeBy": "Made by {{name}}",
+    "liveDemo": "Live demo",
+    "creditUnesco": "World Heritage list, CC BY-SA 4.0"
   }
 }

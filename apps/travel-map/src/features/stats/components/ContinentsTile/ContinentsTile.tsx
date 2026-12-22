@@ -44,7 +44,7 @@ export function ContinentsTile(): ReactNode {
         <StatBars
           bars={stats.continents.map(({ continent, countries, cities }) => ({
             color: CONTINENT_COLORS[continent],
-            display: `${t("stats.countryCount", { count: countries })} · ${t("stats.cityCount", { count: cities })}`,
+            display: `${t("common:countryCount", { count: countries })} · ${t("common:cityCount", { count: cities })}`,
             key: continent,
             label: t(`continents.${continent}`),
             value: countries,

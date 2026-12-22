@@ -35,7 +35,6 @@ export function CityRolesSection({
 
   return (
     <section className="editor-panel">
-      <h2 className="editor-panel__legend">{t("configScreen.cityRoles")}</h2>
       <Combobox
         emptyLabel={t("configScreen.none")}
         label={t("configScreen.homeCity")}

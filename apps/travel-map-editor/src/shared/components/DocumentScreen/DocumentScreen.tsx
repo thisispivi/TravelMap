@@ -20,8 +20,8 @@ import { useToast } from "../Toast/Toast";
  * Replaces the previous save-and-reload form: with the dataset held in memory
  * there is nothing left for an explicit save to do, and a document that writes
  * as you edit cannot lose work to a forgotten button.
- * Problems are shown, not enforced — an in-progress document is allowed to be
- * invalid on disk, because the alternative is discarding what was just typed.
+ * Problems are shown, not enforced: a document that breaks its schema is
+ * refused by the server and stays in the form as unsaved.
  * @component
  * @param {DocumentScreenProps} props
  * @param {string} [props.backLabel] - The back link's text
@@ -29,7 +29,7 @@ import { useToast } from "../Toast/Toast";
  * @param {ReactNode} props.children - Form fields
  * @param {string} [props.deletedMessage] - Toast shown after deletion
  * @param {boolean} props.isDirty - Whether the draft differs from the saved file
- * @param {string} props.kind - Document kind shown beside its path
+ * @param {string} [props.kind] - Document kind shown beside its path; neither shows without it
  * @param {() => Promise<void>} [props.onDelete] - Removes the document when provided
  * @param {() => Promise<void>} props.onSave - Persists the current draft
  * @param {string} props.path - Dataset-relative JSON path
@@ -105,9 +105,11 @@ export function DocumentScreen({
                 ) : null}
                 {title}
               </PageHeading>
-              <p className="document-screen__path">
-                {kind} · {path}
-              </p>
+              {kind ? (
+                <p className="document-screen__path">
+                  {kind} · {path}
+                </p>
+              ) : null}
             </div>
             {onDelete ? (
               <button
@@ -159,7 +161,7 @@ export function DocumentScreen({
  * @property {ReactNode} children - Form fields
  * @property {string} [deletedMessage] - Toast shown after deletion
  * @property {boolean} isDirty - Whether the draft differs from the saved file
- * @property {string} kind - Document kind shown beside its path
+ * @property {string} [kind] - Document kind shown beside its path; neither shows without it
  * @property {() => Promise<void>} [onDelete] - Removes the document when provided
  * @property {() => Promise<void>} onSave - Persists the current draft
  * @property {string} path - Dataset-relative JSON path
@@ -175,7 +177,7 @@ interface DocumentScreenProps {
   children: ReactNode;
   deletedMessage?: string;
   isDirty: boolean;
-  kind: string;
+  kind?: string;
   onDelete?: () => Promise<void>;
   onSave: () => Promise<void>;
   path: string;

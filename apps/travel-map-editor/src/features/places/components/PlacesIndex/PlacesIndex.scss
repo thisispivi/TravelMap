@@ -83,11 +83,10 @@
   }
 
   &__name {
-    overflow: hidden;
     font-size: v.$bodySm;
     font-weight: 750;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
   }
 
   &__meta {

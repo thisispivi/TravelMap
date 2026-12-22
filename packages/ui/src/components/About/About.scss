@@ -5,80 +5,41 @@
   display: flex;
   flex-direction: column;
   gap: v.$space3;
+  color: v.$ink;
+  font-size: v.$bodySm;
 
-  &__hero {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: v.$space3;
-    padding: v.$space3;
-    border-radius: v.$radiusSm;
-    background: linear-gradient(135deg, v.$accentSoft, v.$cardSunken 70%);
-  }
-
-  &__logo {
-    width: 3rem;
-    height: 3rem;
-    flex: none;
-    border-radius: v.$radiusSm;
-  }
-
-  &__identity {
-    flex: 1 1 11rem;
-    display: flex;
-    flex-direction: column;
-    gap: v.$space1;
-    min-width: 0;
-  }
-
-  &__name {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: v.$space2;
-    color: v.$ink;
-    font-size: v.$headingMd;
-    font-weight: 750;
-  }
-
-  &__version {
-    padding: 0.125rem 0.5rem;
-    border-radius: v.$radiusPill;
-    background: v.$card;
-    color: v.$accentInk;
-    font-size: v.$caption;
-    font-weight: 650;
-    text-decoration: none;
-
-    &:focus-visible {
-      @include m.focus-ring();
-    }
-  }
-
-  &__detail {
-    color: v.$ink3;
-    font-size: v.$caption;
-  }
-
+  &__project,
   &__author {
     display: flex;
     align-items: center;
-    gap: v.$space2;
-    color: v.$ink2;
-    font-size: v.$bodySm;
+    gap: v.$space3;
+  }
+
+  /* As wide as each other, so the two lines beside them start together. */
+  &__logo,
+  &__avatar {
+    width: 2.5rem;
+    height: 2.5rem;
+    flex: none;
   }
 
   &__avatar {
-    width: 2rem;
-    height: 2rem;
-    flex: none;
-    border: 0.0625rem solid v.$line;
     border-radius: 50%;
-    background: v.$card;
   }
 
-  &__heading {
-    @include m.eyebrow();
+  &__name {
+    font-size: v.$headingMd;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  &__build,
+  &__use {
+    color: v.$ink2;
+  }
+
+  &__build {
+    @include m.figure();
   }
 
   &__links,
@@ -89,64 +50,39 @@
   &__links {
     display: flex;
     flex-wrap: wrap;
-    gap: v.$space1;
+    column-gap: v.$space4;
   }
 
-  &__credits {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
-    gap: v.$space1;
-  }
-
-  &__link,
-  &__card {
-    display: flex;
-    align-items: center;
-    gap: v.$space2;
-    min-height: 2.75rem;
+  &__link {
+    display: inline-block;
+    padding: 0.1875rem 0;
     color: v.$ink;
-    font-size: v.$bodySm;
     font-weight: 600;
-    text-decoration: none;
+    text-decoration: underline;
+    text-decoration-color: v.$ink3;
+    text-underline-offset: 0.1875rem;
 
     @include m.hover() {
-      background: v.$cardSunkenHover;
+      color: v.$accentInk;
+      text-decoration-color: currentcolor;
     }
 
     &:focus-visible {
       @include m.focus-ring();
     }
-
-    svg {
-      width: 1rem;
-      height: 1rem;
-      flex: none;
-      color: v.$ink3;
-    }
   }
 
-  &__link {
-    padding: 0 v.$space3;
-    border: 0.0625rem solid v.$line;
-    border-radius: v.$radiusPill;
-  }
-
-  &__card {
-    justify-content: space-between;
-    height: 100%;
-    padding: v.$space1 v.$space3;
-    border-radius: v.$radiusSm;
-    background: v.$cardSunken;
+  &__heading {
+    margin-top: v.$space2;
+    font-weight: 700;
   }
 
   &__credit {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-
-    small {
-      color: v.$ink2;
-      font-weight: 400;
-    }
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: v.$space3;
+    padding: v.$space1 0;
+    border-top: 0.0625rem solid v.$line;
   }
 }

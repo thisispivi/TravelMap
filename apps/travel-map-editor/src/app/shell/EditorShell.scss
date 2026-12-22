@@ -30,10 +30,18 @@
     border-radius: v.$radiusXl;
 
     @include m.compact() {
-      right: v.$shellGap;
-      bottom: calc(#{v.$tabBarHeight} + #{v.$shellGap});
-      left: v.$shellGap;
+      inset: 0 0 v.$tabBarHeight;
       width: auto;
+      padding: calc(#{v.$space2} + env(safe-area-inset-top, 0rem)) 0 0;
+      border: 0;
+      border-radius: 0;
+    }
+  }
+
+  /* Says what pressing the map does; a phone's panel covers the map. */
+  &__map-hint {
+    @include m.compact() {
+      display: none;
     }
   }
 
@@ -42,6 +50,21 @@
     z-index: 6;
     top: v.$shellGap;
     right: v.$shellGap;
+
+    /* Beside the back link, clear of the title; a failure needs more room. */
+    @include m.compact() {
+      top: calc(#{v.$space3} + env(safe-area-inset-top, 0rem));
+
+      &:has(.save-chip--idle) {
+        display: none;
+      }
+
+      &:has(.save-chip--failed) {
+        top: auto;
+        bottom: calc(#{v.$tabBarHeight} + #{v.$space2});
+        left: v.$shellGap;
+      }
+    }
   }
 
   /* A page screen scrolls inside the panel and keeps a readable width. */

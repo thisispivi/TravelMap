@@ -314,16 +314,20 @@ export function Workspace({ file }: WorkspaceProps): ReactNode {
                   name={trip.title || trip.id}
                 />
                 <p className="workspace__summary">
-                  {t("workspace.summary", {
-                    nights: trip.steps.reduce(
-                      (sum, step) =>
-                        step.type === "stay"
-                          ? sum + daysBetween(step.checkIn, step.checkOut)
-                          : sum,
-                      0,
-                    ),
-                    places: new Set(tripPlaceIds(trip)).size,
-                  })}
+                  {[
+                    t("workspace.placeCount", {
+                      count: new Set(tripPlaceIds(trip)).size,
+                    }),
+                    t("common:stay.nightsCount", {
+                      count: trip.steps.reduce(
+                        (sum, step) =>
+                          step.type === "stay"
+                            ? sum + daysBetween(step.checkIn, step.checkOut)
+                            : sum,
+                        0,
+                      ),
+                    }),
+                  ].join(" · ")}
                 </p>
               </div>
               {severity && upcoming ? (
