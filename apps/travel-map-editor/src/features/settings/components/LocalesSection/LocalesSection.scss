@@ -1,4 +1,5 @@
 @use "variables" as v;
+@use "mixins" as m;
 
 .settings-screen {
   &__tags {
@@ -23,6 +24,8 @@
   }
 
   &__tag-remove {
+    @include m.hit-area();
+    position: relative;
     display: grid;
     place-items: center;
     width: 1.15rem;

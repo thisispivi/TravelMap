@@ -148,7 +148,7 @@ export const countryLabelsGeoJson: FeatureCollection<Point, LabelProperties> = {
 
 const labelCities = new Map(
   [...visitedCities, ...futureCities, ...livedCities].map((city) => [
-    city.name,
+    city.id,
     city,
   ]),
 );

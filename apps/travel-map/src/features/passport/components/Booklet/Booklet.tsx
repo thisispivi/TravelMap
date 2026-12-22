@@ -142,10 +142,11 @@ export function Booklet({
         </div>
       </div>
       <div className="booklet__controls">
+        {/* Not `disabled`, which would drop the focus of whoever just turned the last page. */}
         <Button
+          aria-disabled={!turns.canTurnBack}
           aria-label={previousLabel}
           className="booklet__turn"
-          disabled={!turns.canTurnBack}
           isIconOnly
           onClick={() => turns.step(-1)}
           variant="soft"
@@ -156,9 +157,9 @@ export function Booklet({
           {indicator}
         </p>
         <Button
+          aria-disabled={!turns.canTurnOn}
           aria-label={nextLabel}
           className="booklet__turn"
-          disabled={!turns.canTurnOn}
           isIconOnly
           onClick={() => turns.step(1)}
           variant="soft"

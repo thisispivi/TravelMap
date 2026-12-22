@@ -102,12 +102,14 @@ The build decides what is public; hiding something in the UI does not.
 
 ## Accessibility
 
-- A native `<button type="button">` for anything clickable;
-  `role="button"` with `isActivationKey` only where a button cannot fit.
+- A native `<button type="button">` for anything clickable.
 - Icon-only controls have an `aria-label`; decorative icons `aria-hidden`.
 - Overlays take `role="dialog"`, close on Escape and return focus.
 - `outline: none` always comes with a visible focus style.
-- Alt text comes from the data (`photo.alt ?? ""`).
+- Alt text comes from the data (`photo.alt ?? ""`). A photo that is a button
+  also needs a name when it has none: "Open photo 3".
+- Every screen has one `<main>` and one `PageHeading`, which also sets the
+  browser title and takes focus after a navigation.
 
 ## Errors
 

@@ -14,6 +14,17 @@ export function focusablesIn(root: HTMLElement | null): HTMLElement[] {
 }
 
 /**
+ * Moves focus to the page's heading, where reading starts, when the control
+ * that had it no longer exists.
+ * @returns {void}
+ */
+export function focusPageHeading(): void {
+  document
+    .querySelector<HTMLElement>("main h1[tabindex]")
+    ?.focus({ preventScroll: true });
+}
+
+/**
  * Keeps Tab cycling inside an overlay that owns focus, as a modal dialog
  * must: past the last control it wraps to the first, and Shift+Tab from the
  * first, or from the overlay itself, wraps to the last. Keys pressed while

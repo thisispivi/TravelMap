@@ -9,6 +9,7 @@ import {
   worstSeverity,
 } from "@travelmap/core";
 import { Button } from "@travelmap/ui/components/Button/Button";
+import { PageHeading } from "@travelmap/ui/components/PageHeading/PageHeading";
 import { PanelFrame } from "@travelmap/ui/components/PanelFrame/PanelFrame";
 import { Popover } from "@travelmap/ui/components/Popover/Popover";
 import { useLanguage } from "@travelmap/ui/hooks/useLanguage";
@@ -308,7 +309,10 @@ export function Workspace({ file }: WorkspaceProps): ReactNode {
             </Link>
             <div className="workspace__bar">
               <div className="workspace__identity">
-                <h1 className="workspace__title">{trip.title || trip.id}</h1>
+                <PageHeading
+                  className="workspace__title"
+                  name={trip.title || trip.id}
+                />
                 <p className="workspace__summary">
                   {t("workspace.summary", {
                     nights: trip.steps.reduce(

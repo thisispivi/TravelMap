@@ -27,21 +27,22 @@
     flex: none;
   }
 
-  &:active:not(:disabled) {
+  &:active:not(:disabled, [aria-disabled="true"]) {
     transform: scale(0.96);
   }
 
-  &:disabled {
+  &:disabled,
+  &[aria-disabled="true"] {
     cursor: not-allowed;
     opacity: 0.5;
   }
 
   &--primary {
-    background: v.$accent;
+    background: v.$accentFill;
     color: v.$onAccent;
 
     @include m.hover() {
-      background: v.$accentInk;
+      background: v.$accentFillHover;
     }
   }
 

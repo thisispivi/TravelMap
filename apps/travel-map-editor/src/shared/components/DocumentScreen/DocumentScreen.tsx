@@ -1,5 +1,6 @@
 import "./DocumentScreen.scss";
 
+import { PageHeading } from "@travelmap/ui/components/PageHeading/PageHeading";
 import { PanelFrame } from "@travelmap/ui/components/PanelFrame/PanelFrame";
 import { useLanguage } from "@travelmap/ui/hooks/useLanguage";
 import { ArrowLeft, Trash2 } from "lucide-react";
@@ -94,7 +95,7 @@ export function DocumentScreen({
           ) : null}
           <div className="document-screen__bar">
             <div className="document-screen__identity">
-              <h1 className="document-screen__title">
+              <PageHeading className="document-screen__title" name={title}>
                 {titleIconUrl ? (
                   <img
                     alt=""
@@ -103,7 +104,7 @@ export function DocumentScreen({
                   />
                 ) : null}
                 {title}
-              </h1>
+              </PageHeading>
               <p className="document-screen__path">
                 {kind} · {path}
               </p>

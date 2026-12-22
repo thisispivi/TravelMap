@@ -134,6 +134,10 @@ export function Map({ isDarkTheme, responsive }: MapProps): ReactNode {
      */
     const handleEscape = (event: KeyboardEvent): void => {
       if (event.key !== "Escape") return;
+      /* The card takes focus as it opens, so its pin gets it back. */
+      const pinned = pinnedCityRef.current;
+      if (pinned && document.activeElement?.closest(".map-tooltip"))
+        document.getElementById(`${pinned.id}-marker`)?.focus();
       pinnedCityRef.current = null;
       setHoveredCity(null);
     };
@@ -151,7 +155,7 @@ export function Map({ isDarkTheme, responsive }: MapProps): ReactNode {
     if (hoverLeaveTimer.current) clearTimeout(hoverLeaveTimer.current);
 
     if (city) {
-      if (pinnedCityRef.current?.name !== city.name) {
+      if (pinnedCityRef.current?.id !== city.id) {
         pinnedCityRef.current = null;
       }
       setHoveredCity(city);
@@ -171,9 +175,40 @@ export function Map({ isDarkTheme, responsive }: MapProps): ReactNode {
   const handleSelectCity = (city: City): void => {
     if (hoverLeaveTimer.current) clearTimeout(hoverLeaveTimer.current);
 
-    const shouldClose = pinnedCityRef.current?.name === city.name;
+    const shouldClose = pinnedCityRef.current?.id === city.id;
     pinnedCityRef.current = shouldClose ? null : city;
     setHoveredCity(shouldClose ? null : city);
+  };
+
+  /**
+   * Moves the map when the pin the keyboard has reached is off screen or under
+   * a panel.
+   * @param {City} city - The city of the focused pin
+   * @returns {void}
+   */
+  const handleFocusCity = (city: City): void => {
+    const map = mapRef.current;
+    if (!map) return;
+    const { x, y } = map.project(city.coordinates);
+    const { clientHeight, clientWidth } = map.getContainer();
+    const {
+      bottom = 0,
+      left = 0,
+      right = 0,
+      top = 0,
+    } = getCameraPadding(responsive, isSideOpen);
+    if (
+      x > left &&
+      x < clientWidth - right &&
+      y > top &&
+      y < clientHeight - bottom
+    )
+      return;
+    map.easeTo({
+      center: city.coordinates,
+      duration: ZOOM_CONTROL_DURATION_MS,
+      offset: getCameraOffset(responsive, isSideOpen),
+    });
   };
 
   /**
@@ -282,6 +317,7 @@ export function Map({ isDarkTheme, responsive }: MapProps): ReactNode {
           <MapMarkers
             hoveredCity={hoveredCity}
             layoverCities={layoverCities}
+            onFocusCity={handleFocusCity}
             onHoverCity={handleHoverCity}
             onSelectCity={handleSelectCity}
             tripCityIds={tripCityIds}
@@ -298,6 +334,7 @@ export function Map({ isDarkTheme, responsive }: MapProps): ReactNode {
             maxWidth="none"
             offset={remToPx(TOOLTIP_OFFSET_REM)}
             onClose={closeTooltip}
+            padding={getCameraPadding(responsive, isSideOpen)}
           >
             <MapTooltip
               city={hoveredCity}

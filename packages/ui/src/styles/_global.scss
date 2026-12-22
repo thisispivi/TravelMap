@@ -75,6 +75,37 @@ img {
   display: block;
 }
 
+/* Read out but not drawn, for a screen whose content needs no visible heading. */
+.visually-hidden {
+  position: absolute;
+  width: 0.0625rem;
+  height: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/*
+ * High contrast mode drops background colours, which is all that marks a chosen
+ * option, so the system's own selection colours stand in.
+ */
+@media (forced-colors: active) {
+  [aria-checked="true"],
+  [aria-current]:not([aria-current="false"]),
+  [aria-pressed="true"],
+  [aria-selected="true"] {
+    background: Highlight !important;
+    color: HighlightText !important;
+    forced-color-adjust: none;
+
+    /* Over the sliding indicator, which some options draw as an element. */
+    * {
+      background: none !important;
+      color: HighlightText !important;
+    }
+  }
+}
+
 .app-loading {
   position: fixed;
   inset: 0;

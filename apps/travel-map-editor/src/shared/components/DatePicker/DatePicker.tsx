@@ -6,11 +6,13 @@ import {
   useAnchoredMenu,
 } from "@travelmap/ui/hooks/useAnchoredMenu";
 import { useLanguage } from "@travelmap/ui/hooks/useLanguage";
+import { formatDateMedium } from "@travelmap/ui/i18n/date";
 import { classNames } from "@travelmap/ui/lib/classNames";
+import { keepTabWithin } from "@travelmap/ui/lib/focus";
 import { menuVariants } from "@travelmap/ui/lib/motion";
 import { remToPx } from "@travelmap/ui/lib/rem";
 import { AnimatePresence, domAnimation, LazyMotion, m } from "framer-motion";
-import { ReactNode, useEffect, useRef, useState } from "react";
+import { KeyboardEvent, ReactNode, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 const WEEKDAY_COUNT = 7;
@@ -28,21 +30,13 @@ const VIEW_STEP_MONTHS: Record<CalendarView, number> = {
   years: 12 * CHOICES_PER_VIEW,
 };
 
-/** Short weekday names for the calendar's header row. */
-const WEEKDAY_FORMAT = new Intl.DateTimeFormat(undefined, { weekday: "short" });
-
-/** The chosen date as the field shows it. */
-const VALUE_FORMAT = new Intl.DateTimeFormat(undefined, {
-  dateStyle: "medium",
-});
-
-/** The month above the calendar grid. */
-const MONTH_FORMAT = new Intl.DateTimeFormat(undefined, { month: "long" });
-
-/** A month in the grid of months. */
-const SHORT_MONTH_FORMAT = new Intl.DateTimeFormat(undefined, {
-  month: "short",
-});
+/** How far each arrow key moves through the days. */
+const DAY_KEYS: Record<string, number> = {
+  ArrowDown: WEEKDAY_COUNT,
+  ArrowLeft: -1,
+  ArrowRight: 1,
+  ArrowUp: -WEEKDAY_COUNT,
+};
 
 /**
  * Splits an authored value into its date and time halves.
@@ -68,21 +62,23 @@ function toLocalDate(date: Date): string {
 }
 
 /**
- * Lists the weekday initials in the viewer's locale, starting on their first
- * day of the week.
- * @param {number} firstDay - The locale's first weekday, 0 for Sunday
+ * Lists the short weekday names, starting on the viewer's first day of the week.
+ * @param {number} firstDay - The first weekday, 0 for Sunday
+ * @param {string} locale - The app's language
  * @returns {string[]} Short weekday labels
  */
-function weekdayLabels(firstDay: number): string[] {
+function weekdayLabels(firstDay: number, locale: string): string[] {
+  const format = new Intl.DateTimeFormat(locale, { weekday: "short" });
   /* A known Sunday provides a stable base for weekday ordering. */
   return Array.from({ length: WEEKDAY_COUNT }, (_unused, index) =>
-    WEEKDAY_FORMAT.format(new Date(2024, 0, 7 + ((firstDay + index) % 7))),
+    format.format(new Date(2024, 0, 7 + ((firstDay + index) % 7))),
   );
 }
 
 /**
- * Resolves the locale's first day of the week, defaulting to Monday where the
- * platform cannot say.
+ * Resolves the viewer's first day of the week, defaulting to Monday where the
+ * platform cannot say. It follows the browser rather than the app's language,
+ * which says nothing about the region: English is read outside America too.
  * @returns {number} The first weekday, 0 for Sunday
  */
 function firstDayOfWeek(): number {
@@ -189,7 +185,8 @@ interface CalendarProps {
  * The days of one month, with the month and the year in its header opening a
  * grid of them, so an old date is a few presses away rather than dozens of
  * steps of the arrows. It exists only while the panel is open, so it always
- * opens on the days of the chosen date.
+ * opens on the days of the chosen date, with that day focused. The arrow keys
+ * move between days, and only one of them is a tab stop.
  * @component
  * @param {CalendarProps} props - The calendar props
  * @param {string} props.datePart - The chosen YYYY-MM-DD
@@ -206,13 +203,25 @@ function Calendar({
   selected,
   today,
 }: CalendarProps): ReactNode {
-  const { t } = useLanguage(["editor"]);
+  const { t, currLanguage } = useLanguage(["editor"]);
+  const gridRef = useRef<HTMLDivElement>(null);
+  /* The day the keyboard is on, whose month is the one shown. */
   const [month, setMonth] = useState(() => selected ?? new Date());
+  const isDayFocusWanted = useRef(false);
   const [view, setView] = useState<CalendarView>("days");
   const now = new Date();
   const year = month.getFullYear();
   const firstYear = year - (year % CHOICES_PER_VIEW);
+  const cursor = toLocalDate(month);
   const yearRange = `${firstYear}–${firstYear + CHOICES_PER_VIEW - 1}`;
+
+  useEffect(() => {
+    if (view !== "days" || !isDayFocusWanted.current) return;
+    isDayFocusWanted.current = false;
+    gridRef.current
+      ?.querySelector<HTMLElement>('[tabindex="0"]')
+      ?.focus({ preventScroll: true });
+  }, [cursor, view]);
 
   /**
    * Moves the visible month.
@@ -221,6 +230,19 @@ function Calendar({
    */
   function shiftMonth(delta: number): void {
     setMonth(new Date(year, month.getMonth() + delta, 1));
+  }
+
+  /**
+   * Moves to another day with the arrow keys, turning the page at its edges.
+   * @param {KeyboardEvent} event - The key press
+   * @returns {void}
+   */
+  function handleDayKey(event: KeyboardEvent): void {
+    const delta = DAY_KEYS[event.key];
+    if (delta === undefined) return;
+    event.preventDefault();
+    isDayFocusWanted.current = true;
+    setMonth(new Date(year, month.getMonth(), month.getDate() + delta));
   }
 
   /**
@@ -239,6 +261,7 @@ function Calendar({
    * @returns {void}
    */
   function showMonth(nextYear: number, nextMonth: number): void {
+    isDayFocusWanted.current = true;
     setMonth(new Date(nextYear, nextMonth, 1));
     setView("days");
   }
@@ -265,7 +288,7 @@ function Calendar({
             onClick={() => toggleView("months")}
             type="button"
           >
-            {MONTH_FORMAT.format(month)}
+            {month.toLocaleDateString(currLanguage, { month: "long" })}
           </button>
           <button
             aria-label={t("datePicker.chooseYear")}
@@ -298,7 +321,9 @@ function Calendar({
               isSelected:
                 year === selected?.getFullYear() &&
                 index === selected.getMonth(),
-              label: SHORT_MONTH_FORMAT.format(new Date(2024, index, 1)),
+              label: new Date(2024, index, 1).toLocaleDateString(currLanguage, {
+                month: "short",
+              }),
               value: index,
             }),
           )}
@@ -322,17 +347,23 @@ function Calendar({
       {view === "days" ? (
         <>
           <div className="date-picker__weekdays">
-            {weekdayLabels(firstDay).map((weekday) => (
+            {weekdayLabels(firstDay, currLanguage).map((weekday) => (
               <span className="date-picker__weekday" key={weekday}>
                 {weekday}
               </span>
             ))}
           </div>
-          <div className="date-picker__grid">
+          <div
+            className="date-picker__grid"
+            onKeyDown={handleDayKey}
+            ref={gridRef}
+          >
             {monthGrid(month, firstDay).map((date) => {
               const iso = toLocalDate(date);
               return (
                 <button
+                  aria-label={formatDateMedium(`${iso}T00:00:00`, currLanguage)}
+                  aria-pressed={iso === datePart}
                   className={classNames(
                     "date-picker__day",
                     date.getMonth() !== month.getMonth() &&
@@ -344,6 +375,7 @@ function Calendar({
                   onClick={() => {
                     onPick(iso);
                   }}
+                  tabIndex={iso === cursor ? 0 : -1}
                   type="button"
                 >
                   {date.getDate()}
@@ -379,7 +411,8 @@ export function DatePicker({
   value,
   withTime = true,
 }: DatePickerProps): ReactNode {
-  const { t } = useLanguage(["editor"]);
+  const { t, currLanguage } = useLanguage(["editor"]);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const controlRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const [isOpen, setIsOpen] = useState(false);
@@ -392,6 +425,14 @@ export function DatePicker({
   );
   const firstDay = firstDayOfWeek();
   const today = toLocalDate(new Date());
+
+  const isShown = position !== null;
+  useEffect(() => {
+    if (isShown)
+      panelRef.current
+        ?.querySelector<HTMLElement>('[tabindex="0"]')
+        ?.focus({ preventScroll: true });
+  }, [isShown]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -412,17 +453,26 @@ export function DatePicker({
     }
 
     /**
-     * Closes the calendar on Escape.
-     * @param {KeyboardEvent} event - The originating keyboard event
+     * Closes the calendar on Escape, without also closing a dialog around it,
+     * and keeps Tab inside it, since it is drawn at the end of the page.
+     * @param {globalThis.KeyboardEvent} event - The originating keyboard event
      * @returns {void}
      */
-    function handleKeyDown(event: KeyboardEvent): void {
-      if (event.key === "Escape") setIsOpen(false);
+    function handleKeyDown(event: globalThis.KeyboardEvent): void {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setIsOpen(false);
+        return;
+      }
+      keepTabWithin(event, panelRef.current);
     }
 
+    const panel = panelRef;
+    const trigger = triggerRef.current;
     document.addEventListener("pointerdown", handlePointerDown);
     document.addEventListener("keydown", handleKeyDown);
     return () => {
+      if (panel.current?.contains(document.activeElement)) trigger?.focus();
       document.removeEventListener("pointerdown", handlePointerDown);
       document.removeEventListener("keydown", handleKeyDown);
     };
@@ -444,13 +494,16 @@ export function DatePicker({
     );
   }
 
-  const formattedValue = selected ? VALUE_FORMAT.format(selected) : "";
+  const formattedValue = selected
+    ? formatDateMedium(`${datePart}T00:00:00`, currLanguage)
+    : "";
   return (
     <div className="editor-field date-picker">
       <span className="editor-field__label">{label}</span>
       <div className="date-picker__control" ref={controlRef}>
         <button
           aria-expanded={isOpen}
+          aria-haspopup="dialog"
           aria-label={`${label}${formattedValue ? `, ${formattedValue}` : ""}`}
           className={classNames(
             "editor-field__control",
@@ -458,6 +511,7 @@ export function DatePicker({
             !formattedValue && "date-picker__trigger--empty",
           )}
           onClick={() => setIsOpen(!isOpen)}
+          ref={triggerRef}
           type="button"
         >
           <svg
@@ -495,10 +549,12 @@ export function DatePicker({
             {isOpen && position ? (
               <m.div
                 animate="animate"
+                aria-label={label}
                 className="date-picker__panel"
                 exit="exit"
                 initial="initial"
                 ref={panelRef}
+                role="dialog"
                 style={anchoredMenuStyle(position)}
                 variants={menuVariants}
               >

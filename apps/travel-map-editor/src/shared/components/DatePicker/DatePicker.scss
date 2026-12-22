@@ -52,6 +52,7 @@
   }
 
   &__clear {
+    @include m.hit-area();
     position: absolute;
     right: 0.4rem;
     display: flex;
@@ -209,7 +210,7 @@
   }
 
   &--selected {
-    background-color: v.$accent !important;
+    background-color: v.$accentFill !important;
     color: v.$onAccent !important;
     font-weight: 700;
   }

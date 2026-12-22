@@ -1,4 +1,5 @@
 import { Button } from "@travelmap/ui/components/Button/Button";
+import { PageHeading } from "@travelmap/ui/components/PageHeading/PageHeading";
 import { useLanguage } from "@travelmap/ui/hooks/useLanguage";
 import { Component, PropsWithChildren, ReactNode } from "react";
 import { Link } from "react-router";
@@ -16,7 +17,7 @@ function CrashedScreen({ onRetry }: { onRetry: () => void }): ReactNode {
   return (
     <div className="editor__screen">
       <div className="editor__empty" role="alert">
-        <h1>{t("app.crashed")}</h1>
+        <PageHeading name={t("app.crashed")} />
         <p>{t("app.crashedHint")}</p>
         <Button onClick={onRetry} variant="primary">
           {t("app.tryAgain")}

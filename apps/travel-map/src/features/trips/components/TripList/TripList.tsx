@@ -10,7 +10,7 @@ import { formatDateRangeShort } from "@travelmap/ui/i18n/date";
 import { easeOut } from "@travelmap/ui/lib/motion";
 import { bucketOf, bucketYears, fitSlots } from "@travelmap/ui/lib/yearBuckets";
 import { AnimatePresence, m, Variants } from "framer-motion";
-import { ReactNode, useRef, useState } from "react";
+import { ReactNode, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 
 import { TripPhotoCard } from "@/shared/components/TripPhotoCard/TripPhotoCard";
@@ -79,7 +79,7 @@ function TripCard({ trip, isYearShown, onOpen }: TripCardProps): ReactNode {
       : dates;
 
   return (
-    <li className="trip-list__item">
+    <li className="trip-list__item" data-trip={trip.id}>
       <TripPhotoCard meta={meta} onOpen={() => onOpen(trip)} trip={trip} />
     </li>
   );
@@ -100,6 +100,8 @@ export function TripList(): ReactNode {
   const navigate = useNavigate();
   const { selectedTrip, setSelectedTrip } = useMapInteraction();
   const bodyRef = useRef<HTMLDivElement>(null);
+  /* The trip just closed, whose card takes focus back; it is not open any more. */
+  const [closedTripId] = useState(selectedTrip?.id);
   const [slots, setSlots] = useState(DEFAULT_SLOTS);
   const [selection, setSelection] = useState({
     direction: 0,
@@ -110,6 +112,21 @@ export function TripList(): ReactNode {
     (selection.year === undefined
       ? undefined
       : bucketOf(buckets, selection.year)) ?? buckets[0];
+
+  useEffect(() => {
+    if (!closedTripId) return;
+    setSelectedTrip(null);
+    const body = bodyRef.current;
+    const card = body?.querySelector<HTMLElement>(
+      `[data-trip="${CSS.escape(closedTripId)}"] button`,
+    );
+    if (!body || !card) return;
+    /* Scrolled by hand: the browser would also scroll the sheet around it. */
+    card.focus({ preventScroll: true });
+    const { bottom, top } = card.getBoundingClientRect();
+    const view = body.getBoundingClientRect();
+    body.scrollTop += (top + bottom - view.top - view.bottom) / 2;
+  }, [closedTripId, setSelectedTrip]);
 
   /**
    * Shows a trip's route on the map and opens its itinerary.

@@ -125,7 +125,9 @@ describe("page loading handoff", () => {
           );
           expect(container.querySelector('[role="radiogroup"]')).toBe(switcher);
         }
-        for (const surface of container.querySelectorAll("main, main > div")) {
+        for (const surface of container.querySelectorAll(
+          ".map-shell__page, .map-shell__page > div",
+        )) {
           expect(getComputedStyle(surface).opacity).not.toBe("0");
         }
       } finally {

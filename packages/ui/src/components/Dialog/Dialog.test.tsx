@@ -61,6 +61,49 @@ describe("Dialog", () => {
     expect(dialog.open).toBe(true);
   });
 
+  it("gives focus back to the control that opened it", () => {
+    const opener = document.createElement("button");
+    document.body.append(opener);
+    opener.focus();
+    const { unmount } = render(
+      <Dialog onClose={() => undefined} title="Add place">
+        <input aria-label="Name" />
+      </Dialog>,
+    );
+    screen.getByRole("textbox").focus();
+    unmount();
+    expect(document.activeElement).toBe(opener);
+    opener.remove();
+  });
+
+  it("falls back to the page's heading once that control is gone", () => {
+    const { rerender } = render(
+      <main>
+        <h1 tabIndex={-1}>Trips</h1>
+        <button type="button">Delete</button>
+      </main>,
+    );
+    screen.getByRole("button").focus();
+    rerender(
+      <main>
+        <h1 tabIndex={-1}>Trips</h1>
+        <button type="button">Delete</button>
+        <Dialog onClose={() => undefined} title="Sure?">
+          <input aria-label="Name" />
+        </Dialog>
+      </main>,
+    );
+    screen.getByRole("textbox").focus();
+    rerender(
+      <main>
+        <h1 tabIndex={-1}>Trips</h1>
+      </main>,
+    );
+    expect(document.activeElement).toBe(
+      screen.getByRole("heading", { name: "Trips" }),
+    );
+  });
+
   it("shows its actions in a strip along its foot", () => {
     render(
       <Dialog

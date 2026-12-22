@@ -97,7 +97,7 @@
     padding: 0.0625rem 0.4rem;
     border-radius: 62rem;
     background: v.$accentSoft;
-    color: v.$accent;
+    color: v.$accentInk;
     font-size: v.$caption;
     font-weight: 600;
   }
@@ -168,7 +168,7 @@
     }
 
     &--selected {
-      background: v.$accent;
+      background: v.$accentFill;
       color: v.$onAccent;
     }
   }

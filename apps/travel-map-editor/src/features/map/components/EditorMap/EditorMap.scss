@@ -10,6 +10,8 @@
   &__pin {
     @include m.bare-button();
     @include m.transition(transform, v.$durationFast);
+    @include m.hit-area();
+    position: relative;
     display: grid;
     place-items: center;
     border-radius: 50%;

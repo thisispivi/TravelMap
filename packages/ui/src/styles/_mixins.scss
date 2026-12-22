@@ -105,6 +105,22 @@
   }
 }
 
+/*
+ * Grows what can be pressed to 24px, the least WCAG 2.2 asks for, without
+ * changing how a small control looks. The control has to be positioned.
+ */
+@mixin hit-area() {
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 1.5rem);
+    height: max(100%, 1.5rem);
+    transform: translate(-50%, -50%);
+  }
+}
+
 @mixin compact() {
   @media (max-width: calc(#{v.$breakpointCompact} - 0.0625rem)) {
     @content;
