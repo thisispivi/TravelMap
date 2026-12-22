@@ -44,6 +44,7 @@ import { applyPlace, PlaceRequest, returnHome } from "../../lib/itinerary";
 import { ImportDialog } from "../ImportDialog/ImportDialog";
 import { SeverityIcon } from "../IssueList/IssueList";
 import { TripStory } from "../TripStory/TripStory";
+import { useWorkspaceShortcuts } from "./Workspace.shortcuts";
 import { Selection, useTripWorkspace } from "./Workspace.state";
 
 /**
@@ -209,33 +210,12 @@ export function Workspace({ file }: WorkspaceProps): ReactNode {
     }
   }
 
-  useEffect(() => {
-    /**
-     * Wires the editing shortcuts that have no on-screen equivalent worth
-     * reaching for mid-keystroke.
-     * @param {KeyboardEvent} event - The key press
-     * @returns {void}
-     */
-    function handleKeyDown(event: KeyboardEvent): void {
-      const isTyping =
-        event.target instanceof HTMLElement &&
-        ["INPUT", "TEXTAREA", "SELECT"].includes(event.target.tagName);
-      if (!(event.ctrlKey || event.metaKey)) {
-        if (event.key.toLowerCase() === "n" && !isTyping) {
-          event.preventDefault();
-          requestPlace({ kind: "travel" });
-        }
-        return;
-      }
-      if (event.key.toLowerCase() !== "z") return;
-      event.preventDefault();
-      if (event.shiftKey) redoEdit();
-      else undoEdit();
-    }
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [redoEdit, undoEdit]);
+  useWorkspaceShortcuts({
+    onAddPlace: () => requestPlace({ kind: "travel" }),
+    onRedo: redoEdit,
+    onUndo: undoEdit,
+    trip,
+  });
 
   useEffect(
     () =>

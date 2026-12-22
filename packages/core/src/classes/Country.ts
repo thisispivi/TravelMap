@@ -42,7 +42,6 @@ export class Country {
   continent: Continent;
   currency?: Currency;
   color: ColorData;
-  borderColor: string;
   fillColor: string;
   passportCover: PassportCover;
   stamp: Stamp;
@@ -61,7 +60,6 @@ export class Country {
     this.continent = continent;
     this.currency = entry.currency;
     this.color = entry.color;
-    this.borderColor = new Color(entry.color).toHSL();
     this.fillColor = new Color(entry.color).toHSLA(0.6);
     this.passportCover = entry.passportCover ?? "red";
     this.stamp = new Stamp(id, entry.stamp);

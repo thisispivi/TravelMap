@@ -49,7 +49,6 @@ export class City implements CityInterface {
   country: Country;
   id: string;
   isLived?: boolean | undefined;
-  mapCoordinates: [number, number];
   minMarkerScale?: number;
   name: string;
   nameByLocale?: Record<string, string>;
@@ -65,7 +64,6 @@ export class City implements CityInterface {
     this.country = cityData.country;
     this.id = cityData.id ?? cityData.name;
     this.isLived = cityData.isLived;
-    this.mapCoordinates = this.getMapCoordinates(this.coordinates);
     this.minMarkerScale = cityData.minMarkerScale;
     this.name = cityData.name;
     this.nameByLocale = cityData.nameByLocale;
@@ -75,25 +73,14 @@ export class City implements CityInterface {
   }
 
   /**
-   * Returns coordinates in MapLibre's longitude-latitude order.
-   * @param {[number, number]} coordinates - The longitude and latitude
-   * @returns {[number, number]} The unchanged MapLibre coordinates
-   */
-  getMapCoordinates(coordinates: [number, number]): [number, number] {
-    const [x, y] = coordinates;
-    return [x, y];
-  }
-
-  /**
    * Resolves a city background image from a cyclic travel index.
    * @param {number} index - The travel index used to select an image
    * @returns {string | null} The CDN image source, or null when none exist
    */
   getBackgroundImgSourceByIndex(index: number): string | null {
-    if (this.backgroundImgSources.length === 0) return null;
-    return mediaUrl(
-      this.backgroundImgSources[index % this.backgroundImgSources.length],
-    );
+    const source =
+      this.backgroundImgSources[index % this.backgroundImgSources.length];
+    return source === undefined ? null : mediaUrl(source);
   }
 
   /**

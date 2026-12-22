@@ -91,7 +91,13 @@ export function PlacesIndex(): ReactNode {
     >
       <div className="places-index">
         {groups.length === 0 ? (
-          <EmptyState message={t("library.noMatches")} />
+          <EmptyState
+            message={t(
+              dataset.cities.length > 0
+                ? "library.noMatches"
+                : "library.noPlaces",
+            )}
+          />
         ) : (
           groups.map(({ countryId, name, cities }) => (
             <section className="places-index__country" key={countryId}>

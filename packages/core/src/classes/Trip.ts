@@ -382,16 +382,11 @@ export class Trip {
    */
   getRouteLines(): [number, number][] {
     return this.getLegs().flatMap((leg) => {
-      const cities = [leg.from, ...leg.via, leg.to];
-      return cities
-        .slice(0, -1)
-        .flatMap((city, index) => [
-          [city.coordinates[0], city.coordinates[1]] as [number, number],
-          [
-            cities[index + 1].coordinates[0],
-            cities[index + 1].coordinates[1],
-          ] as [number, number],
-        ]);
+      const stops = [...leg.via, leg.to];
+      return [leg.from, ...leg.via].flatMap((city, index) => {
+        const next = stops[index];
+        return next ? [city.coordinates, next.coordinates] : [];
+      });
     });
   }
 

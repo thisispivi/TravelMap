@@ -24,9 +24,10 @@ drift apart.
 
 For application changes, run `pnpm check` from the repository root. It runs
 typecheck, lint, formatting, tests, and dead-code analysis across every
-workspace project, plus the React Doctor scan of both apps. Also run `pnpm build`
-when behavior, dependencies, configuration, routing, or production output can be
-affected.
+workspace project, plus the React Doctor scan of both apps and the dependency
+audit. Also run `pnpm build` when behavior, dependencies, configuration, routing,
+or production output can be affected. The pre-push hook runs only the types and
+the tests; CI runs everything.
 
 Never use real credentials or upload media merely to verify a code change.
 

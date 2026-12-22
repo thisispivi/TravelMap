@@ -320,11 +320,36 @@ pnpm deploy:pages
 This builds the site and pushes it to the `gh-pages` branch. The custom domain
 comes from the **domain** field in Settings.
 
+Only a released version can be published, so the site always matches a tag:
+
+1. Raise `version` in `apps/travel-map/package.json` in the same pull request
+   as your change, and merge it into `main`.
+2. Wait for the CI and Release workflows. Release tags the version and creates
+   the GitHub release once CI passes.
+3. Run `git switch main` and `git pull`, then `pnpm deploy:pages`. It stops,
+   saying why, unless `main` is clean, matches GitHub, and its version is
+   released.
+
+**In a fork**, GitHub turns workflows off. Open the **Actions** tab and enable
+them before your first release. New trips in `data/` are not in git, so they
+need no new version: run `pnpm deploy:pages` again.
+
+### Going back to an earlier version
+
+`gh-pages` keeps no history, so there is nothing to switch back to there.
+Publish the old code as a new version:
+
+1. Undo the change with `git revert <commit>` on a branch.
+2. Raise `version` again; a version that already has a tag is not released
+   twice.
+3. Merge it, wait for the release, and run `pnpm deploy:pages`.
+
+If the content is what went wrong, restore a snapshot in the editor
+(**Settings → Backups**) and publish again. No new version is needed.
+
 The site's Settings page shows which build is live, such as
-`v1.0.0 · abc1234 · 1 Nov 2026`. The build fills in the commit and date; to
-publish a new version number, change `version` in
-`apps/travel-map/package.json` first. A Docker build has no git history, so its
-line leaves the commit out.
+`v1.0.0 · abc1234 · 1 Nov 2026`. The build fills in the commit and date. A Docker
+build has no git history, so its line leaves the commit out.
 
 Before publishing, decide where photos should come from. GitHub Pages serves
 only the site, so `VITE_CDN_PATH` must point at BunnyCDN (or another host). A

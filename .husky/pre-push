@@ -1,4 +1,4 @@
 #!/usr/bin/env sh
-pnpm check
-pnpm build
+pnpm typecheck
+pnpm test
 

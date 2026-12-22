@@ -91,7 +91,11 @@ export function WorldCitySearch({
     items: visible,
     itemToKey: (city) => city?.key,
     itemToString: (city) => city?.name ?? "",
-    onInputValueChange: ({ inputValue }) => setTerm(inputValue ?? ""),
+    onInputValueChange: ({ inputValue, type }) => {
+      /* Typing is read from the field itself: this runs after a render, and would overwrite letters typed since. */
+      if (type !== useCombobox.stateChangeTypes.InputChange)
+        setTerm(inputValue ?? "");
+    },
     onSelectedItemChange: ({ selectedItem }) => {
       if (!selectedItem) return;
       onSelect(selectedItem);
@@ -109,6 +113,7 @@ export function WorldCitySearch({
         <input
           className="editor-field__control world-city-search__input"
           {...getInputProps({
+            onChange: (event) => setTerm(event.currentTarget.value),
             placeholder: t("worldCitySearch.placeholder"),
           })}
         />

@@ -26,8 +26,6 @@
     "title": "Viaggi",
     "empty": "Ancora nessun viaggio.",
     "notFound": "Questo viaggio non esiste.",
-    "yearCount_one": "{{count}} viaggio",
-    "yearCount_other": "{{count}} viaggi",
     "chooseYear": "Scegli un anno",
     "orEarlier": "{{year}} e precedenti"
   },

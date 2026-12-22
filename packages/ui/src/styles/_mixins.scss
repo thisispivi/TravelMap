@@ -36,6 +36,14 @@
   box-shadow: v.$glassShadow;
 }
 
+/* A control lying on a photo: tinted, and blurring what is under it. */
+@mixin over-media($tint) {
+  background: $tint;
+  -webkit-backdrop-filter: blur(0.5rem);
+  backdrop-filter: blur(0.5rem);
+  color: var(--c-on-media);
+}
+
 /* A solid card inside a panel, drawn like a boarding pass. */
 @mixin pass-card() {
   background: v.$card;
