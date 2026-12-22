@@ -14,7 +14,7 @@ import { ReactNode } from "react";
 
 import { useShowCity } from "../../hooks/useShowCity";
 import { kilometresIn } from "../../lib/kilometres";
-import { RecordHolder, RecordId, TravelRecord } from "../../lib/records";
+import { RecordId, TravelRecord } from "../../lib/records";
 import { stats } from "../../lib/stats";
 import { PlaceNames } from "../PlaceNames/PlaceNames";
 import { Record } from "../Record/Record";
@@ -39,15 +39,15 @@ interface TravelRecordRowProps {
 
 /**
  * TravelRecordRow component
- * A computed record in words: the figure, who holds it, the runner-up beneath,
- * leading to the holder's place or trip.
+ * A computed record in words: the figure, who holds it, leading
+ * to to the holder's place or trip.
  * @component
  * @param {TravelRecordRowProps} props - The row props
  * @param {TravelRecord} props.record - The record
  * @returns {ReactNode} The record row
  */
 function TravelRecordRow({ record }: TravelRecordRowProps): ReactNode {
-  const { id, unit, best, runnerUp } = record;
+  const { id, unit, best } = record;
   const { t, currLanguage } = useLanguage(["home"]);
   const { showCity } = useShowCity();
   const Icon = RECORD_ICONS[id];
@@ -59,20 +59,6 @@ function TravelRecordRow({ record }: TravelRecordRowProps): ReactNode {
    */
   const figure = (value: number): string =>
     unit === "km" ? kilometresIn(value, currLanguage) : formatDuration(value);
-
-  /**
-   * Names who holds a record: the ride or layover, else the place, else the trip.
-   * @param {RecordHolder} holder - The holder
-   * @returns {string} Its name
-   */
-  const subject = (holder: RecordHolder): string =>
-    holder.route
-      ? holder.route
-          .map((stop) => stop.getLocalizedName(currLanguage))
-          .join(" → ")
-      : (holder.city?.getLocalizedName(currLanguage) ??
-        holder.trip?.getLocalizedTitle(currLanguage) ??
-        "");
 
   const { city, trip } = best;
 
@@ -87,11 +73,6 @@ function TravelRecordRow({ record }: TravelRecordRowProps): ReactNode {
       icon={<Icon aria-hidden="true" />}
       label={t(`stats.${id}`)}
       onPress={city ? () => showCity(city) : undefined}
-      runnerUp={
-        runnerUp
-          ? `${t("stats.runnerUp")} · ${subject(runnerUp)} · ${figure(runnerUp.value)}`
-          : undefined
-      }
       to={trip && !city ? `/trip/${encodeURIComponent(trip.id)}` : undefined}
       value={figure(best.value)}
     />

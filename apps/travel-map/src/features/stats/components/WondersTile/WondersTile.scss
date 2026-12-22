@@ -2,16 +2,26 @@
 @use "mixins" as m;
 
 .stats-tile {
-  &__wonders-count {
-    @include m.figure();
-    color: v.$ink;
-    font-size: v.$headingLg;
+  &__wonders-dots {
+    display: flex;
+    gap: v.$space2;
+  }
+
+  &__wonders-dot {
+    width: 0.875rem;
+    height: 0.875rem;
+    border: 0.125rem solid v.$green;
+    border-radius: 50%;
+
+    &--filled {
+      background: v.$green;
+    }
   }
 
   &__wonders {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
-    gap: v.$space2;
+    grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+    gap: v.$space3 v.$space2;
     list-style: none;
   }
 
@@ -20,61 +30,61 @@
   }
 
   &__wonder {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: v.$space1 v.$space3;
-    padding: v.$space2 v.$space3;
-    border-radius: v.$radiusSm;
-    background: v.$cardSunken;
-    color: v.$ink2;
+    gap: v.$space1;
+    color: v.$ink3;
+    font-size: v.$caption;
+    font-weight: 650;
+    text-align: center;
 
     &--seen {
-      background: v.$greenSoft;
       color: v.$ink;
     }
   }
 
-  &__wonder-icon {
+  &__wonder-disc {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    font-size: 1.75rem;
+    border-radius: 50%;
+    background: v.$cardSunken;
+
+    img,
+    > span {
+      filter: grayscale(1);
+      opacity: 0.6;
+    }
+
+    .stats-tile__wonder--seen & {
+      background: v.$greenSoft;
+
+      img,
+      > span {
+        filter: none;
+        opacity: 1;
+      }
+    }
+  }
+
+  &__wonder-check {
+    position: absolute;
+    right: 0;
+    bottom: 0;
     width: 1rem;
     height: 1rem;
-    color: v.$ink3;
-
-    .stats-tile__wonder--seen & {
-      color: v.$greenInk;
-    }
+    padding: 0.125rem;
+    border-radius: 50%;
+    background: v.$green;
+    color: v.$onAccent;
   }
 
-  &__wonder-name {
-    display: inline-flex;
-    align-items: center;
-    gap: v.$space2;
-    min-width: 0;
-    font-weight: 650;
-  }
-
-  &__wonder-status {
-    font-size: v.$caption;
-    color: v.$ink3;
-
-    .stats-tile__wonder--seen & {
-      color: v.$greenInk;
-    }
-  }
-
-  &__wonder-trips {
-    display: flex;
-    flex-wrap: wrap;
-    grid-column: 2 / -1;
-    gap: v.$space1 v.$space3;
-    font-size: v.$caption;
-  }
-
-  &__wonder-trip {
-    color: inherit;
-
-    &:focus-visible {
-      @include m.focus-ring();
-    }
+  &__wonders--ancient {
+    grid-template-columns: 5.5rem;
   }
 }

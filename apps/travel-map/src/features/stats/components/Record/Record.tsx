@@ -9,7 +9,6 @@ import { Link } from "react-router";
  * @property {string} label - What the record is
  * @property {string} value - The record itself
  * @property {ReactNode} [detail] - Who holds it
- * @property {string} [runnerUp] - The next best, as a line under it
  * @property {string} [to] - The trip page it links to
  * @property {() => void} [onPress] - Shows its place on the map
  */
@@ -18,7 +17,6 @@ interface RecordProps {
   label: string;
   value: string;
   detail?: ReactNode;
-  runnerUp?: string;
   to?: string;
   onPress?: () => void;
 }
@@ -33,7 +31,6 @@ interface RecordProps {
  * @param {string} props.label - What the record is
  * @param {string} props.value - The record itself
  * @param {ReactNode} [props.detail] - Who holds it
- * @param {string} [props.runnerUp] - The next best
  * @param {string} [props.to] - The trip page it links to
  * @param {() => void} [props.onPress] - Shows its place on the map
  * @returns {ReactNode} The record row
@@ -43,7 +40,6 @@ export function Record({
   label,
   value,
   detail,
-  runnerUp,
   to,
   onPress,
 }: RecordProps): ReactNode {
@@ -55,9 +51,6 @@ export function Record({
         <span className="stats-tile__record-value">{value}</span>
         {detail ? (
           <span className="stats-tile__record-detail">{detail}</span>
-        ) : null}
-        {runnerUp ? (
-          <span className="stats-tile__record-runner-up">{runnerUp}</span>
         ) : null}
       </span>
     </>

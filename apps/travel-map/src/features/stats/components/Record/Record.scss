@@ -73,15 +73,10 @@
     @include m.figure();
   }
 
-  &__record-detail,
-  &__record-runner-up {
-    color: v.$ink3;
+  &__record-detail {
+    color: v.$ink2;
     font-size: v.$caption;
     font-weight: 600;
     overflow-wrap: anywhere;
-  }
-
-  &__record-detail {
-    color: v.$ink2;
   }
 }

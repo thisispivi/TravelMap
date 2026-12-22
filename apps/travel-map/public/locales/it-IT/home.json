@@ -136,7 +136,6 @@
       "row": "{{type}} {{count}}, {{share}}%, {{km}} km"
     },
     "records": "Record",
-    "runnerUp": "Secondo posto",
     "longestOverland": "Tragitto via terra più lungo",
     "longestLayover": "Scalo più lungo",
     "biggestZoneJump": "Salto di fuso più grande",
@@ -250,7 +249,6 @@
       "count_one": "{{count}} delle {{total}} nuove sette meraviglie vista",
       "count_other": "{{count}} delle {{total}} nuove sette meraviglie viste",
       "seen": "Vista",
-      "notSeen": "Non ancora vista",
       "ancient": "L'unica meraviglia antica ancora in piedi"
     }
   },

@@ -66,21 +66,11 @@ describe("getRecords", () => {
 
   it("picks the longest overland ride by duration", () => {
     expect(record("longestOverland")?.best.value).toBe(900);
-    expect(record("longestOverland")?.runnerUp?.value).toBe(600);
   });
 
-  it("does not make the flight home its own runner-up", () => {
+  it("picks the longest flight", () => {
     const longest = record("longestFlight");
     expect(longest?.best.value).toBe(16000);
-    expect(longest?.runnerUp?.value).toBe(15000);
-    const { trips: returning } = buildFixture([
-      tripJson("return", "2025-03-01", "2025-03-03", [
-        moveJson({ distanceInKm: 9000, mode: "plane", toId: "istanbul" }),
-        moveJson({ distanceInKm: 9000, mode: "plane", toId: "cagliari" }),
-      ]),
-    ]);
-    const [flight] = getRecords({ home: null, lived: [], trips: returning });
-    expect(flight.runnerUp).toBeUndefined();
   });
 
   it("gives a tie to the earliest candidate", () => {
@@ -94,7 +84,6 @@ describe("getRecords", () => {
     ]);
     const [flight] = getRecords({ home: null, lived: [], trips: tied });
     expect(flight.best.trip?.id).toBe("first");
-    expect(flight.runnerUp?.trip?.id).toBe("second");
   });
 
   it("measures the widest gap between clocks within one trip", () => {
@@ -106,7 +95,6 @@ describe("getRecords", () => {
 
   it("finds the furthest city from home, without home itself", () => {
     expect(record("furthestCity")?.best.city?.id).toBe("sydney");
-    expect(record("furthestCity")?.runnerUp?.city?.id).toBe("oslo");
   });
 
   it("hides every record with no inputs", () => {
