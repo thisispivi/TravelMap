@@ -151,6 +151,8 @@
     "chooseFromPhotos": "Scegli dalle foto dei viaggi",
     "chooseFromPhotosHint": "Seleziona una foto allegata a uno dei soggiorni in questa città per spostare la sua versione a piena risoluzione in prima posizione.",
     "noTripPhotos": "Non ci sono ancora foto di galleria collegate a questa città. Puoi comunque inserire qui sotto un percorso relativo al CDN.",
+    "morePhotos_one": "Mostra ancora {{count}} foto",
+    "morePhotos_other": "Mostra ancora {{count}} foto",
     "usePhoto": "Usa la foto {{position}} come sfondo di Luoghi",
     "paths": "Ordine immagini (avanzato)",
     "pathsHint": "Un percorso relativo al CDN per riga. Il primo è lo sfondo di Luoghi; i successivi vengono alternati per le visite ripetute.",

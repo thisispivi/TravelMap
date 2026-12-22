@@ -24,11 +24,14 @@
 
   &__grid {
     display: grid;
-    max-height: 24rem;
-    grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
     gap: 0.65rem;
     padding: 0.15rem;
-    overflow-y: auto;
+  }
+
+  &__more {
+    grid-column: 1 / -1;
+    justify-self: center;
   }
 
   &__option {
