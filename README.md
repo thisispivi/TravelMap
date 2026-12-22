@@ -308,6 +308,11 @@ Made by [Andrea Piras (Pivi)](https://linktree.pivi.dev/) · [GitHub](https://gi
 - Country borders are from [Natural Earth](https://www.naturalearthdata.com/)
   (public domain), via the 1:50m TopoJSON of
   [world-atlas](https://github.com/topojson/world-atlas).
+- The editor's UNESCO checklist uses the site names and countries of the
+  [World Heritage List](https://data.unesco.org/explore/dataset/whc001) from
+  UNESCO DataHub, licensed under
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). HTML markup
+  was removed and the sites were grouped by country.
 - The editor's city search uses
   [all-the-cities](https://github.com/zeke/all-the-cities), built from
   [GeoNames](https://www.geonames.org/) data licensed under
@@ -324,5 +329,5 @@ Made by [Andrea Piras (Pivi)](https://linktree.pivi.dev/) · [GitHub](https://gi
 
 ## License
 
-[MIT](./LICENSE). Country flags keep their own CC BY 4.0 license, as
-[Credits](#credits) describes.
+[MIT](./LICENSE). Country flags keep their own CC BY 4.0 license and the
+UNESCO site list its CC BY-SA 4.0 license, as [Credits](#credits) describes.

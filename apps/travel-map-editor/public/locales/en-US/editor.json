@@ -219,7 +219,12 @@
       "unesco": "UNESCO",
       "backups": "Backups",
       "about": "About"
-    }
+    },
+    "unescoCount": "{{seen}} of {{total}}",
+    "unescoCustomCount": "+ {{extra}} custom",
+    "unescoSearch": "Search sites",
+    "unescoCustom": "Custom site",
+    "unescoAdd": "Add"
   },
   "library": {
     "chooseYear": "Choose a year",
@@ -658,6 +663,7 @@
     "creditLucide": "Icons, ISC License",
     "creditGoogleSans": "Font, SIL Open Font License",
     "credits": "Credits",
-    "opensInNewTab": "{{name}} (opens in a new tab)"
+    "opensInNewTab": "{{name}} (opens in a new tab)",
+    "creditUnesco": "UNESCO World Heritage List, CC BY-SA 4.0"
   }
 }

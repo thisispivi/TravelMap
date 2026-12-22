@@ -219,7 +219,12 @@
       "unesco": "UNESCO",
       "backups": "Backup",
       "about": "Informazioni"
-    }
+    },
+    "unescoCount": "{{seen}} di {{total}}",
+    "unescoCustomCount": "+ {{extra}} personalizzati",
+    "unescoSearch": "Cerca siti",
+    "unescoCustom": "Sito personalizzato",
+    "unescoAdd": "Aggiungi"
   },
   "library": {
     "chooseYear": "Scegli un anno",
@@ -658,6 +663,7 @@
     "creditLucide": "Icone, licenza ISC",
     "creditGoogleSans": "Font, SIL Open Font License",
     "credits": "Riconoscimenti",
-    "opensInNewTab": "{{name}} (si apre in una nuova scheda)"
+    "opensInNewTab": "{{name}} (si apre in una nuova scheda)",
+    "creditUnesco": "Lista del Patrimonio Mondiale UNESCO, CC BY-SA 4.0"
   }
 }

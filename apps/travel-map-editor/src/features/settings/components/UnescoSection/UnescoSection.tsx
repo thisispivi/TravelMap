@@ -1,9 +1,16 @@
+import "./UnescoSection.scss";
+
 import { findCountry, SiteConfig } from "@travelmap/core";
 import { useLanguage } from "@travelmap/ui/hooks/useLanguage";
-import { Dispatch, ReactNode, SetStateAction } from "react";
+import { Dispatch, ReactNode, SetStateAction, useState } from "react";
 
-import { StringListField } from "@/shared/components/Fields/Fields";
+import { TextField } from "@/shared/components/Fields/Fields";
 import { useDataset } from "@/shared/hooks/useDataset";
+
+import catalogue from "../../lib/unescoSites.json";
+import { UnescoCountry } from "./UnescoSection.parts";
+
+const SITES: Readonly<Record<string, readonly string[]>> = catalogue;
 
 /**
  * Properties accepted by the UnescoSection component.
@@ -17,8 +24,8 @@ interface UnescoSectionProps {
 
 /**
  * UnescoSection component
- * The World Heritage sites seen, listed under each country the dataset has a
- * city in.
+ * The World Heritage sites seen, ticked off under each country the dataset has
+ * a city in or already lists a site for.
  * @component
  * @param {UnescoSectionProps} props - The section props
  * @param {SiteConfig} props.value - The settings draft
@@ -31,18 +38,28 @@ export function UnescoSection({
 }: UnescoSectionProps): ReactNode {
   const { t } = useLanguage(["editor"]);
   const dataset = useDataset();
-  const visitedCountryIds = [
-    ...new Set(dataset.cities.map(({ value: city }) => city.countryId)),
+  const [query, setQuery] = useState("");
+  const countryIds = [
+    ...new Set([
+      ...dataset.cities.map(({ value: city }) => city.countryId),
+      ...Object.keys(value.unescoSites ?? {}),
+    ]),
   ].toSorted();
 
   return (
     <section className="editor-panel">
       <h2 className="editor-panel__legend">{t("configScreen.unescoSites")}</h2>
       <p className="editor-panel__hint">{t("configScreen.unescoSitesHint")}</p>
-      {visitedCountryIds.map((countryId) => (
-        <StringListField
+      <TextField
+        label={t("configScreen.unescoSearch")}
+        onChange={setQuery}
+        value={query}
+      />
+      {countryIds.map((countryId) => (
+        <UnescoCountry
+          catalogue={SITES[countryId] ?? []}
           key={countryId}
-          label={findCountry(countryId)?.name ?? countryId}
+          name={findCountry(countryId)?.name ?? countryId}
           onChange={(sites) =>
             onChange((current) => {
               const unescoSites = { ...(current.unescoSites ?? {}) };
@@ -51,7 +68,8 @@ export function UnescoSection({
               return { ...current, unescoSites };
             })
           }
-          value={value.unescoSites?.[countryId]}
+          query={query}
+          visited={value.unescoSites?.[countryId] ?? []}
         />
       ))}
     </section>
