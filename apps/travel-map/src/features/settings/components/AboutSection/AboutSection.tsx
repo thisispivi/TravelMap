@@ -62,6 +62,7 @@ export function AboutSection(): ReactNode {
           currLanguage,
         )}
         linkLabels={{
+          demo: t("settings.about.liveDemo"),
           author: t("settings.about.author"),
           profile: t("settings.about.githubProfile"),
           source: t("settings.about.source"),

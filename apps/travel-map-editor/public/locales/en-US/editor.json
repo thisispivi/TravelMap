@@ -664,6 +664,7 @@
     "creditGoogleSans": "Font, SIL Open Font License",
     "credits": "Credits",
     "opensInNewTab": "{{name}} (opens in a new tab)",
-    "creditUnesco": "UNESCO World Heritage List, CC BY-SA 4.0"
+    "creditUnesco": "UNESCO World Heritage List, CC BY-SA 4.0",
+    "liveDemo": "Live demo"
   }
 }

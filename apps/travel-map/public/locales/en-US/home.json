@@ -316,7 +316,8 @@
       "opensInNewTab": "{{name}} (opens in a new tab)",
       "githubProfile": "GitHub profile",
       "author": "Author",
-      "madeBy": "Made by {{name}}"
+      "madeBy": "Made by {{name}}",
+      "liveDemo": "Live demo"
     }
   },
   "passport": {
