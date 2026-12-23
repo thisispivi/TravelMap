@@ -101,6 +101,20 @@ function referencesOf(trip: TripJson): {
 }
 
 /**
+ * Turns a value into JavaScript source. JSON leaves `<` and the line
+ * separators as they are, which can end a script early.
+ * @param value - The value to write into a generated module
+ * @returns An expression that evaluates to the value
+ */
+function toSource(value: unknown): string {
+  return (JSON.stringify(value) ?? "undefined").replace(
+    /[<\u2028\u2029]/g,
+    (character) =>
+      `\\u${character.charCodeAt(0).toString(16).padStart(4, "0")}`,
+  );
+}
+
+/**
  * Writes the dataset module: the trips that may ship, and only the cities and
  * albums they or the site's own lists refer to. Everything else is left out by
  * name as well as by content, since a file name alone can give a plan away.
@@ -141,14 +155,14 @@ function datasetModule(
   });
 
   return [
-    `export const cities = ${JSON.stringify(cities)};`,
-    `export const config = ${JSON.stringify(config) ?? "undefined"};`,
-    `export const trips = ${JSON.stringify(trips)};`,
-    `export const photoIndex = ${JSON.stringify(Object.fromEntries(albums.map(({ flags, key }) => [key, flags])))};`,
+    `export const cities = ${toSource(cities)};`,
+    `export const config = ${toSource(config)};`,
+    `export const trips = ${toSource(trips)};`,
+    `export const photoIndex = ${toSource(Object.fromEntries(albums.map(({ flags, key }) => [key, flags])))};`,
     "export const manifests = {",
     ...albums.map(
       ({ key, path }) =>
-        `${JSON.stringify(key)}: () => import(${JSON.stringify(`${path.replaceAll("\\", "/")}?photo-manifest`)}).then((module) => module.default),`,
+        `${toSource(key)}: () => import(${toSource(`${path.replaceAll("\\", "/")}?photo-manifest`)}).then((module) => module.default),`,
     ),
     "};",
   ].join("\n");

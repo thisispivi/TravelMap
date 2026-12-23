@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 
-import { build } from "vite";
+import { build, createServer } from "vite";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { photoManifests } from "./photoManifests.ts";
@@ -111,6 +111,27 @@ describe("the published dataset", () => {
       expect(output).toContain(shipped);
     for (const hidden of ["planned", "Secrettown", "Idletown"])
       expect(output).not.toContain(hidden);
+  });
+
+  it("escapes markup in the module without changing the data", async () => {
+    const homeCityId = "</script>\u2028home";
+    write("site.config.json", { homeCityId });
+    const server = await createServer({
+      appType: "custom",
+      configFile: false,
+      logLevel: "silent",
+      plugins: [publishedDataset(join(root, "data"))],
+      root,
+      server: { middlewareMode: true, ws: false },
+    });
+    try {
+      const source = await server.pluginContainer.load("\0virtual:dataset");
+      expect(JSON.stringify(source)).not.toContain("</script>");
+      const dataset = await server.ssrLoadModule("virtual:dataset");
+      expect(dataset.config).toMatchObject({ homeCityId });
+    } finally {
+      await server.close();
+    }
   });
 
   it.each([undefined, "01/09/2027", "2026-13-40"])(
