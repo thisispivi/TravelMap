@@ -13,14 +13,17 @@ mounted while the panel changes; each screen tells the map what to draw
 through `useMapScene` (`shared/context/MapScene.context.tsx`), and the map
 hands presses on its pins, rides and empty ground back to that screen.
 
-| Route                 | Screen                                                 |
-| --------------------- | ------------------------------------------------------ |
-| `/`                   | Every trip, by year, with search and a new-trip dialog |
-| `/trip/:id`           | One trip, edited on its itinerary and drawn on the map |
-| `/places`             | Every place by country, like the site's Places tab     |
-| `/places/cities/:id`  | One city; pressing the map moves it                    |
-| `/companies`          | Transport companies, with their rides on the map       |
-| `/settings/:section?` | The settings list, or one of its pages                 |
+| Route                | Screen                                                     |
+| -------------------- | ---------------------------------------------------------- |
+| `/`                  | Every trip, by year, with search and a new-trip dialog     |
+| `/trip/:id`          | One trip, edited on its itinerary and drawn on the map     |
+| `/places`            | Every place by country, like the site's Places tab         |
+| `/places/cities/:id` | One city; pressing the map moves it                        |
+| `/companies`         | Transport companies, with their rides on the map           |
+| `/places/roles`      | Home, former homes, future cities and nationality          |
+| `/places/unesco`     | The World Heritage sites visited                           |
+| `/site/:section?`    | The site's details, its languages, and where its map opens |
+| `/settings`          | The editor's theme, motion and language, backups, About    |
 
 `app/routing/EditorRoutes.tsx` maps these routes to screens. The editor uses
 plain URLs (`BrowserRouter`) because it only ever runs on its dev server,
@@ -29,7 +32,7 @@ unlike the statically hosted site.
 ## What it shares with the site
 
 Everything both apps draw comes from `@travelmap/ui`: the rail, buttons,
-dialogs, panel headers, the map base and its route lines, the design tokens,
+the settings cards, dialogs, panel headers, the map base and its route lines, the design tokens,
 the translations' `common` namespace, the flags and the map glyphs. The domain
 model, schemas and validation come from `@travelmap/core`. The editor keeps
 only what is about authoring: its forms, the itinerary, the document store,

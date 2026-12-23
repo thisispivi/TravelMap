@@ -111,13 +111,15 @@ export function PhotosField({
             value={photoRange?.from}
           />
           <NumberField
-            hint={t("stepFields.photoRangeHint")}
             label={t("stepFields.photoTo")}
             min={1}
             onChange={(to) => changeRange({ ...photoRange, to })}
             step="1"
             value={photoRange?.to}
           />
+          <p className="editor-field__hint photos-field__range-hint">
+            {t("stepFields.photoRangeHint")}
+          </p>
         </div>
       ) : null}
       {isUploading ? (

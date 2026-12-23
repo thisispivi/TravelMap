@@ -1,11 +1,12 @@
 import "./SegmentedControl.scss";
 
-import { classNames } from "@travelmap/ui/lib/classNames";
-import { radioTarget } from "@travelmap/ui/lib/keyboard";
-import { panelSpring } from "@travelmap/ui/lib/motion";
 import { m } from "framer-motion";
 import { LucideIcon } from "lucide-react";
 import { KeyboardEvent, ReactNode } from "react";
+
+import { classNames } from "../../lib/classNames";
+import { radioTarget } from "../../lib/keyboard";
+import { panelSpring } from "../../lib/motion";
 
 /**
  * One choice in a segmented control.

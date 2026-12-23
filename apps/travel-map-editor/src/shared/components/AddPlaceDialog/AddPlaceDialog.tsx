@@ -135,7 +135,6 @@ export function AddPlaceDialog({
     >
       {dataset.cities.length > 0 ? (
         <Combobox
-          hint={t("addPlace.existingHint")}
           label={t("addPlace.existing")}
           onChange={(cityId) => {
             if (!cityId) return;

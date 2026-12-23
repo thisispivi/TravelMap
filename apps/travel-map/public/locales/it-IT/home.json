@@ -247,24 +247,6 @@
     }
   },
   "settings": {
-    "title": "Impostazioni",
-    "appearance": {
-      "title": "Aspetto",
-      "theme": "Tema",
-      "themes": {
-        "light": "Chiaro",
-        "dark": "Scuro",
-        "system": "Sistema"
-      },
-      "motion": "Animazioni",
-      "motions": {
-        "system": "Come il sistema",
-        "reduce": "Riduci animazioni"
-      }
-    },
-    "language": {
-      "title": "Lingua"
-    },
     "kiosk": {
       "title": "Modalità chiosco",
       "hint": "Per un touchscreen o uno schermo: dopo un po' che nessuno lo usa, la mappa lascia il posto a una presentazione delle foto dei viaggi. Un tocco, un clic o un tasto riportano la mappa esattamente com'era.",

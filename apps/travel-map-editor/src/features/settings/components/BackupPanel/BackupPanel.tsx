@@ -1,6 +1,7 @@
 import "./BackupPanel.scss";
 
 import { Button } from "@travelmap/ui/components/Button/Button";
+import { SettingsSection } from "@travelmap/ui/components/SettingsSection/SettingsSection";
 import { useLanguage } from "@travelmap/ui/hooks/useLanguage";
 import { Download, RotateCcw, ShieldPlus } from "lucide-react";
 import { ReactNode, useEffect, useState } from "react";
@@ -18,14 +19,21 @@ import { errorText } from "@/shared/lib/editorError";
 /**
  * Turns a snapshot file name back into something readable.
  * @param {string} name - The stored snapshot name
- * @returns {string} A local date and the reason it was taken
+ * @param {string} locale - Locale the date is written in
+ * @returns {string} The local date and time, and the reason it was taken
  */
-function describeSnapshot(name: string): string {
+function describeSnapshot(name: string, locale: string): string {
   const match =
     /^(\d{4}-\d{2}-\d{2})T(\d{2})-(\d{2})-(\d{2})-\d+Z-(.*)\.json$/.exec(name);
   if (!match) return name;
   const [, date, hours, minutes, seconds, reason] = match;
-  return `${date} ${hours}:${minutes}:${seconds} — ${reason?.replace(/-/g, " ")}`;
+  const takenAt = new Date(`${date}T${hours}:${minutes}:${seconds}Z`);
+  const when = takenAt.toLocaleString(locale, {
+    dateStyle: "medium",
+    hourCycle: "h23",
+    timeStyle: "short",
+  });
+  return `${when}, ${reason?.replace(/-/g, " ")}`;
 }
 
 /**
@@ -37,7 +45,7 @@ function describeSnapshot(name: string): string {
  * @returns {ReactNode} The backup panel
  */
 export function BackupPanel(): ReactNode {
-  const { t } = useLanguage(["editor"]);
+  const { t, currLanguage } = useLanguage(["editor"]);
   const { showToast } = useToast();
   const [names, setNames] = useState<string[]>([]);
   const [message, setMessage] = useState("");
@@ -92,7 +100,7 @@ export function BackupPanel(): ReactNode {
     }
   }
   return (
-    <section className="editor-panel backup-panel">
+    <SettingsSection title={t("backup.title")}>
       {confirmDialog}
       <p className="editor-panel__hint">{t("backup.hint")}</p>
       <div className="backup-panel__actions">
@@ -114,7 +122,7 @@ export function BackupPanel(): ReactNode {
           {names.map((name) => (
             <li className="backup-panel__entry" key={name}>
               <span className="backup-panel__name">
-                {describeSnapshot(name)}
+                {describeSnapshot(name, currLanguage)}
               </span>
               <Button
                 onClick={() =>
@@ -124,7 +132,7 @@ export function BackupPanel(): ReactNode {
                     message: t("confirm.restore.message"),
                     onConfirm: () => handleRestore(name),
                     title: t("confirm.restore.title", {
-                      name: describeSnapshot(name),
+                      name: describeSnapshot(name, currLanguage),
                     }),
                   })
                 }
@@ -136,6 +144,6 @@ export function BackupPanel(): ReactNode {
           ))}
         </ul>
       )}
-    </section>
+    </SettingsSection>
   );
 }

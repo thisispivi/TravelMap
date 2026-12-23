@@ -32,11 +32,6 @@
   },
   "tripCount_one": "{{count}} viaggio",
   "tripCount_other": "{{count}} viaggi",
-  "theme": {
-    "switchToLight": "Passa alla modalità chiara",
-    "switchToDark": "Passa alla modalità scura"
-  },
-  "language": "Cambia lingua",
   "wonders": {
     "greatWall": "Grande Muraglia cinese",
     "petra": "Petra",
@@ -66,5 +61,25 @@
     "madeBy": "Creato da {{name}}",
     "liveDemo": "Demo online",
     "creditUnesco": "Lista del Patrimonio Mondiale, CC BY-SA 4.0"
+  },
+  "settings": {
+    "title": "Impostazioni",
+    "appearance": {
+      "title": "Aspetto",
+      "theme": "Tema",
+      "themes": {
+        "light": "Chiaro",
+        "dark": "Scuro",
+        "system": "Sistema"
+      },
+      "motion": "Animazioni",
+      "motions": {
+        "system": "Come il sistema",
+        "reduce": "Riduci animazioni"
+      }
+    },
+    "language": {
+      "title": "Lingua"
+    }
   }
 }

@@ -1,4 +1,5 @@
 import { City, Trip } from "@travelmap/core";
+import { ResponsiveType } from "@travelmap/ui/hooks/useResponsive";
 import { remToPx } from "@travelmap/ui/lib/rem";
 import variables from "@travelmap/ui/styles/_variables.module.scss";
 import { LngLatBounds, type PaddingOptions } from "maplibre-gl";
@@ -8,7 +9,6 @@ import {
   SHEET_HALF_HIDDEN_SHARE,
   SHEET_PEEK_REM,
 } from "@/shared/components/BottomSheet/BottomSheet.metrics";
-import { ResponsiveType } from "@/shared/hooks/useResponsive";
 
 export const CAMERA_DURATION_MS = 1100;
 export const MAPLIBRE_MIN_ZOOM = 0;

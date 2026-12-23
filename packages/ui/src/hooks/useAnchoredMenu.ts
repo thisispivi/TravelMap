@@ -55,7 +55,7 @@ export interface AnchoredMenuState {
 }
 
 const MENU_GAP_REM = 0.25;
-const MENU_MAX_HEIGHT_REM = 22;
+const MENU_MAX_HEIGHT_REM = 24;
 
 /**
  * Measures an anchor and places the menu under it, or above it when below

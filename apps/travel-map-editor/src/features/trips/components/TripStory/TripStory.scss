@@ -8,21 +8,13 @@ $nodeSize: 1.75rem;
   flex-direction: column;
   gap: v.$space4;
 
+  &__clear-focus {
+    align-self: flex-start;
+  }
+
   &__details {
     @include m.pass-card();
-  }
-
-  &__details-summary {
-    padding: v.$space3 v.$space4;
-    font-weight: 650;
-    cursor: pointer;
-  }
-
-  &__details-body {
-    display: flex;
-    flex-direction: column;
-    gap: v.$space3;
-    padding: 0 v.$space4 v.$space4;
+    overflow: hidden;
   }
 
   &__start {

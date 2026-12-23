@@ -3,7 +3,10 @@ import "./StoryChapter.scss";
 import { IssueSeverity } from "@travelmap/core";
 import { CoverImage } from "@travelmap/ui/components/CoverImage/CoverImage";
 import { classNames } from "@travelmap/ui/lib/classNames";
+import { ChevronDown } from "lucide-react";
 import { ReactNode } from "react";
+
+import { Collapse } from "@/shared/components/Collapse/Collapse";
 
 /**
  * Properties accepted by the StoryChapter component.
@@ -98,6 +101,10 @@ export function StoryChapter({
               <span className="story-chapter__eyebrow">{eyebrow}</span>
               <span className="story-chapter__title">{title}</span>
             </span>
+            <ChevronDown
+              aria-hidden="true"
+              className="story-chapter__chevron"
+            />
           </button>
           {action ? (
             <span className="story-chapter__action">{action}</span>
@@ -105,11 +112,10 @@ export function StoryChapter({
           {problems ? (
             <div className="story-chapter__problems">{problems}</div>
           ) : null}
-          {isOpen ? (
+          <Collapse isOpen={!isOpen}>{summary}</Collapse>
+          <Collapse isOpen={Boolean(isOpen)}>
             <div className="story-chapter__body">{children}</div>
-          ) : (
-            summary
-          )}
+          </Collapse>
         </div>
       ) : (
         <div className="story-chapter__journey">

@@ -51,8 +51,12 @@
     top: v.$shellGap;
     right: v.$shellGap;
 
-    /* Beside the back link, clear of the title; a failure needs more room. */
+    /*
+     * Between the back link and the menu, clear of the title; a failure needs
+     * more room.
+     */
     @include m.compact() {
+      right: calc(#{v.$shellGap} + 2.75rem);
       top: calc(#{v.$space3} + env(safe-area-inset-top, 0rem));
 
       &:has(.save-chip--idle) {
@@ -62,6 +66,7 @@
       &:has(.save-chip--failed) {
         top: auto;
         bottom: calc(#{v.$tabBarHeight} + #{v.$space2});
+        right: v.$shellGap;
         left: v.$shellGap;
       }
     }

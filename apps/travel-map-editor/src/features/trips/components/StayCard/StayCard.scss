@@ -67,28 +67,15 @@
     display: grid;
     grid-template-columns: minmax(10rem, 1.4fr) 1fr 1.2fr;
     align-items: start;
-    gap: 0.75rem;
+    gap: v.$space4 v.$space3;
 
     > :first-child,
     > .editor-field--checkbox {
       grid-column: 1 / -1;
     }
 
-    > .editor-field--checkbox {
-      flex-direction: row-reverse;
-      justify-content: flex-end;
-      align-items: center;
-      gap: v.$space2;
-
-      .editor-field__label {
-        text-transform: none;
-        letter-spacing: normal;
-        font-size: v.$bodySm;
-      }
-    }
-
     @media (max-width: 40rem) {
-      grid-template-columns: 1fr;
+      grid-template-columns: 1.3fr 1fr;
     }
   }
 

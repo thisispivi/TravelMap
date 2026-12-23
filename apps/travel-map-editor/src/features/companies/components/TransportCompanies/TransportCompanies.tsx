@@ -7,8 +7,7 @@ import { PanelFrame } from "@travelmap/ui/components/PanelFrame/PanelFrame";
 import { PanelHeader } from "@travelmap/ui/components/PanelHeader/PanelHeader";
 import { TransportModeIcon } from "@travelmap/ui/components/TransportModeIcon/TransportModeIcon";
 import { useLanguage } from "@travelmap/ui/hooks/useLanguage";
-import { classNames } from "@travelmap/ui/lib/classNames";
-import { Building2, ChevronDown, Plus, Trash2 } from "lucide-react";
+import { Building2, Plus, Trash2 } from "lucide-react";
 import { ReactNode, useState } from "react";
 
 import { resolveLogoUrl } from "@/data/dataset";
@@ -16,6 +15,7 @@ import { idError } from "@/data/paths";
 import { DataFile, saveDocument } from "@/data/store";
 import { Combobox } from "@/shared/components/Combobox/Combobox";
 import { useConfirm } from "@/shared/components/ConfirmDialog/ConfirmDialog";
+import { Disclosure } from "@/shared/components/Disclosure/Disclosure";
 import { TextField } from "@/shared/components/Fields/Fields";
 import { ImageUploadField } from "@/shared/components/ImageUploadField/ImageUploadField";
 import { useToast } from "@/shared/components/Toast/Toast";
@@ -150,109 +150,97 @@ export function TransportCompanies({
             const isOpen = id === openId;
             const logo = resolveLogoUrl(company.logo);
             return (
-              <li
-                className={classNames(
-                  "transport-companies__company",
-                  isOpen && "transport-companies__company--open",
-                )}
-                key={id}
-              >
-                <button
-                  aria-expanded={isOpen}
-                  className="transport-companies__summary-row"
-                  onClick={() => setOpenId(isOpen ? undefined : id)}
-                  type="button"
+              <li className="transport-companies__company" key={id}>
+                <Disclosure
+                  isOpen={isOpen}
+                  onToggle={() => setOpenId(isOpen ? undefined : id)}
+                  summary={
+                    <>
+                      {logo ? (
+                        <img
+                          alt=""
+                          aria-hidden="true"
+                          className="transport-companies__logo"
+                          src={logo}
+                        />
+                      ) : (
+                        <span
+                          aria-hidden="true"
+                          className="transport-companies__logo"
+                        >
+                          <Building2 />
+                        </span>
+                      )}
+                      <span className="transport-companies__name">
+                        {company.name || id}
+                        <code className="transport-companies__id">{id}</code>
+                      </span>
+                      {company.mode ? (
+                        <TransportModeIcon
+                          className="transport-companies__mode"
+                          mode={company.mode}
+                        />
+                      ) : null}
+                      <span className="transport-companies__rides">
+                        {t("companyEditor.rideCount", {
+                          count: ridesByCompany.get(id)?.length ?? 0,
+                        })}
+                      </span>
+                    </>
+                  }
                 >
-                  {logo ? (
-                    <img
-                      alt=""
-                      aria-hidden="true"
-                      className="transport-companies__logo"
-                      src={logo}
-                    />
-                  ) : (
-                    <span
-                      aria-hidden="true"
-                      className="transport-companies__logo"
-                    >
-                      <Building2 />
-                    </span>
-                  )}
-                  <span className="transport-companies__name">
-                    {company.name || id}
-                    <code className="transport-companies__id">{id}</code>
-                  </span>
-                  {company.mode ? (
-                    <TransportModeIcon
-                      className="transport-companies__mode"
-                      mode={company.mode}
-                    />
-                  ) : null}
-                  <span className="transport-companies__rides">
-                    {t("companyEditor.rideCount", {
-                      count: ridesByCompany.get(id)?.length ?? 0,
-                    })}
-                  </span>
-                  <ChevronDown
-                    aria-hidden="true"
-                    className="transport-companies__chevron"
+                  <TextField
+                    label={t("companyEditor.name")}
+                    onChange={(name) => setCompany(id, { ...company, name })}
+                    value={company.name}
                   />
-                </button>
-                {isOpen ? (
-                  <div className="transport-companies__form">
-                    <TextField
-                      label={t("companyEditor.name")}
-                      onChange={(name) => setCompany(id, { ...company, name })}
-                      value={company.name}
-                    />
-                    <Combobox
-                      emptyLabel={t("companyEditor.anyMode")}
-                      label={t("companyEditor.mode")}
-                      onChange={(next) =>
-                        setCompany(id, {
-                          ...company,
-                          mode: CompanyModeSchema.options.find(
-                            (mode) => mode === next,
-                          ),
-                        })
-                      }
-                      options={CompanyModeSchema.options.map((mode) => ({
-                        label: t(`companyEditor.modes.${mode}`),
-                        value: mode,
-                      }))}
-                      value={company.mode ?? ""}
-                    />
-                    <ImageUploadField
-                      fileNameHint={id}
-                      label={t("companyEditor.logo")}
-                      onClear={() =>
-                        setCompany(id, { ...company, logo: undefined })
-                      }
-                      onUpload={(next) =>
-                        setCompany(id, { ...company, logo: next })
-                      }
-                      value={logo}
-                    />
-                    <Button
-                      className="transport-companies__remove"
-                      onClick={() =>
-                        confirm({
-                          confirmLabel: t("confirm.removeCompany.action"),
-                          isDanger: true,
-                          message: t("confirm.removeCompany.message"),
-                          onConfirm: () => removeCompany(id),
-                          title: t("confirm.removeCompany.title", {
-                            name: company.name || id,
-                          }),
-                        })
-                      }
-                      variant="danger"
-                    >
-                      <Trash2 aria-hidden="true" />
-                      {t("companyEditor.removeCompany", { id })}
-                    </Button>
-                  </div>
-                ) : null}
+                  <Combobox
+                    emptyLabel={t("companyEditor.anyMode")}
+                    label={t("companyEditor.mode")}
+                    onChange={(next) =>
+                      setCompany(id, {
+                        ...company,
+                        mode: CompanyModeSchema.options.find(
+                          (mode) => mode === next,
+                        ),
+                      })
+                    }
+                    options={CompanyModeSchema.options.map((mode) => ({
+                      label: t(`companyEditor.modes.${mode}`),
+                      value: mode,
+                    }))}
+                    value={company.mode ?? ""}
+                  />
+                  <ImageUploadField
+                    fileNameHint={id}
+                    label={t("companyEditor.logo")}
+                    onClear={() =>
+                      setCompany(id, { ...company, logo: undefined })
+                    }
+                    onUpload={(next) =>
+                      setCompany(id, { ...company, logo: next })
+                    }
+                    value={logo}
+                  />
+                  <Button
+                    className="transport-companies__remove"
+                    onClick={() =>
+                      confirm({
+                        confirmLabel: t("confirm.removeCompany.action"),
+                        isDanger: true,
+                        message: t("confirm.removeCompany.message"),
+                        onConfirm: () => removeCompany(id),
+                        title: t("confirm.removeCompany.title", {
+                          name: company.name || id,
+                        }),
+                      })
+                    }
+                    variant="danger"
+                  >
+                    <Trash2 aria-hidden="true" />
+                    {t("companyEditor.removeCompany", { id })}
+                  </Button>
+                </Disclosure>
               </li>
             );
           })}

@@ -280,13 +280,33 @@ export function Workspace({ file }: WorkspaceProps): ReactNode {
       <PanelFrame
         header={
           <header className="workspace__header">
-            <Link
-              className="workspace__back"
-              to={`/?year=${trip.sDate.slice(0, 4)}`}
-            >
-              <ArrowLeft aria-hidden="true" />
-              {t("workspace.backToLibrary")}
-            </Link>
+            <div className="workspace__top">
+              <Link
+                className="workspace__back"
+                to={`/?year=${trip.sDate.slice(0, 4)}`}
+              >
+                <ArrowLeft aria-hidden="true" />
+                {t("workspace.backToLibrary")}
+              </Link>
+              <button
+                aria-expanded={menuAnchor !== null}
+                aria-haspopup="dialog"
+                aria-label={t("workspace.more")}
+                className="workspace__tool"
+                onClick={(event) =>
+                  setMenuAnchor(
+                    menuAnchor
+                      ? null
+                      : event.currentTarget.getBoundingClientRect(),
+                  )
+                }
+                ref={menuTriggerRef}
+                title={t("workspace.more")}
+                type="button"
+              >
+                <Ellipsis aria-hidden="true" />
+              </button>
+            </div>
             <div className="workspace__bar">
               <div className="workspace__identity">
                 <PageHeading
@@ -307,7 +327,7 @@ export function Workspace({ file }: WorkspaceProps): ReactNode {
                         0,
                       ),
                     }),
-                  ].join(" · ")}
+                  ].join(", ")}
                 </p>
               </div>
               {severity && upcoming ? (
@@ -355,24 +375,6 @@ export function Workspace({ file }: WorkspaceProps): ReactNode {
               >
                 <Redo2 aria-hidden="true" />
               </button>
-              <button
-                aria-expanded={menuAnchor !== null}
-                aria-haspopup="dialog"
-                aria-label={t("workspace.more")}
-                className="workspace__tool"
-                onClick={(event) =>
-                  setMenuAnchor(
-                    menuAnchor
-                      ? null
-                      : event.currentTarget.getBoundingClientRect(),
-                  )
-                }
-                ref={menuTriggerRef}
-                title={t("workspace.more")}
-                type="button"
-              >
-                <Ellipsis aria-hidden="true" />
-              </button>
             </div>
             {workspace.recovered ? (
               <div className="workspace__recovery">
@@ -412,7 +414,6 @@ export function Workspace({ file }: WorkspaceProps): ReactNode {
         anchor={menuAnchor}
         label={t("workspace.more")}
         onClose={() => setMenuAnchor(null)}
-        placement="below"
         triggerRef={menuTriggerRef}
       >
         <ul className="workspace__menu">

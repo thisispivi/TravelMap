@@ -1,5 +1,6 @@
 import "./FlightTypesTile.scss";
 
+import { SegmentedControl } from "@travelmap/ui/components/SegmentedControl/SegmentedControl";
 import { useLanguage } from "@travelmap/ui/hooks/useLanguage";
 import { formatMileage } from "@travelmap/ui/i18n/format";
 import { classNames } from "@travelmap/ui/lib/classNames";
@@ -7,7 +8,6 @@ import { easeOut } from "@travelmap/ui/lib/motion";
 import { m, useReducedMotionConfig } from "framer-motion";
 import { ReactNode, useState } from "react";
 
-import { SegmentedControl } from "@/shared/components/SegmentedControl/SegmentedControl";
 import { Tooltip, TooltipBody } from "@/shared/components/Tooltip/Tooltip";
 import { useTooltip } from "@/shared/hooks/useTooltip";
 

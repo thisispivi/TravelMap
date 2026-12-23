@@ -7,7 +7,6 @@ import { cityPath } from "@/data/paths";
 import { snapshotBeforeChange } from "@/data/snapshots";
 import { DataFile, deleteDocument, moveDocument } from "@/data/store";
 import { Combobox } from "@/shared/components/Combobox/Combobox";
-import { DocumentScreen } from "@/shared/components/DocumentScreen/DocumentScreen";
 import {
   CheckboxField,
   NumberField,
@@ -25,6 +24,7 @@ import {
 } from "@/shared/lib/placeOptions";
 
 import { CityBackgroundPicker } from "../CityBackgroundPicker/CityBackgroundPicker";
+import { DocumentScreen } from "../DocumentScreen/DocumentScreen";
 
 /**
  * CityScreen component
@@ -121,11 +121,10 @@ export function CityScreen({ file }: CityScreenProps): ReactNode {
   }
   return (
     <DocumentScreen
-      backLabel={t("common:nav.places")}
+      backLabel={t("nav.places")}
       backTo="/places"
       deletedMessage={t("toast.cityDeleted")}
       isDirty={isDirty}
-      kind={t("cityScreen.kind")}
       onDelete={dependents.length === 0 ? handleDelete : undefined}
       onSave={handleSave}
       path={file.path}
@@ -173,12 +172,15 @@ export function CityScreen({ file }: CityScreenProps): ReactNode {
           />
         </div>
       </section>
-      <LocalizedNames
-        canonicalHint={t("cityScreen.namesHint")}
-        label={t("cityScreen.names")}
-        onChange={(names) => setValue({ ...value, ...names })}
-        value={value}
-      />
+      <section className="editor-panel">
+        <h2 className="editor-panel__legend">{t("cityScreen.names")}</h2>
+        <LocalizedNames
+          canonicalHint={t("cityScreen.namesHint")}
+          label={t("cityScreen.name")}
+          onChange={(names) => setValue({ ...value, ...names })}
+          value={value}
+        />
+      </section>
       <section className="editor-panel">
         <h2 className="editor-panel__legend">{t("cityScreen.details")}</h2>
         <div className="editor-panel__row">
@@ -213,12 +215,12 @@ export function CityScreen({ file }: CityScreenProps): ReactNode {
             step="any"
             value={value.minMarkerScale}
           />
-          <CheckboxField
-            label={t("cityScreen.formerHome")}
-            onChange={(isLived) => setValue({ ...value, isLived })}
-            value={value.isLived}
-          />
         </div>
+        <CheckboxField
+          label={t("cityScreen.formerHome")}
+          onChange={(isLived) => setValue({ ...value, isLived })}
+          value={value.isLived}
+        />
       </section>
       <section className="editor-panel">
         <h2 className="editor-panel__legend">

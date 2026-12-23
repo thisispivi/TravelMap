@@ -14,7 +14,6 @@ describe("Popover", () => {
         anchor={ANCHOR}
         label="Language"
         onClose={() => undefined}
-        placement="below"
         triggerRef={createRef()}
       >
         <button type="button">English</button>
@@ -33,7 +32,6 @@ describe("Popover", () => {
         anchor={ANCHOR}
         label="Language"
         onClose={onClose}
-        placement="below"
         triggerRef={createRef()}
       >
         <button type="button">English</button>
@@ -52,7 +50,6 @@ describe("Popover", () => {
         anchor={null}
         label="Language"
         onClose={() => undefined}
-        placement="below"
         triggerRef={createRef()}
       >
         <button type="button">English</button>

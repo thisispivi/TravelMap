@@ -9,6 +9,7 @@ import { PanelFrame } from "@travelmap/ui/components/PanelFrame/PanelFrame";
 import { PanelHeader } from "@travelmap/ui/components/PanelHeader/PanelHeader";
 import { TransportModeIcon } from "@travelmap/ui/components/TransportModeIcon/TransportModeIcon";
 import { useLanguage } from "@travelmap/ui/hooks/useLanguage";
+import { useResponsive } from "@travelmap/ui/hooks/useResponsive";
 import { formatDateRangeShort } from "@travelmap/ui/i18n/date";
 import { formatMileage } from "@travelmap/ui/i18n/format";
 import { ArrowLeft, Images, Map as MapIcon } from "lucide-react";
@@ -20,7 +21,6 @@ import { mapSettings } from "@/data/world";
 import { useAppRoute } from "@/shared/context/AppRoute.context";
 import { useMapInteraction } from "@/shared/context/MapInteraction.context";
 import { usePanel } from "@/shared/context/Panel.context";
-import { useResponsive } from "@/shared/hooks/useResponsive";
 
 import { totalsOf } from "../../lib/tripItinerary";
 import { findTrip } from "../../lib/trips";

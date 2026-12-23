@@ -1,10 +1,10 @@
 {
   "app": {
     "notFound": "Not found",
-    "notFoundHint": "That document is not in the dataset.",
-    "backToOverview": "Back to overview",
+    "notFoundHint": "There is no page or document at this address.",
+    "backToOverview": "Back to trips",
     "crashed": "This screen stopped working",
-    "crashedHint": "Your saved work is safe. Try again, or go back to the overview.",
+    "crashedHint": "Your saved work is safe. Try again, or go back to the trips.",
     "tryAgain": "Try again",
     "saveFailed": "Your last change could not be saved."
   },
@@ -12,7 +12,7 @@
     "brandHint": "Travel Map",
     "companies": "Companies",
     "settings": "Settings",
-    "configuration": "Configuration"
+    "site": "Site"
   },
   "editorForm": {
     "deleteError": "Could not delete the file.",
@@ -20,25 +20,23 @@
     "delete": "Delete"
   },
   "idProblem": {
-    "required": "An id is required.",
+    "required": "Enter an id.",
     "invalid": "Use letters, digits, hyphens, and underscores only.",
-    "taken": "The id “{{id}}” is already used."
+    "taken": "The id {{id}} is already used."
   },
   "trip": {
-    "titles": "Titles",
     "canonicalHint": "Shown on trip cards and the trip page.",
-    "end": "End",
+    "end": "End date",
     "coverImage": "Cover image",
-    "coverImageHint": "Relative to the CDN base URL.",
-    "noSteps": "No steps yet. Add a stop for each place you stayed, and a transport step for each leg between them.",
-    "titleRequired": "A title is required."
+    "coverImageHint": "Path of the photo in your photo storage, starting with a slash.",
+    "title": "Title"
   },
   "stepFields": {
     "city": "City",
     "noPhotos": "No photos",
-    "distanceKm": "Distance km",
-    "durationMinutes": "Duration minutes",
-    "viaCities": "Via cities",
+    "distanceKm": "Distance (km)",
+    "durationMinutes": "Duration (minutes)",
+    "viaCities": "Passing through",
     "airline": "Airline",
     "noAirline": "No airline",
     "flightNumber": "Flight number",
@@ -55,7 +53,7 @@
     },
     "photoFrom": "First photo",
     "photoTo": "Last photo",
-    "photoRangeHint": "Only when another visit shares this gallery; numbers start at 1."
+    "photoRangeHint": "Only needed when another visit uses the same gallery. Numbers start at 1."
   },
   "combobox": {
     "typeToSearch": "Type to search",
@@ -66,7 +64,7 @@
   },
   "datePicker": {
     "pickADate": "Pick a date",
-    "clear": "Clear {{label}}",
+    "clear": "Clear",
     "previous": {
       "days": "Previous month",
       "months": "Previous year",
@@ -86,60 +84,59 @@
     "title": "Import from Google Maps",
     "placeholder": "Paste a maps link or 41.9028, 12.4964",
     "use": "Use",
-    "resolving": "Resolving…",
-    "shortLinkError": "That Google Maps share link could not be resolved.",
+    "resolving": "Opening the link",
+    "shortLinkError": "That Google Maps link could not be opened.",
     "noCoordinatesError": "No coordinates found in that link.",
     "preview": "Longitude {{longitude}}, latitude {{latitude}}"
   },
   "worldCitySearch": {
     "placeholder": "Search 135,000 cities worldwide",
     "typeAtLeastTwo": "Type at least two letters",
-    "searching": "Searching…",
+    "searching": "Searching",
     "noMatchingCity": "No matching city"
   },
   "localizedNames": {
-    "canonical": "Canonical",
-    "noLocalesBefore": "No locales configured. Add them in",
-    "noLocalesAfter": "to author translated names."
+    "noLocalesBefore": "To translate names, first add a language in",
+    "inLanguage": "{{label}} in {{language}}"
   },
   "imageUploadField": {
-    "uploading": "Uploading…",
+    "uploading": "Uploading",
     "uploadFailed": "Upload failed.",
     "choose": "Choose a logo",
     "dropHint": "Drop an SVG or PNG here, or browse your files.",
     "remove": "Remove logo"
   },
   "cityScreen": {
-    "kind": "City",
     "position": "Position",
     "longitude": "Longitude",
     "latitude": "Latitude",
     "names": "Names",
-    "namesHint": "Shown on cards and map labels. The gallery URL uses the id instead, so renaming is safe.",
+    "namesHint": "Shown on cards and on the map. Renaming does not break any link.",
     "details": "Details",
     "country": "Country",
-    "timezone": "Timezone",
+    "timezone": "Time zone",
     "timezoneHint": "Used to show local arrival and departure times.",
     "population": "Population",
     "populationHint": "Decides when the map shows this city's label.",
-    "minMarkerScale": "Minimum marker scale",
-    "formerHome": "Former home",
-    "backgroundImages": "Background images",
+    "minMarkerScale": "Smallest pin size",
+    "formerHome": "I used to live here",
+    "backgroundImages": "Photos",
     "placesBackground": "Places background",
-    "placesBackgroundHint": "The first image is used for this city's card in the Places tab. Later images are used in order for repeat visits, then the list cycles.",
+    "placesBackgroundHint": "The first photo is the city's card in the Places tab. The next ones are used for later visits.",
     "chooseFromPhotos": "Choose from trip photos",
-    "chooseFromPhotosHint": "Select a photo attached to one of this city's stays to move its full-size image to the first position.",
-    "noTripPhotos": "No gallery photos are attached to this city yet. You can still enter a CDN-relative path below.",
+    "chooseFromPhotosHint": "Press a photo to put it first.",
+    "noTripPhotos": "No trip photos are linked to this city yet. You can still type a path below.",
     "morePhotos_one": "Show {{count}} more photo",
     "morePhotos_other": "Show {{count}} more photos",
-    "usePhoto": "Use photo {{position}} as the Places background",
-    "paths": "Image order (advanced)",
-    "pathsHint": "One CDN-relative path per line. The first is the Places background; later paths are cycled through on repeat visits.",
-    "nameRequired": "A canonical name is required.",
-    "timezoneRequired": "A timezone is required.",
-    "cannotDelete_one": "{{count}} trip references this city, so it cannot be deleted yet.",
-    "cannotDelete_other": "{{count}} trips reference this city, so it cannot be deleted yet.",
-    "pickOnMap": "Tap the map to move the city's point."
+    "usePhoto": "Put photo {{position}} first",
+    "paths": "Photo paths, in order",
+    "pathsHint": "One path per line, as in your photo storage.",
+    "nameRequired": "Enter a name.",
+    "timezoneRequired": "Choose a time zone.",
+    "cannotDelete_one": "{{count}} trip uses this city, so it cannot be deleted.",
+    "cannotDelete_other": "{{count}} trips use this city, so it cannot be deleted.",
+    "pickOnMap": "Tap the map to move the city's point.",
+    "name": "Name"
   },
   "createScreen": {
     "addA": {
@@ -148,9 +145,9 @@
     "id": "Id",
     "createError": "Could not create the file.",
     "title": "Title",
-    "tripIdHint": "File name and trip page URL. Derived from the title.",
+    "tripIdHint": "Used in the address of the trip's page.",
     "tripTitlePlaceholder": "Rome trip",
-    "titleRequired": "A title is required.",
+    "titleRequired": "Enter a title.",
     "create": "Create",
     "origin": "Where did you start from?",
     "startDate": "Leaving on",
@@ -158,7 +155,6 @@
     "originRequired": "Pick where the trip started."
   },
   "configScreen": {
-    "title": "Configuration",
     "siteName": "Name",
     "siteNamePlaceholder": "My travels",
     "domain": "Domain",
@@ -167,74 +163,59 @@
     "descriptionPlaceholder": "A personal map of travels.",
     "author": "Author",
     "authorPlaceholder": "Your name",
-    "commaSeparated": "Comma separated.",
-    "kioskMode": "Offer kiosk mode in the site settings",
+    "commaSeparated": "Separate them with commas.",
+    "kioskMode": "Offer kiosk mode in the site's settings",
     "keywords": "Keywords",
-    "locales": "Languages",
-    "localesHint": "Every country, city, and trip can carry a translated name for each locale listed here.",
+    "localesHint": "Each trip and city gets a field for its name in these languages.",
     "removeLocale": "Remove {{locale}}",
-    "addLocale": "Add locale",
+    "addLocale": "Language code",
     "add": "Add",
-    "cityRoles": "City roles",
     "none": "None",
     "homeCity": "Home city",
     "nationality": "Nationality",
-    "nationalityHint": "Colours the cover of the site's passport like your own. Without one, the home city's country is used.",
-    "formerHomes": "Former homes",
-    "futureCities": "Future cities",
-    "defaultZoom": "Default zoom",
-    "hoveredCityZoom": "Hovered-city zoom",
-    "mediaPaths": "Media paths",
-    "mediaRoot": "Media root",
-    "mediaRootHint": "Baked into paths generated by the uploader. Existing manifests are not changed.",
-    "unescoSites": "UNESCO sites",
-    "unescoSitesHint": "Only used to count how many sites you have visited. Leave empty to show a zero.",
-    "pickCenterOnMap": "Tap the map to set the site's default centre.",
+    "nationalityHint": "Sets the colour of the passport on the site. If empty, your home city's country is used.",
+    "formerHomes": "Cities you lived in",
+    "futureCities": "Cities you want to visit",
+    "defaultZoom": "Starting zoom",
+    "hoveredCityZoom": "Zoom on a city",
+    "mediaPaths": "Photo storage",
+    "mediaRoot": "Main folder",
+    "mediaRootHint": "New uploads go in this folder. Photos already uploaded stay where they are.",
+    "pickCenterOnMap": "Tap the map to choose where it opens.",
     "unescoCount": "{{seen}} of {{total}}",
-    "unescoCustomCount": "+ {{extra}} custom",
+    "unescoCustomCount": "and {{extra}} added by you",
     "unescoSearch": "Search sites",
-    "unescoCustom": "Custom site",
-    "unescoAdd": "Add",
-    "site": "Site details",
-    "map": "Map",
-    "hints": {
-      "site": "Name, address, description, and where photos live",
-      "languages": "Extra languages for the names you write",
-      "cities": "Home, former homes, future cities, and nationality",
-      "map": "Where the map starts and how far it zooms",
-      "unesco": "World Heritage sites you have visited",
-      "backups": "Snapshots of your content, and a zip of everything",
-      "about": "Version, author, and credits"
-    }
+    "unescoCustom": "Site not in the list",
+    "unescoAdd": "Add"
   },
   "library": {
     "chooseYear": "Choose a year",
     "orEarlier": "{{year}} and earlier",
     "newTrip": "New trip",
     "welcome": "No trips yet",
-    "welcomeHint": "A trip is the only thing you create here. The cities and countries it needs are written for you as you add places.",
-    "stopCount_one": "{{count}} place slept",
-    "stopCount_other": "{{count}} places slept",
+    "welcomeHint": "Create a trip to begin. Its cities are added as you build the itinerary.",
+    "stopCount_one": "{{count}} stay",
+    "stopCount_other": "{{count}} stays",
     "readyBadge": "Ready",
     "warningBadge_one": "{{count}} warning",
     "warningBadge_other": "{{count}} warnings",
     "blockingBadge_one": "{{count}} problem",
     "blockingBadge_other": "{{count}} problems",
-    "tripCount_one": "{{count}} trip across your map",
-    "tripCount_other": "{{count}} trips across your map",
+    "tripCount_one": "{{count}} trip",
+    "tripCount_other": "{{count}} trips",
     "drafts": "Drafts",
     "noDates": "Dates not set",
-    "companyCount_one": "{{count}} company available",
-    "companyCount_other": "{{count}} companies available",
+    "companyCount_one": "{{count}} company",
+    "companyCount_other": "{{count}} companies",
     "searchTrips": "Search trips",
     "searchCities": "Search cities",
     "noMatches": "Nothing matches that search.",
-    "noPlaces": "No places yet. Add one here, or let a trip add them for you."
+    "noPlaces": "No places yet. Add one here or from a trip."
   },
   "companyEditor": {
-    "hint": "Manage the airlines and the ferry, bus and taxi companies available on rides.",
+    "hint": "Letters, digits and hyphens, such as ryanair.",
     "addCompanyId": "New company id",
-    "readyToAdd": "Ready to add.",
+    "readyToAdd": "This id is free.",
     "add": "Add company",
     "name": "Name",
     "mode": "Type",
@@ -255,10 +236,10 @@
     "backToLibrary": "Trips",
     "undo": "Undo",
     "redo": "Redo",
-    "recoveryFound": "Unsaved changes from {{at}} were found in this browser.",
+    "recoveryFound": "This browser has unsaved changes from {{at}}.",
     "restore": "Restore",
     "discard": "Discard",
-    "draftBackupFailed": "This browser cannot keep a backup of unsaved changes. Changes still save to disk.",
+    "draftBackupFailed": "This browser cannot keep a copy of unsaved changes. They are still saved to disk.",
     "more": "More actions",
     "noIssues": "No problems",
     "issueCount_one": "{{count}} problem",
@@ -267,9 +248,9 @@
     "placeCount_other": "{{count}} places"
   },
   "photoImport": {
-    "title": "Import photo manifest",
-    "open": "Import…",
-    "hint": "Paste the uploader JSON or choose its file. The editor resolves the country, city, and dates from this stay.",
+    "title": "Import a photo list",
+    "open": "Import a list",
+    "hint": "Paste the JSON made by the uploader, or choose its file. Country, city and dates come from this stay.",
     "paste": "Uploader JSON",
     "chooseFile": "Choose JSON",
     "review": "Review",
@@ -281,11 +262,11 @@
     "youtubeId": "YouTube ID or link for entry {{position}}",
     "replace": "Replace",
     "import": "Import",
-    "done": "The manifest was imported and linked to this stay.",
-    "failed": "The photo manifest could not be imported.",
+    "done": "The photos were imported and linked to this stay.",
+    "failed": "The photo list could not be imported.",
     "problem": {
-      "invalidJson": "The input is not valid JSON.",
-      "notArray": "A photo manifest must be a JSON array.",
+      "invalidJson": "This is not valid JSON.",
+      "notArray": "The photo list must be a JSON array.",
       "invalidEntry": "Entry {{position}} needs a thumbnail, width, and height.",
       "missingOriginal": "Entry {{position}} needs a YouTube video ID or link. Add it below.",
       "unexpectedRoot": "Entry {{position}} uses {{path}}, which does not start with {{root}}."
@@ -307,44 +288,42 @@
     "notifications": "Notifications",
     "dismiss": "Dismiss notification",
     "documentSaved": "Changes saved.",
-    "documentDeleted": "Document deleted.",
+    "documentDeleted": "Deleted.",
     "tripCreated": "Trip created.",
     "tripSaved": "Trip saved.",
     "tripDeleted": "Trip deleted.",
     "citySaved": "City saved.",
     "cityDeleted": "City deleted.",
-    "settingsSaved": "Settings saved.",
     "companiesSaved": "Transport companies saved.",
     "logoUploaded": "Logo uploaded."
   },
   "addPlace": {
     "title": "Add a place",
     "search": "Search the world",
-    "searchHint": "Cities above 5,000 people, from the local gazetteer.",
-    "existing": "Already in this dataset",
-    "existingHint": "Reuse a city rather than creating a second copy.",
-    "countryNotOnMap": "That country is not in the world catalogue, so a city there cannot be created yet.",
-    "willCreateCity": "Creates the city {{city}}.",
-    "reusesExisting": "Reuses the existing city {{city}}.",
+    "searchHint": "Cities with more than 5,000 people.",
+    "existing": "Places you already have",
+    "countryNotOnMap": "That country is not in the list of countries, so a city there cannot be added.",
+    "willCreateCity": "{{city}} will be added to your places.",
+    "reusesExisting": "{{city}} is already in your places.",
     "nearbyDuplicate": "{{city}} is already at this location.",
-    "manualTitle": "Create a custom place",
+    "manualTitle": "Add a place by hand",
     "manualName": "Name",
     "manualCountry": "Country",
-    "createHere": "Create here",
+    "createHere": "Add here",
     "add": "Add to itinerary",
-    "writeFailed": "The place could not be written."
+    "writeFailed": "The place could not be saved."
   },
   "backup": {
     "title": "Backups",
-    "hint": "data/ is not in git, so these snapshots are the only second copy of your content. One is taken automatically before every delete and import.",
-    "takeSnapshot": "Take a snapshot",
-    "download": "Download everything as a zip",
-    "snapshotTaken": "Snapshot taken.",
-    "restored": "Snapshot restored.",
-    "failed": "That did not work.",
-    "none": "No snapshots yet.",
+    "hint": "Your trips and places are stored only on this computer. A backup is made before every delete and import, and you can make one at any time.",
+    "takeSnapshot": "Back up now",
+    "download": "Download as zip",
+    "snapshotTaken": "Backup made.",
+    "restored": "Backup restored.",
+    "failed": "The backup did not work. Try again.",
+    "none": "No backups yet.",
     "restore": "Restore",
-    "confirmRestore": "Overwrite with this"
+    "confirmRestore": "Replace everything"
   },
   "palette": {
     "title": "Commands",
@@ -353,23 +332,24 @@
     "openLibrary": "Go to trips",
     "openSettings": "Go to settings",
     "trip": "Trip",
-    "city": "City"
+    "city": "City",
+    "openSite": "Go to site"
   },
   "import": {
     "title": "Import",
-    "hint": "Paste a written itinerary, a trip JSON, a CSV, GeoJSON, GPX, or KML. Nothing is written until you approve it.",
+    "hint": "Paste a written itinerary, or a trip in JSON, CSV, GeoJSON, GPX or KML. Nothing changes until you press Apply.",
     "paste": "Paste or drop content",
     "chooseFile": "Choose a file",
-    "read": "Read it",
+    "read": "Read",
     "matching": "Matching places",
     "apply": "Apply",
     "failed": "The import could not be applied.",
-    "nothingFound": "No places could be read from that.",
-    "summary": "Creates {{created}} places, reuses {{reused}}, skips {{skipped}}.",
+    "nothingFound": "No places were found in this text.",
+    "summary": "{{created}} places added, {{reused}} already there, {{skipped}} skipped.",
     "replaceSummary": "Replaces this trip with the imported {{id}}.",
-    "reuse": "Reuses {{city}}",
-    "create": "Creates {{city}}, {{country}}",
-    "unmatched": "No match — add it by hand later",
+    "reuse": "{{city}}, already in your places",
+    "create": "Adds {{city}}, {{country}}",
+    "unmatched": "Not found. Add it by hand later.",
     "problem": {
       "csvMissingName": "Row {{position}} has no place name.",
       "csvUnreadableDate": "Row {{position}} has a date that could not be read, so it was left out. Use YYYY-MM-DD or DD/MM/YYYY.",
@@ -417,7 +397,7 @@
       "endBeforeStart": "The trip ends before it starts.",
       "unknownOrigin": "The starting city \"{{cityId}}\" does not exist.",
       "invalidMapFocus": "The map focus zoom is not a number.",
-      "coverImagePath": "Cover image paths are relative to the CDN and start with a slash.",
+      "coverImagePath": "The cover image path must start with a slash.",
       "noSteps": "The trip has no itinerary yet.",
       "startsWithStay": "The trip starts in {{origin}} but the first thing recorded is a stay in {{city}}.",
       "rangeMismatch": "The itinerary covers {{sDate}} to {{eDate}}."
@@ -466,18 +446,18 @@
     }
   },
   "story": {
-    "tripDetails": "Trip name, cover and end date",
-    "endHint": "Worked out from the itinerary; change it only if the last journey is undated.",
+    "tripDetails": "Title, end date and cover",
+    "endHint": "Taken from the itinerary. Change it only if the last journey has no date.",
     "startedIn": "Where did the trip start?",
     "startedOn": "Leaving on",
     "removeJourney": "Remove this journey",
     "addStopOnTheWay": "Add a change or a place seen on the way",
     "whatNext": "You are in {{city}}. What happened next?",
-    "backHome": "Back home in {{city}}. Trip complete — or keep going.",
+    "backHome": "Back home in {{city}}. The trip is complete.",
     "howManyNights": "Nights",
     "sleepHere": "I slept in {{city}}",
-    "travelTo": "Travel from {{city}} to…",
-    "travelOn": "Keep travelling from {{city}} to…",
+    "travelTo": "Travel on from {{city}}",
+    "travelOn": "Keep travelling from {{city}}",
     "returnHome": "Go back home",
     "removeStay": "Remove the stay in {{city}}",
     "checkIn": "Arrived on",
@@ -492,17 +472,16 @@
     "goingTo": "Going to",
     "departs": "Departed",
     "arrives": "Arrived",
-    "localTime": "Local time in {{zone}}",
-    "estimatedHint": "Empty — the site will show about {{value}}.",
+    "localTime": "{{zone}} time",
     "visited": "visited",
-    "visitedLabel": "I stopped and looked around here",
+    "visitedLabel": "I visited this place",
     "removeRide": "Remove this ride",
     "placeFor": {
       "travel": "Where did you go?",
       "dayTrip": "Where did the day trip go?",
       "addToChain": "Add a place"
     },
-    "clearMapFocus": "Forget the saved map view",
+    "clearMapFocus": "Remove the saved map view",
     "chapter": {
       "there": "Getting there",
       "onward": "Moving on",
@@ -510,8 +489,10 @@
     },
     "dayTripCount_one": "{{count}} day trip",
     "dayTripCount_other": "{{count}} day trips",
-    "drawHint": "Tap a dot on the map to travel there, or an empty spot to add a new place.",
-    "wonder": "Wonder of the World: {{name}}"
+    "drawHint": "Tap a dot on the map to go there, or an empty spot to add a new place.",
+    "wonder": "Wonder of the World: {{name}}",
+    "estimate": "About {{value}}",
+    "route": "{{from}} to {{to}}"
   },
   "upload": {
     "open": "Upload photos",
@@ -521,17 +502,17 @@
     "bunny": "Bunny CDN",
     "bunnyMissing": "Bunny CDN (add its key to env/.env)",
     "drop": "Drop photos and videos here, or click to choose",
-    "hint": "Photos become a full-size and a thumbnail WEBP. Videos get a thumbnail; add their YouTube id afterwards with Import.",
-    "hintNoVideo": "Photos become a full-size and a thumbnail WEBP. Install ffmpeg to upload videos too.",
+    "hint": "Each photo is saved in two sizes. After uploading a video, add its YouTube link with Import a list.",
+    "hintNoVideo": "Each photo is saved in two sizes. To upload videos too, install ffmpeg.",
     "progress": "Upload progress for {{name}}",
     "status": {
-      "waiting": "Waiting…",
+      "waiting": "Waiting",
       "uploading": "Uploading {{percent}}%",
-      "processing": "Resizing…",
+      "processing": "Resizing",
       "done": "Done",
       "failed": "Failed"
     },
-    "videoDone": "Done — add its YouTube id with Import",
+    "videoDone": "Done. Add its YouTube link with Import a list.",
     "retry": "Retry",
     "summary": "{{done}} of {{total}} done",
     "saved_one": "{{count}} file added to the gallery.",
@@ -541,18 +522,18 @@
   },
   "confirm": {
     "deleteTrip": {
-      "title": "Delete “{{trip}}”?",
-      "message": "The trip file is removed from data/. A backup snapshot is taken first, so you can restore it from Settings.",
+      "title": "Delete {{trip}}?",
+      "message": "A backup is made first, so you can bring the trip back from Settings.",
       "action": "Delete trip"
     },
     "deleteDocument": {
       "title": "Delete {{name}}?",
-      "message": "The file is removed from data/. Trips that still use it will show a validation problem.",
+      "message": "A backup is made first, so you can bring it back from Settings.",
       "action": "Delete"
     },
     "restore": {
       "title": "Restore {{name}}?",
-      "message": "Every file in data/ is replaced with this snapshot. Changes made since then are lost unless you take a snapshot first."
+      "message": "All your trips, places and settings go back to this backup. Later changes are lost unless you back up first."
     },
     "removeStay": {
       "title": "Remove the stay in {{city}}?",
@@ -570,18 +551,18 @@
       "action": "Remove journey"
     },
     "removeRide": {
-      "title": "Remove {{from}} → {{to}}?",
+      "title": "Remove the ride from {{from}} to {{to}}?",
       "message": "The ride is removed from this trip. Undo brings it back.",
       "action": "Remove ride"
     },
     "removeLocale": {
       "title": "Remove {{locale}}?",
-      "message": "The site stops offering this language. Translations already typed stay in the files.",
+      "message": "The site stops offering this language. Names already translated are kept.",
       "action": "Remove language"
     },
     "removeCompany": {
       "title": "Remove {{name}}?",
-      "message": "Trips that use this operator will show its id instead of its name and logo.",
+      "message": "Trips that use this company will show its id instead of its name and logo.",
       "action": "Remove company"
     }
   },
@@ -616,5 +597,20 @@
     "connectionLost": "The connection to the editor was lost.",
     "unreadableResponse": "The editor sent back something unreadable.",
     "requestFailed": "The request failed (status {{status}})."
+  },
+  "sections": {
+    "cities": "Cities",
+    "roles": "Home",
+    "unesco": "UNESCO",
+    "details": "Details",
+    "languages": "Languages",
+    "map": "Map",
+    "hints": {
+      "details": "Name, description and photo folder",
+      "languages": "Languages you can translate names into",
+      "map": "Where the site's map opens",
+      "roles": "Where you live, lived and want to go",
+      "unesco": "World Heritage sites you have visited"
+    }
   }
 }

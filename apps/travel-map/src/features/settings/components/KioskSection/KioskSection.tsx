@@ -1,12 +1,13 @@
 import "./KioskSection.scss";
 
 import { Button } from "@travelmap/ui/components/Button/Button";
+import { SegmentedControl } from "@travelmap/ui/components/SegmentedControl/SegmentedControl";
+import { SettingsSection } from "@travelmap/ui/components/SettingsSection/SettingsSection";
 import { useLanguage } from "@travelmap/ui/hooks/useLanguage";
 import { MonitorPlay, MonitorX } from "lucide-react";
 import { ReactNode, useSyncExternalStore } from "react";
 
 import { tripAlbums } from "@/data/albums";
-import { SegmentedControl } from "@/shared/components/SegmentedControl/SegmentedControl";
 
 import {
   chosenSections,
@@ -17,7 +18,6 @@ import {
   SLIDE_ORDERS,
   TRIP_SELECTIONS,
 } from "../../lib/kiosk";
-import { SettingsSection } from "../SettingsSection/SettingsSection";
 
 /* The on/off preferences, each one checkbox. */
 const TOGGLES = [

@@ -1,20 +1,19 @@
 import "./AppearanceSection.scss";
 
-import { useLanguage } from "@travelmap/ui/hooks/useLanguage";
+import { LucideIcon, Monitor, Moon, Sun } from "lucide-react";
+import { ReactNode } from "react";
+
+import { useLanguage } from "../../hooks/useLanguage";
 import {
   MOTION_PREFERENCES,
   useMotionPreference,
-} from "@travelmap/ui/hooks/useMotionPreference";
+} from "../../hooks/useMotionPreference";
 import {
   THEME_PREFERENCES,
   ThemePreference,
   useThemeDetector,
-} from "@travelmap/ui/hooks/useThemeDetector";
-import { LucideIcon, Monitor, Moon, Sun } from "lucide-react";
-import { ReactNode } from "react";
-
-import { SegmentedControl } from "@/shared/components/SegmentedControl/SegmentedControl";
-
+} from "../../hooks/useThemeDetector";
+import { SegmentedControl } from "../SegmentedControl/SegmentedControl";
 import { SettingsSection } from "../SettingsSection/SettingsSection";
 
 const THEME_ICONS: Record<ThemePreference, LucideIcon> = {
@@ -25,29 +24,28 @@ const THEME_ICONS: Record<ThemePreference, LucideIcon> = {
 
 /**
  * AppearanceSection component
- * The theme and how much the site moves. Both are shared stores, so the rail's
- * theme switch and this control always agree.
+ * The theme and how much the app moves, the same card in both apps.
  * @component
  * @returns {ReactNode} The appearance card
  */
 export function AppearanceSection(): ReactNode {
-  const { t } = useLanguage(["home"]);
+  const { t } = useLanguage([]);
   const { themePreference, setThemePreference } = useThemeDetector();
   const { motionPreference, setMotionPreference } = useMotionPreference();
 
   return (
-    <SettingsSection title={t("settings.appearance.title")}>
+    <SettingsSection title={t("common:settings.appearance.title")}>
       <div className="appearance-section__setting">
         <span className="appearance-section__label">
-          {t("settings.appearance.theme")}
+          {t("common:settings.appearance.theme")}
         </span>
         <SegmentedControl
           id="settings-theme"
-          label={t("settings.appearance.theme")}
+          label={t("common:settings.appearance.theme")}
           onChange={setThemePreference}
           options={THEME_PREFERENCES.map((value) => ({
             icon: THEME_ICONS[value],
-            label: t(`settings.appearance.themes.${value}`),
+            label: t(`common:settings.appearance.themes.${value}`),
             value,
           }))}
           value={themePreference}
@@ -55,14 +53,14 @@ export function AppearanceSection(): ReactNode {
       </div>
       <div className="appearance-section__setting">
         <span className="appearance-section__label">
-          {t("settings.appearance.motion")}
+          {t("common:settings.appearance.motion")}
         </span>
         <SegmentedControl
           id="settings-motion"
-          label={t("settings.appearance.motion")}
+          label={t("common:settings.appearance.motion")}
           onChange={setMotionPreference}
           options={MOTION_PREFERENCES.map((value) => ({
-            label: t(`settings.appearance.motions.${value}`),
+            label: t(`common:settings.appearance.motions.${value}`),
             value,
           }))}
           value={motionPreference}

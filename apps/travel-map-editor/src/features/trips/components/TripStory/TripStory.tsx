@@ -24,6 +24,7 @@ import { DatasetSnapshot } from "@/data/store";
 import { Combobox } from "@/shared/components/Combobox/Combobox";
 import { useConfirm } from "@/shared/components/ConfirmDialog/ConfirmDialog";
 import { DatePicker } from "@/shared/components/DatePicker/DatePicker";
+import { Disclosure } from "@/shared/components/Disclosure/Disclosure";
 import { NumberField, TextField } from "@/shared/components/Fields/Fields";
 import { LocalizedNames } from "@/shared/components/LocalizedNames/LocalizedNames";
 import { cityOptions } from "@/shared/lib/placeOptions";
@@ -67,15 +68,17 @@ interface TripDetailsProps {
  */
 function TripDetails({ trip, onChange }: TripDetailsProps): ReactNode {
   const { t } = useLanguage(["editor"]);
+  const [isOpen, setIsOpen] = useState(false);
   return (
-    <details className="trip-story__details">
-      <summary className="trip-story__details-summary">
-        {t("story.tripDetails")}
-      </summary>
-      <div className="trip-story__details-body">
+    <div className="trip-story__details">
+      <Disclosure
+        isOpen={isOpen}
+        onToggle={() => setIsOpen(!isOpen)}
+        summary={<strong>{t("story.tripDetails")}</strong>}
+      >
         <LocalizedNames
           canonicalHint={t("trip.canonicalHint")}
-          label={t("trip.titles")}
+          label={t("trip.title")}
           onChange={({ name, nameByLocale }) =>
             onChange(
               { ...trip, title: name, titleByLocale: nameByLocale },
@@ -103,12 +106,15 @@ function TripDetails({ trip, onChange }: TripDetailsProps): ReactNode {
           value={trip.coverImage ?? ""}
         />
         {trip.mapFocus ? (
-          <Button onClick={() => onChange({ ...trip, mapFocus: undefined })}>
+          <Button
+            className="trip-story__clear-focus"
+            onClick={() => onChange({ ...trip, mapFocus: undefined })}
+          >
             {t("story.clearMapFocus")}
           </Button>
         ) : null}
-      </div>
-    </details>
+      </Disclosure>
+    </div>
   );
 }
 
@@ -209,7 +215,7 @@ function MoveCard({
           <Trash2 aria-hidden="true" />
         </Button>
       }
-      eyebrow={`${t(`story.chapter.${role}`)} · ${formatStoryDays(date, endDate, lang)}`}
+      eyebrow={`${t(`story.chapter.${role}`)}, ${formatStoryDays(date, endDate, lang)}`}
       kind="journey"
       node={
         <TransportModeIcon
@@ -219,7 +225,10 @@ function MoveCard({
       }
       problems={problems}
       severity={severity}
-      title={`${cityName(origins[0] ?? trip.originCityId)} → ${cityName(move.legs.at(-1)?.toId ?? "")}`}
+      title={t("story.route", {
+        from: cityName(origins[0] ?? trip.originCityId),
+        to: cityName(move.legs.at(-1)?.toId ?? ""),
+      })}
     >
       {confirmDialog}
       <ol className="trip-story__legs">

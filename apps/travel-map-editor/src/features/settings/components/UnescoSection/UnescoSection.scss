@@ -1,39 +1,25 @@
 @use "variables" as v;
 @use "mixins" as m;
 
+.unesco-section {
+  display: flex;
+  flex-direction: column;
+  gap: v.$space2;
+}
+
 .unesco-country {
-  .editor-field--checkbox {
-    flex-direction: row-reverse;
-    justify-content: flex-end;
-    align-items: center;
-    gap: v.$space1;
-    margin-block: v.$space1;
+  @include m.pass-card();
+  overflow: hidden;
 
-    .editor-field__label {
-      color: v.$ink;
-      font-size: v.$bodySm;
-      font-weight: 400;
-      letter-spacing: normal;
-      text-transform: none;
-    }
-
-    .editor-field__checkbox-control {
-      flex-shrink: 0;
-    }
-  }
-
-  &__summary {
-    padding: v.$space1 0;
+  &__name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 v.$space2;
     font-weight: 650;
-    cursor: pointer;
-
-    &:focus-visible {
-      @include m.focus-ring();
-    }
   }
 
   &__count {
-    margin-left: v.$space1;
     color: v.$ink2;
     font-size: v.$bodySm;
     font-weight: 400;
@@ -41,9 +27,11 @@
 
   &__custom {
     display: flex;
-    flex-wrap: wrap;
-    gap: v.$space1;
     align-items: flex-end;
-    margin-block: v.$space1;
+    gap: v.$space2;
+
+    .editor-field {
+      flex: 1;
+    }
   }
 }

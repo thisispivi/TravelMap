@@ -285,7 +285,7 @@ export function ImportDialog({
                                   chooseCandidate(index, candidate)
                                 }
                               >
-                                {candidate.name} · {candidate.country?.name}
+                                {candidate.name}, {candidate.country?.name}
                               </Button>
                             ))}
                           </span>

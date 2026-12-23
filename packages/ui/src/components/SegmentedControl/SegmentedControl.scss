@@ -22,7 +22,9 @@
     font-weight: 650;
 
     @include m.compact() {
+      min-width: 0;
       min-height: 2.75rem;
+      padding: 0 v.$space1;
     }
 
     &--active {

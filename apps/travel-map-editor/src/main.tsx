@@ -3,12 +3,13 @@ import "@travelmap/ui/styles/_typography.scss";
 import "@travelmap/ui/styles/_scrollbar.scss";
 import "maplibre-gl/dist/maplibre-gl.css";
 
+import { applyStoredMotion } from "@travelmap/ui/hooks/useMotionPreference";
 import {
   applyTheme,
   readInitialDarkTheme,
 } from "@travelmap/ui/hooks/useThemeDetector";
 import { initI18n } from "@travelmap/ui/i18n/i18n";
-import { domMax, LazyMotion, MotionConfig } from "framer-motion";
+import { domMax, LazyMotion } from "framer-motion";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router";
@@ -21,26 +22,22 @@ import { EditorShell } from "./app/shell/EditorShell";
 
 /* The shared tokens switch on the body's theme class, so it is set before the first paint. */
 applyTheme(readInitialDarkTheme());
+applyStoredMotion();
 initI18n(["editor"]);
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    {/*
-     * The same motion setup as the site: reduced motion honoured, and the
-     * full feature set the rail's sliding highlight and the panels need.
-     */}
-    <MotionConfig reducedMotion="user">
-      <LazyMotion features={domMax} strict>
-        <BrowserRouter>
-          <ToastProvider>
-            <SaveStatusProvider>
-              <MapSceneProvider>
-                <EditorShell />
-              </MapSceneProvider>
-            </SaveStatusProvider>
-          </ToastProvider>
-        </BrowserRouter>
-      </LazyMotion>
-    </MotionConfig>
+    {/* The full feature set, for the rail's sliding highlight and the panels. */}
+    <LazyMotion features={domMax} strict>
+      <BrowserRouter>
+        <ToastProvider>
+          <SaveStatusProvider>
+            <MapSceneProvider>
+              <EditorShell />
+            </MapSceneProvider>
+          </SaveStatusProvider>
+        </ToastProvider>
+      </BrowserRouter>
+    </LazyMotion>
   </StrictMode>,
 );

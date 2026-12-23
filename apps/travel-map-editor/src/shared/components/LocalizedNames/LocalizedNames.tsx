@@ -5,6 +5,7 @@ import { Link } from "react-router";
 
 import { locales } from "@/data/dataset";
 
+import { localeName } from "../../lib/localeName";
 import { TextField } from "../Fields/Fields";
 
 /**
@@ -19,13 +20,14 @@ interface LocalizedValue {
 
 /**
  * LocalizedNames component
- * Edits the canonical name plus one field per locale configured for the fork.
+ * Edits the main name plus one field per locale configured for the fork.
+ * Only the fields: the panel around them is the caller's.
  * An override is dropped when cleared so the canonical name stays the single
  * source of truth.
  * @component
  * @param {LocalizedNamesProps} props
  * @param {string} props.canonicalHint - Explains what the canonical name is used for
- * @param {string} props.label - Panel heading
+ * @param {string} props.label - What is being named, such as `Title`
  * @param {(names: LocalizedValue) => void} props.onChange - Name update callback
  * @param {LocalizedValue} props.value - Current names
  * @returns {ReactNode} The name inputs
@@ -36,7 +38,7 @@ export function LocalizedNames({
   onChange,
   value,
 }: LocalizedNamesProps): ReactNode {
-  const { t } = useLanguage(["editor"]);
+  const { t, currLanguage } = useLanguage(["editor"]);
   const configuredLocales = locales();
 
   /**
@@ -56,11 +58,10 @@ export function LocalizedNames({
     });
   }
   return (
-    <section className="editor-panel">
-      <h2 className="editor-panel__legend">{label}</h2>
+    <>
       <TextField
         hint={canonicalHint}
-        label={t("localizedNames.canonical")}
+        label={label}
         onChange={(name) => onChange({ ...value, name })}
         value={value.name}
       />
@@ -69,7 +70,10 @@ export function LocalizedNames({
           {configuredLocales.map((locale) => (
             <TextField
               key={locale}
-              label={locale}
+              label={t("localizedNames.inLanguage", {
+                label,
+                language: localeName(locale, currLanguage),
+              })}
               onChange={(text) => handleLocaleChange(locale, text)}
               value={value.nameByLocale?.[locale] ?? ""}
             />
@@ -78,21 +82,20 @@ export function LocalizedNames({
       ) : (
         <p className="editor-panel__hint">
           {t("localizedNames.noLocalesBefore")}{" "}
-          <Link className="editor-inline-link" to="/settings">
-            {t("nav.configuration")}
+          <Link className="editor-inline-link" to="/site/languages">
+            {t("sections.languages")}
             <ChevronRight aria-hidden="true" />
-          </Link>{" "}
-          {t("localizedNames.noLocalesAfter")}
+          </Link>
         </p>
       )}
-    </section>
+    </>
   );
 }
 
 /**
  * Props for LocalizedNames.
  * @property {string} canonicalHint - Explains what the canonical name is used for
- * @property {string} label - Panel heading
+ * @property {string} label - What is being named, such as `Title`
  * @property {(names: LocalizedValue) => void} onChange - Name update callback
  * @property {LocalizedValue} value - Current names
  */

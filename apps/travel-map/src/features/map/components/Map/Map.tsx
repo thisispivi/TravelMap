@@ -3,6 +3,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 
 import { City, toMapLibreZoom } from "@travelmap/core";
 import { Loading } from "@travelmap/ui/components/Loading/Loading";
+import { ResponsiveType } from "@travelmap/ui/hooks/useResponsive";
 import { remToPx } from "@travelmap/ui/lib/rem";
 import { BaseMap } from "@travelmap/ui/map/components/BaseMap/BaseMap";
 import { readMapTheme } from "@travelmap/ui/map/lib/mapTheme";
@@ -13,7 +14,6 @@ import { futureCities, livedCities, visitedCities } from "@/data/world";
 import { useAppRoute } from "@/shared/context/AppRoute.context";
 import { useMapInteraction } from "@/shared/context/MapInteraction.context";
 import { usePanel } from "@/shared/context/Panel.context";
-import { ResponsiveType } from "@/shared/hooks/useResponsive";
 
 import {
   CAMERA_DURATION_MS,

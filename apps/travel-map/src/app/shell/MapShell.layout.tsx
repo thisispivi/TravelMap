@@ -1,6 +1,7 @@
 import { Loading } from "@travelmap/ui/components/Loading/Loading";
 import { PanelHeader } from "@travelmap/ui/components/PanelHeader/PanelHeader";
 import { useLanguage } from "@travelmap/ui/hooks/useLanguage";
+import { ResponsiveType } from "@travelmap/ui/hooks/useResponsive";
 import { classNames } from "@travelmap/ui/lib/classNames";
 import { easeOut, panelSpring } from "@travelmap/ui/lib/motion";
 import { AnimatePresence, m } from "framer-motion";
@@ -15,7 +16,6 @@ import { BottomSheet } from "@/shared/components/BottomSheet/BottomSheet";
 import { JournalSwitcher } from "@/shared/components/JournalSwitcher/JournalSwitcher";
 import { useAppRoute } from "@/shared/context/AppRoute.context";
 import { usePanel } from "@/shared/context/Panel.context";
-import { ResponsiveType } from "@/shared/hooks/useResponsive";
 import { JOURNAL_PAGES } from "@/shared/lib/journal";
 
 import { classifyPathname } from "../routing/useAppLocation";

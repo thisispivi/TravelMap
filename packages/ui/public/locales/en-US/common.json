@@ -32,11 +32,6 @@
   },
   "tripCount_one": "{{count}} trip",
   "tripCount_other": "{{count}} trips",
-  "theme": {
-    "switchToLight": "Switch to light mode",
-    "switchToDark": "Switch to dark mode"
-  },
-  "language": "Change language",
   "wonders": {
     "greatWall": "Great Wall of China",
     "petra": "Petra",
@@ -66,5 +61,25 @@
     "madeBy": "Made by {{name}}",
     "liveDemo": "Live demo",
     "creditUnesco": "World Heritage list, CC BY-SA 4.0"
+  },
+  "settings": {
+    "title": "Settings",
+    "appearance": {
+      "title": "Appearance",
+      "theme": "Theme",
+      "themes": {
+        "light": "Light",
+        "dark": "Dark",
+        "system": "System"
+      },
+      "motion": "Motion",
+      "motions": {
+        "system": "Follow system",
+        "reduce": "Reduce motion"
+      }
+    },
+    "language": {
+      "title": "Language"
+    }
   }
 }

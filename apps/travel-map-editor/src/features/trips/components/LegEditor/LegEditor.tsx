@@ -15,7 +15,7 @@ import { TransportModeIcon } from "@travelmap/ui/components/TransportModeIcon/Tr
 import { useLanguage } from "@travelmap/ui/hooks/useLanguage";
 import { formatDuration } from "@travelmap/ui/i18n/format";
 import { classNames } from "@travelmap/ui/lib/classNames";
-import { ChevronDown, Trash2 } from "lucide-react";
+import { Trash2 } from "lucide-react";
 import { ReactNode } from "react";
 
 import { resolveLogoUrl } from "@/data/dataset";
@@ -27,6 +27,7 @@ import {
 } from "@/shared/components/Combobox/Combobox";
 import { useConfirm } from "@/shared/components/ConfirmDialog/ConfirmDialog";
 import { DatePicker } from "@/shared/components/DatePicker/DatePicker";
+import { Disclosure } from "@/shared/components/Disclosure/Disclosure";
 import {
   CheckboxField,
   NumberField,
@@ -268,189 +269,185 @@ export function LegEditor({
   ].filter(Boolean);
 
   return (
-    <li
-      className={classNames(
-        "leg-editor",
-        isOpen && "leg-editor--open",
-        `leg-editor--${leg.mode}`,
-      )}
-    >
-      <button
-        aria-expanded={isOpen}
-        className="leg-editor__summary"
-        onClick={onToggle}
-        type="button"
-      >
-        <TransportModeIcon className="leg-editor__icon" mode={leg.mode} />
-        <span className="leg-editor__body">
-          <span className="leg-editor__line">
-            <span className="leg-editor__route">
-              {from?.name ?? fromId} → {to?.name ?? leg.toId}
-              {leg.visited || (isDayTrip && !isReturn) ? (
-                <span className="leg-editor__badge">{t("story.visited")}</span>
-              ) : null}
+    <li className={classNames("leg-editor", `leg-editor--${leg.mode}`)}>
+      <Disclosure
+        isOpen={isOpen}
+        onToggle={onToggle}
+        summary={
+          <>
+            <TransportModeIcon className="leg-editor__icon" mode={leg.mode} />
+            <span className="leg-editor__body">
+              <span className="leg-editor__line">
+                <span className="leg-editor__route">
+                  {t("story.route", {
+                    from: from?.name ?? fromId,
+                    to: to?.name ?? leg.toId,
+                  })}
+                  {leg.visited || (isDayTrip && !isReturn) ? (
+                    <span className="leg-editor__badge">
+                      {t("story.visited")}
+                    </span>
+                  ) : null}
+                </span>
+                {times ? (
+                  <span className="leg-editor__time">{times}</span>
+                ) : null}
+              </span>
+              <span className="leg-editor__meta">{facts.join(", ")}</span>
             </span>
-            {times ? <span className="leg-editor__time">{times}</span> : null}
-          </span>
-          <span className="leg-editor__meta">{facts.join(" · ")}</span>
-        </span>
-        <ChevronDown aria-hidden="true" className="leg-editor__chevron" />
-      </button>
-      {confirmDialog}
-      {isOpen ? (
-        <div className="leg-editor__form">
-          <ModeSelector
-            onChange={(mode) => onChange({ ...leg, mode })}
-            value={leg.mode}
-          />
-          {isReturn ? null : (
-            <Combobox
-              label={t("story.goingTo")}
-              onChange={(toId) => onChange({ ...leg, toId })}
-              options={cityOptions(dataset)}
-              value={leg.toId}
-            />
-          )}
-          <div className="leg-editor__row">
-            <DatePicker
-              hint={
-                from ? t("story.localTime", { zone: from.timeZone }) : undefined
-              }
-              label={t("story.departs")}
-              onChange={(depart) => onChange({ ...leg, depart })}
-              value={leg.depart}
-            />
-            <DatePicker
-              hint={
-                to ? t("story.localTime", { zone: to.timeZone }) : undefined
-              }
-              label={t("story.arrives")}
-              onChange={(arrive) => onChange({ ...leg, arrive })}
-              value={leg.arrive}
-            />
-          </div>
-          <div className="leg-editor__row">
-            <NumberField
-              hint={
-                distance?.estimated
-                  ? t("story.estimatedHint", { value: `${distance.value} km` })
-                  : undefined
-              }
-              label={t("stepFields.distanceKm")}
-              min={0}
-              onChange={(distanceInKm) => onChange({ ...leg, distanceInKm })}
-              step="any"
-              value={leg.distanceInKm}
-            />
-            <NumberField
-              hint={
-                duration?.estimated
-                  ? t("story.estimatedHint", {
-                      value: formatDuration(duration.value),
-                    })
-                  : undefined
-              }
-              label={t("stepFields.durationMinutes")}
-              min={0}
-              onChange={(durationMinutes) =>
-                onChange({ ...leg, durationMinutes })
-              }
-              value={leg.durationMinutes}
-            />
-          </div>
-          {isDayTrip || isReturn ? null : (
-            <CheckboxField
-              label={t("story.visitedLabel")}
-              onChange={(visited) => onChange({ ...leg, visited })}
-              value={leg.visited}
-            />
-          )}
-          {isReturn ? null : (
-            <PhotosField
-              dataset={dataset}
-              onChange={(photoPath) => onChange({ ...leg, photoPath })}
-              onRangeChange={(photoRange) => onChange({ ...leg, photoRange })}
-              photoPath={leg.photoPath}
-              photoRange={leg.photoRange}
-              visit={{ cityId: leg.toId, eDate: date, sDate: date }}
-            />
-          )}
-          <MultiCombobox
-            label={t("stepFields.viaCities")}
-            onChange={(viaIds) =>
-              onChange({
-                ...leg,
-                viaIds: viaIds.length > 0 ? viaIds : undefined,
-              })
-            }
+          </>
+        }
+      >
+        <ModeSelector
+          onChange={(mode) => onChange({ ...leg, mode })}
+          value={leg.mode}
+        />
+        {isReturn ? null : (
+          <Combobox
+            label={t("story.goingTo")}
+            onChange={(toId) => onChange({ ...leg, toId })}
             options={cityOptions(dataset)}
-            value={leg.viaIds ?? []}
+            value={leg.toId}
           />
-          {leg.mode === "plane" ? (
-            <div className="leg-editor__row">
-              <Combobox
-                emptyLabel={t("stepFields.noAirline")}
-                label={t("stepFields.airline")}
-                onChange={(company) =>
-                  onChange({
-                    ...leg,
-                    flight: { ...leg.flight, company: company || undefined },
-                  })
-                }
-                options={companyOptions(dataset, "plane", leg.flight?.company)}
-                value={leg.flight?.company ?? ""}
-              />
-              <TextField
-                label={t("stepFields.flightNumber")}
-                onChange={(number) =>
-                  onChange({
-                    ...leg,
-                    flight: { ...leg.flight, number: number || undefined },
-                  })
-                }
-                value={leg.flight?.number ?? ""}
-              />
-              <TextField
-                label={t("stepFields.cabinClass")}
-                onChange={(cabinClass) =>
-                  onChange({
-                    ...leg,
-                    flight: { ...leg.flight, class: cabinClass || undefined },
-                  })
-                }
-                value={leg.flight?.class ?? ""}
-              />
-            </div>
-          ) : null}
-          {leg.mode === "ferry" || leg.mode === "bus" || leg.mode === "taxi" ? (
-            <RideCompanyField
-              dataset={dataset}
-              leg={leg}
-              mode={leg.mode}
-              onChange={onChange}
-            />
-          ) : null}
-          <Button
-            className="leg-editor__remove"
-            onClick={() =>
-              confirm({
-                confirmLabel: t("confirm.removeRide.action"),
-                isDanger: true,
-                message: t("confirm.removeRide.message"),
-                onConfirm: onRemove,
-                title: t("confirm.removeRide.title", {
-                  from: from?.name ?? fromId,
-                  to: to?.name ?? leg.toId,
-                }),
-              })
+        )}
+        <div className="leg-editor__row">
+          <DatePicker
+            hint={
+              from ? t("story.localTime", { zone: from.timeZone }) : undefined
             }
-            variant="danger"
-          >
-            <Trash2 aria-hidden="true" />
-            {t("story.removeRide")}
-          </Button>
+            label={t("story.departs")}
+            onChange={(depart) => onChange({ ...leg, depart })}
+            value={leg.depart}
+          />
+          <DatePicker
+            hint={to ? t("story.localTime", { zone: to.timeZone }) : undefined}
+            label={t("story.arrives")}
+            onChange={(arrive) => onChange({ ...leg, arrive })}
+            value={leg.arrive}
+          />
         </div>
-      ) : null}
+        <div className="leg-editor__row">
+          <NumberField
+            label={t("stepFields.distanceKm")}
+            min={0}
+            onChange={(distanceInKm) => onChange({ ...leg, distanceInKm })}
+            placeholder={
+              distance?.estimated
+                ? t("story.estimate", { value: `${distance.value} km` })
+                : undefined
+            }
+            step="any"
+            value={leg.distanceInKm}
+          />
+          <NumberField
+            label={t("stepFields.durationMinutes")}
+            min={0}
+            onChange={(durationMinutes) =>
+              onChange({ ...leg, durationMinutes })
+            }
+            placeholder={
+              duration?.estimated
+                ? t("story.estimate", {
+                    value: formatDuration(duration.value),
+                  })
+                : duration && formatDuration(duration.value)
+            }
+            value={leg.durationMinutes}
+          />
+        </div>
+        {isDayTrip || isReturn ? null : (
+          <CheckboxField
+            label={t("story.visitedLabel")}
+            onChange={(visited) => onChange({ ...leg, visited })}
+            value={leg.visited}
+          />
+        )}
+        {isReturn ? null : (
+          <PhotosField
+            dataset={dataset}
+            onChange={(photoPath) => onChange({ ...leg, photoPath })}
+            onRangeChange={(photoRange) => onChange({ ...leg, photoRange })}
+            photoPath={leg.photoPath}
+            photoRange={leg.photoRange}
+            visit={{ cityId: leg.toId, eDate: date, sDate: date }}
+          />
+        )}
+        <MultiCombobox
+          label={t("stepFields.viaCities")}
+          onChange={(viaIds) =>
+            onChange({
+              ...leg,
+              viaIds: viaIds.length > 0 ? viaIds : undefined,
+            })
+          }
+          options={cityOptions(dataset)}
+          value={leg.viaIds ?? []}
+        />
+        {leg.mode === "plane" ? (
+          <div className="leg-editor__row">
+            <Combobox
+              emptyLabel={t("stepFields.noAirline")}
+              label={t("stepFields.airline")}
+              onChange={(company) =>
+                onChange({
+                  ...leg,
+                  flight: { ...leg.flight, company: company || undefined },
+                })
+              }
+              options={companyOptions(dataset, "plane", leg.flight?.company)}
+              value={leg.flight?.company ?? ""}
+            />
+            <TextField
+              label={t("stepFields.flightNumber")}
+              onChange={(number) =>
+                onChange({
+                  ...leg,
+                  flight: { ...leg.flight, number: number || undefined },
+                })
+              }
+              value={leg.flight?.number ?? ""}
+            />
+            <TextField
+              label={t("stepFields.cabinClass")}
+              onChange={(cabinClass) =>
+                onChange({
+                  ...leg,
+                  flight: { ...leg.flight, class: cabinClass || undefined },
+                })
+              }
+              value={leg.flight?.class ?? ""}
+            />
+          </div>
+        ) : null}
+        {leg.mode === "ferry" || leg.mode === "bus" || leg.mode === "taxi" ? (
+          <RideCompanyField
+            dataset={dataset}
+            leg={leg}
+            mode={leg.mode}
+            onChange={onChange}
+          />
+        ) : null}
+        <Button
+          className="leg-editor__remove"
+          onClick={() =>
+            confirm({
+              confirmLabel: t("confirm.removeRide.action"),
+              isDanger: true,
+              message: t("confirm.removeRide.message"),
+              onConfirm: onRemove,
+              title: t("confirm.removeRide.title", {
+                from: from?.name ?? fromId,
+                to: to?.name ?? leg.toId,
+              }),
+            })
+          }
+          variant="danger"
+        >
+          <Trash2 aria-hidden="true" />
+          {t("story.removeRide")}
+        </Button>
+      </Disclosure>
+      {confirmDialog}
     </li>
   );
 }

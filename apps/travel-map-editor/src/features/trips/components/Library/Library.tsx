@@ -201,7 +201,7 @@ function TripCard({
           <span className="trip-library-card__meta">
             {formatRange(value.sDate, value.eDate, currLanguage) ||
               t("library.noDates")}
-            {" · "}
+            {", "}
             {t("library.stopCount", { count: stays })}
           </span>
         </span>

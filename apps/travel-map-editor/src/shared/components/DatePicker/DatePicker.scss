@@ -8,73 +8,26 @@
     align-items: center;
   }
 
+  /* The date and its time on one line, one at each end. */
   &__trigger {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.25rem 0.5rem;
-    width: 100%;
-    padding-right: 2rem;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: v.$space2;
     text-align: left;
     cursor: pointer;
-
-    /* Only a time may drop below the date; the date itself stays beside its icon. */
-    &:not(:has(.date-picker__time-badge)) {
-      flex-wrap: nowrap;
-    }
   }
 
-  &__icon {
-    width: 0.95rem;
-    height: 0.95rem;
-    flex-shrink: 0;
-    color: v.$ink2;
-  }
-
-  /* The date keeps its width and the time drops below it in a narrow column. */
   &__value {
-    flex: none;
-    max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
-  &__time-badge {
-    margin-left: auto;
-    padding: 0.05rem 0.35rem;
-    border-radius: 62.4375rem;
-    font-size: v.$caption;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    background-color: v.$cardSunkenHover;
-    color: v.$ink;
-  }
-
-  &__clear {
-    @include m.hit-area();
-    position: absolute;
-    right: 0.4rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 1.3rem;
-    height: 1.3rem;
-    border: 0;
-    border-radius: 62.4375rem;
-    background: transparent;
-    font-size: v.$bodyLg;
-    line-height: 1;
-    cursor: pointer;
+  &__trigger-time {
     color: v.$ink2;
-
-    &:focus-visible {
-      outline: 0.125rem solid v.$accent;
-    }
-
-    &:hover {
-      color: v.$ink;
-    }
+    font-weight: 650;
+    @include m.figure();
   }
 
   &__trigger--empty .date-picker__value {
@@ -227,7 +180,8 @@
 
 .date-picker__footer {
   display: flex;
-  align-items: flex-end;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 0.6rem;
   margin-top: 0.7rem;
@@ -235,22 +189,26 @@
   border-top: 0.0625rem solid var(--c-line);
 }
 
-.date-picker__today {
+.date-picker__today,
+.date-picker__reset {
   padding: 0.35rem 0.7rem;
   font-size: v.$caption;
   background-color: v.$cardSunken;
   color: v.$ink;
 }
 
+/* The time on a line of its own, above the buttons. */
 .date-picker__time {
   display: flex;
+  flex: 1 0 100%;
+  order: -1;
   align-items: center;
   gap: 0.4rem;
   font-size: v.$caption;
   font-weight: 600;
 
   input {
-    width: 6rem;
+    flex: 1;
     padding: 0.3rem 0.45rem;
     font-size: v.$caption;
   }

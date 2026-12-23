@@ -96,6 +96,7 @@ interface TextFieldProps {
  * @param {string} props.label - Field label
  * @param {number} [props.min] - Minimum accepted value
  * @param {(value: number | undefined) => void} props.onChange - Value change callback
+ * @param {string} [props.placeholder] - What an empty field stands for
  * @param {string} [props.step] - Input step attribute
  * @param {number} [props.value] - Current value
  * @returns {ReactNode} The labelled input
@@ -105,6 +106,7 @@ export function NumberField({
   label,
   min,
   onChange,
+  placeholder,
   step,
   value,
 }: NumberFieldProps): ReactNode {
@@ -116,6 +118,7 @@ export function NumberField({
         onChange={(event) =>
           onChange(event.target.value ? Number(event.target.value) : undefined)
         }
+        placeholder={placeholder}
         step={step}
         type="number"
         value={value ?? ""}
@@ -130,6 +133,7 @@ export function NumberField({
  * @property {string} label - Field label
  * @property {number} [min] - Minimum accepted value
  * @property {(value: number | undefined) => void} onChange - Value change callback
+ * @property {string} [placeholder] - What an empty field stands for
  * @property {string} [step] - Input step attribute
  * @property {number} [value] - Current value
  */
@@ -138,6 +142,7 @@ interface NumberFieldProps {
   label: string;
   min?: number;
   onChange: (value: number | undefined) => void;
+  placeholder?: string;
   step?: string;
   value?: number;
 }
@@ -159,7 +164,6 @@ export function CheckboxField({
 }: CheckboxFieldProps): ReactNode {
   return (
     <label className="editor-field editor-field--checkbox">
-      <span className="editor-field__label">{label}</span>
       <span className="editor-field__checkbox-control">
         <input
           checked={value ?? false}
@@ -171,6 +175,7 @@ export function CheckboxField({
           <Checkbox isChecked={value ?? false} />
         </span>
       </span>
+      <span className="editor-field__checkbox-label">{label}</span>
     </label>
   );
 }

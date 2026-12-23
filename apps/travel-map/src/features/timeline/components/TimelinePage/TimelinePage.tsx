@@ -6,6 +6,7 @@ import { CoverImage } from "@travelmap/ui/components/CoverImage/CoverImage";
 import { EmptyState } from "@travelmap/ui/components/EmptyState/EmptyState";
 import { PanelFrame } from "@travelmap/ui/components/PanelFrame/PanelFrame";
 import { useLanguage } from "@travelmap/ui/hooks/useLanguage";
+import { useResponsive } from "@travelmap/ui/hooks/useResponsive";
 import { formatDateRangeShort } from "@travelmap/ui/i18n/date";
 import { classNames } from "@travelmap/ui/lib/classNames";
 import { ReactNode, useRef } from "react";
@@ -13,7 +14,6 @@ import { useNavigate } from "react-router";
 
 import { visitedTrips } from "@/data/world";
 import { useMapInteraction } from "@/shared/context/MapInteraction.context";
-import { useResponsive } from "@/shared/hooks/useResponsive";
 
 import { buildTimeline, isLeftOfLine } from "../../lib/timeline";
 import { useTimelineScroll } from "./TimelinePage.scroll";

@@ -1,10 +1,9 @@
 import { About } from "@travelmap/ui/components/About/About";
+import { SettingsSection } from "@travelmap/ui/components/SettingsSection/SettingsSection";
 import { useLanguage } from "@travelmap/ui/hooks/useLanguage";
 import { ReactNode } from "react";
 
 import { env } from "@/shared/lib/env";
-
-import { SettingsSection } from "../SettingsSection/SettingsSection";
 
 /**
  * AboutSection component

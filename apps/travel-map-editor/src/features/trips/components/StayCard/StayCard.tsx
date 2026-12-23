@@ -270,8 +270,8 @@ export function StayCard({
         >
           <div className="stay-card__outing-header">
             <span className="stay-card__outing-title">
-              {formatStoryDays(outing.date, outing.date, lang)} ·{" "}
-              {t("common:stay.dayTrip")}
+              {t("common:stay.dayTrip")},{" "}
+              {formatStoryDays(outing.date, outing.date, lang)}
             </span>
             <DatePicker
               label={t("story.dayTripDate")}

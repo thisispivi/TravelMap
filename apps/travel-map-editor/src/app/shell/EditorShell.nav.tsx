@@ -1,6 +1,7 @@
 import { NavRail } from "@travelmap/ui/components/NavRail/NavRail";
 import { useLanguage } from "@travelmap/ui/hooks/useLanguage";
-import { Building2, MapPinned, Route, Settings } from "lucide-react";
+import { useResponsive } from "@travelmap/ui/hooks/useResponsive";
+import { Building2, Globe, MapPinned, Route, Settings } from "lucide-react";
 import { ReactNode } from "react";
 import { useLocation, useNavigate } from "react-router";
 
@@ -8,58 +9,50 @@ const NAV_TABS = [
   { icon: Route, id: "trips", to: "/" },
   { icon: MapPinned, id: "places", to: "/places" },
   { icon: Building2, id: "companies", to: "/companies" },
-  { icon: Settings, id: "settings", to: "/settings" },
+  { icon: Globe, id: "site", to: "/site" },
 ] as const;
 
-/** One of the rail's tabs. */
-type NavTabId = (typeof NAV_TABS)[number]["id"];
+const SETTINGS_TAB = {
+  icon: Settings,
+  id: "settings",
+  to: "/settings",
+} as const;
 
 /**
- * Works out which tab a path belongs to: a trip belongs to Trips, a city or a
- * country to Places.
+ * Works out which tab a path belongs to: a trip belongs to Trips, a city to
+ * Places.
  * @param {string} pathname - The current path
- * @returns {NavTabId} The tab to highlight
+ * @returns {string} The id of the tab to highlight
  */
-function activeTabId(pathname: string): NavTabId {
-  if (pathname.startsWith("/places")) return "places";
-  if (pathname.startsWith("/companies")) return "companies";
-  if (pathname.startsWith("/settings")) return "settings";
-  return "trips";
-}
-
-/**
- * Properties accepted by the EditorNav component.
- * @property {boolean} isDarkTheme - Whether the dark theme is active
- * @property {() => void} onToggleTheme - Switches between light and dark
- */
-interface EditorNavProps {
-  isDarkTheme: boolean;
-  onToggleTheme: () => void;
+function activeTabId(pathname: string): string {
+  return (
+    [...NAV_TABS, SETTINGS_TAB].find(
+      ({ to }) => to !== "/" && pathname.startsWith(to),
+    )?.id ?? "trips"
+  );
 }
 
 /**
  * EditorNav component
  * The editor's sections on the shared rail: one tab per kind of document,
- * with the logo leading back to the trips.
+ * with the logo leading back to the trips and the settings at the foot. A
+ * phone's bar has no foot, so the settings are its last tab.
  * @component
- * @param {EditorNavProps} props - The rail props
- * @param {boolean} props.isDarkTheme - Whether the dark theme is active
- * @param {() => void} props.onToggleTheme - Switches between light and dark
  * @returns {ReactNode} The rail
  */
-export function EditorNav({
-  isDarkTheme,
-  onToggleTheme,
-}: EditorNavProps): ReactNode {
+export function EditorNav(): ReactNode {
   const { t } = useLanguage(["editor"]);
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  const { isCompact } = useResponsive();
+  const tabs = isCompact ? [...NAV_TABS, SETTINGS_TAB] : NAV_TABS;
+  const activeId = activeTabId(pathname);
 
   return (
     <NavRail
-      activeId={activeTabId(pathname)}
-      isDarkTheme={isDarkTheme}
-      items={NAV_TABS.map(({ icon, id, to }) => ({
+      activeId={activeId}
+      isCompact={isCompact}
+      items={tabs.map(({ icon, id, to }) => ({
         href: to,
         icon,
         id,
@@ -68,9 +61,14 @@ export function EditorNav({
       logoLabel={t("nav.brandHint")}
       onLogo={() => void navigate("/")}
       onSelect={(id) =>
-        void navigate(NAV_TABS.find((tab) => tab.id === id)?.to ?? "/")
+        void navigate(tabs.find((tab) => tab.id === id)?.to ?? "/")
       }
-      onToggleTheme={onToggleTheme}
+      settings={{
+        href: SETTINGS_TAB.to,
+        isActive: activeId === SETTINGS_TAB.id,
+        label: t("nav.settings"),
+        onSelect: () => void navigate(SETTINGS_TAB.to),
+      }}
     />
   );
 }

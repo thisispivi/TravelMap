@@ -10,17 +10,23 @@ const ITEMS = [
   { href: "/places", icon: MapPin, id: "places", label: "Places" },
 ];
 
+const SETTINGS = {
+  href: "/settings",
+  isActive: false,
+  label: "Settings",
+  onSelect: () => undefined,
+};
+
 describe("NavRail", () => {
   it("marks the tab of the page on screen as current", () => {
     render(
       <NavRail
         activeId="places"
-        isDarkTheme={false}
         items={ITEMS}
         logoLabel="Home"
         onLogo={() => undefined}
         onSelect={() => undefined}
-        onToggleTheme={() => undefined}
+        settings={SETTINGS}
       />,
     );
 
@@ -39,12 +45,11 @@ describe("NavRail", () => {
     render(
       <NavRail
         activeId="trips"
-        isDarkTheme={false}
         items={ITEMS}
         logoLabel="Home"
         onLogo={() => undefined}
         onSelect={onSelect}
-        onToggleTheme={() => undefined}
+        settings={SETTINGS}
       />,
     );
 
@@ -58,12 +63,11 @@ describe("NavRail", () => {
     render(
       <NavRail
         activeId="trips"
-        isDarkTheme={false}
         items={ITEMS}
         logoLabel="Home"
         onLogo={() => undefined}
         onSelect={onSelect}
-        onToggleTheme={() => undefined}
+        settings={SETTINGS}
       />,
     );
 
@@ -79,34 +83,26 @@ describe("NavRail", () => {
       <NavRail
         activeId="trips"
         isCompact
-        isDarkTheme={false}
         items={ITEMS}
         logoLabel="Home"
         onLogo={() => undefined}
         onSelect={() => undefined}
-        onToggleTheme={() => undefined}
+        settings={SETTINGS}
       />,
     );
 
     expect(screen.queryByRole("button", { name: "Home" })).toBeNull();
   });
 
-  it("marks the settings as current among the rail's tools", () => {
+  it("marks the settings as current at the rail's foot", () => {
     render(
       <NavRail
         activeId={undefined}
-        isDarkTheme={false}
         items={ITEMS}
         logoLabel="Home"
         onLogo={() => undefined}
         onSelect={() => undefined}
-        onToggleTheme={() => undefined}
-        settings={{
-          href: "/settings",
-          isActive: true,
-          label: "Settings",
-          onSelect: () => undefined,
-        }}
+        settings={{ ...SETTINGS, isActive: true }}
       />,
     );
 

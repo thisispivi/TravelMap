@@ -8,6 +8,7 @@ import { Dispatch, ReactNode, SetStateAction, useState } from "react";
 
 import { useConfirm } from "@/shared/components/ConfirmDialog/ConfirmDialog";
 import { TextField } from "@/shared/components/Fields/Fields";
+import { localeName } from "@/shared/lib/localeName";
 
 /**
  * Properties accepted by the LocalesSection component.
@@ -33,7 +34,7 @@ export function LocalesSection({
   value,
   onChange,
 }: LocalesSectionProps): ReactNode {
-  const { t } = useLanguage(["editor"]);
+  const { t, currLanguage } = useLanguage(["editor"]);
   const { confirm, confirmDialog } = useConfirm();
   const [newLocale, setNewLocale] = useState("");
   const locales = value.locales ?? [];
@@ -57,13 +58,15 @@ export function LocalesSection({
       {confirmDialog}
       <p className="editor-panel__hint">{t("configScreen.localesHint")}</p>
       {locales.length > 0 ? (
-        <ul className="settings-screen__tags">
+        <ul className="locales-section__tags">
           {locales.map((locale) => (
-            <li className="settings-screen__tag" key={locale}>
-              <code>{locale}</code>
+            <li className="locales-section__tag" key={locale}>
+              <span>{localeName(locale, currLanguage)}</span>
               <button
-                aria-label={t("configScreen.removeLocale", { locale })}
-                className="settings-screen__tag-remove"
+                aria-label={t("configScreen.removeLocale", {
+                  locale: localeName(locale, currLanguage),
+                })}
+                className="locales-section__tag-remove"
                 onClick={() =>
                   confirm({
                     confirmLabel: t("confirm.removeLocale.action"),
@@ -74,7 +77,9 @@ export function LocalesSection({
                         ...value,
                         locales: locales.filter((entry) => entry !== locale),
                       }),
-                    title: t("confirm.removeLocale.title", { locale }),
+                    title: t("confirm.removeLocale.title", {
+                      locale: localeName(locale, currLanguage),
+                    }),
                   })
                 }
                 type="button"
@@ -85,7 +90,7 @@ export function LocalesSection({
           ))}
         </ul>
       ) : null}
-      <div className="settings-screen__add">
+      <div className="locales-section__add">
         <TextField
           label={t("configScreen.addLocale")}
           onChange={setNewLocale}
