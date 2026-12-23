@@ -1,0 +1,1 @@
+import{et as e}from"./index-PPaVBGoG.js";import{m as t}from"./framer-B228gct2.js";var n=t();function r(e){e.currentTarget.hidden=!0}function i({countryId:t,className:i=``}){return n.jsx(`img`,{alt:``,"aria-hidden":`true`,className:e(`country-flag`,i),onError:r,src:function(e){return`/flags/${e}.svg`}(t)})}export{i as t};

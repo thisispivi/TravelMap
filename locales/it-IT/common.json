@@ -1,0 +1,85 @@
+{
+  "mode": {
+    "plane": "Volo",
+    "ferry": "Traghetto",
+    "train": "Treno",
+    "bus": "Bus",
+    "car": "Auto",
+    "taxi": "Taxi",
+    "walk": "A piedi"
+  },
+  "nav": {
+    "trips": "Viaggi",
+    "places": "Luoghi",
+    "label": "Navigazione principale"
+  },
+  "map": {
+    "title": "Mappa",
+    "zoomIn": "Aumenta lo zoom",
+    "zoomOut": "Riduci lo zoom"
+  },
+  "action": {
+    "close": "Chiudi",
+    "back": "Indietro"
+  },
+  "stay": {
+    "nightsCount_one": "{{count}} notte",
+    "nightsCount_other": "{{count}} notti",
+    "checkIn": "Check-in",
+    "checkOut": "Check-out",
+    "nights": "Notti",
+    "dayTrip": "Gita in giornata"
+  },
+  "tripCount_one": "{{count}} viaggio",
+  "tripCount_other": "{{count}} viaggi",
+  "wonders": {
+    "greatWall": "Grande Muraglia cinese",
+    "petra": "Petra",
+    "colosseum": "Colosseo",
+    "chichenItza": "Chichén Itzá",
+    "machuPicchu": "Machu Picchu",
+    "tajMahal": "Taj Mahal",
+    "christTheRedeemer": "Cristo Redentore",
+    "gizaPyramid": "Grande Piramide di Giza"
+  },
+  "cityCount_one": "{{count}} città",
+  "cityCount_other": "{{count}} città",
+  "countryCount_one": "{{count}} paese",
+  "countryCount_other": "{{count}} paesi",
+  "about": {
+    "title": "Informazioni",
+    "source": "Codice sorgente",
+    "credits": "Riconoscimenti",
+    "creditTwemoji": "Bandiere dei paesi, CC BY 4.0",
+    "creditNaturalEarth": "Confini dei paesi",
+    "creditMapLibre": "Disegno della mappa",
+    "creditLucide": "Icone, licenza ISC",
+    "creditGoogleSans": "Font, SIL Open Font License",
+    "opensInNewTab": "{{name}} (si apre in una nuova scheda)",
+    "githubProfile": "Profilo GitHub",
+    "author": "Autore",
+    "madeBy": "Creato da {{name}}",
+    "liveDemo": "Demo online",
+    "creditUnesco": "Lista del Patrimonio Mondiale, CC BY-SA 4.0"
+  },
+  "settings": {
+    "title": "Impostazioni",
+    "appearance": {
+      "title": "Aspetto",
+      "theme": "Tema",
+      "themes": {
+        "light": "Chiaro",
+        "dark": "Scuro",
+        "system": "Sistema"
+      },
+      "motion": "Animazioni",
+      "motions": {
+        "system": "Come il sistema",
+        "reduce": "Riduci animazioni"
+      }
+    },
+    "language": {
+      "title": "Lingua"
+    }
+  }
+}

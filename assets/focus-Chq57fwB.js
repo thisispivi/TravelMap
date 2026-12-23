@@ -1,0 +1,1 @@
+function e(e){return e?[...e.querySelectorAll(`button:not(:disabled), [href], input:not(:disabled), iframe`)]:[]}function t(t,n){let r=document.activeElement;if(t.key!==`Tab`||!n?.contains(r))return;let i=e(n),a=i[0],o=i.at(-1);a&&o&&(t.shiftKey?r===a||r===n:r===o)&&(t.preventDefault(),(t.shiftKey?o:a).focus())}export{t as n,e as t};

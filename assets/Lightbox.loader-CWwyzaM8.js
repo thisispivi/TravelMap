@@ -1,0 +1,1 @@
+import{h as e}from"./router-DqSFppIj.js";import{IndexParamSchema as t,albumLoader as n}from"./GalleryAlbum.loader-BlqpL47C.js";async function r(r,i){let a=await n(r,i),o=t.safeParse(r.params.photoIdx);if(!o.success||o.data>=a.count)throw e(`/gallery/${i}/${encodeURIComponent(a.id)}`);return{album:a,photoIdx:o.data}}export{r as lightboxLoader};
