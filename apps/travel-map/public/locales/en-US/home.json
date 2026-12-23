@@ -239,11 +239,11 @@
       "flights_other": "{{count}} flights"
     },
     "wonders": {
-      "title": "Wonders of the World",
-      "count_one": "{{count}} of {{total}} New7Wonders seen",
-      "count_other": "{{count}} of {{total}} New7Wonders seen",
+      "count_one": "{{count}} of {{total}} seen",
+      "count_other": "{{count}} of {{total}} seen",
       "seen": "Seen",
-      "ancient": "The surviving ancient wonder"
+      "modern": "Modern wonders",
+      "ancient": "Ancient wonders"
     }
   },
   "settings": {

@@ -5,6 +5,7 @@ import { ReactNode } from "react";
 
 /** Which tile of the bento a card is, which decides how many columns it spans. */
 type TileArea =
+  | "ancientWonders"
   | "continents"
   | "countries"
   | "currencies"
@@ -15,13 +16,13 @@ type TileArea =
   | "flightTypes"
   | "hemispheres"
   | "lines"
+  | "modernWonders"
   | "modes"
   | "records"
   | "companies"
   | "topPlaces"
   | "topTrips"
   | "trips"
-  | "wonders"
   | "world";
 
 /**
