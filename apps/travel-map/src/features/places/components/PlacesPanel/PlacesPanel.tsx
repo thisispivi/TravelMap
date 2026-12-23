@@ -8,7 +8,9 @@ import { EmptyState } from "@travelmap/ui/components/EmptyState/EmptyState";
 import { PanelFrame } from "@travelmap/ui/components/PanelFrame/PanelFrame";
 import { PanelHeader } from "@travelmap/ui/components/PanelHeader/PanelHeader";
 import { Popover } from "@travelmap/ui/components/Popover/Popover";
+import { SegmentedControl } from "@travelmap/ui/components/SegmentedControl/SegmentedControl";
 import { useLanguage } from "@travelmap/ui/hooks/useLanguage";
+import { useResponsive } from "@travelmap/ui/hooks/useResponsive";
 import { classNames } from "@travelmap/ui/lib/classNames";
 import { listReveal } from "@travelmap/ui/lib/motion";
 import { m } from "framer-motion";
@@ -24,11 +26,9 @@ import {
   visitedCities,
   visitedTrips,
 } from "@/data/world";
-import { SegmentedControl } from "@/shared/components/SegmentedControl/SegmentedControl";
 import { PlacesFilter, useAppRoute } from "@/shared/context/AppRoute.context";
 import { useMapInteraction } from "@/shared/context/MapInteraction.context";
 import { usePanel } from "@/shared/context/Panel.context";
-import { useResponsive } from "@/shared/hooks/useResponsive";
 
 import { cityVisits, CountryGroup, groupByCountry } from "../../lib/places";
 
@@ -199,7 +199,6 @@ function CountryFilter({
         anchor={anchor}
         label={t("places.filterCountries")}
         onClose={() => setAnchor(null)}
-        placement="below"
         triggerRef={triggerRef}
       >
         <ul className="country-filter__options">

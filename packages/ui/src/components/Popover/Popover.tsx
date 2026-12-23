@@ -10,15 +10,11 @@ import { focusablesIn, keepTabWithin } from "../../lib/focus";
 import { menuVariants } from "../../lib/motion";
 import { remToPx } from "../../lib/rem";
 
-/** Where a popover opens: under its trigger, or beside it with bottoms aligned. */
-type PopoverPlacement = "below" | "beside";
-
 /**
  * Properties accepted by the Popover component.
  * @property {DOMRect | null} anchor - The trigger's box when open, `null` when closed
  * @property {RefObject<HTMLElement | null>} triggerRef - The trigger, which keeps presses on it from closing the popover and takes focus back on close
  * @property {() => void} onClose - Closes the popover
- * @property {PopoverPlacement} placement - Where it opens relative to the trigger
  * @property {string} label - The accessible name of the menu
  * @property {string} [className] - The owner's block class for its content
  * @property {ReactNode} children - The content
@@ -27,7 +23,6 @@ interface PopoverProps {
   anchor: DOMRect | null;
   triggerRef: RefObject<HTMLElement | null>;
   onClose: () => void;
-  placement: PopoverPlacement;
   label: string;
   className?: string;
   children: ReactNode;
@@ -46,47 +41,27 @@ const MIN_ROOM_REM = 15;
  * Places the popover against its trigger and caps its height at the room the
  * window leaves, so a trigger low on a phone never pushes the list off-screen;
  * the list scrolls instead, or opens above the trigger when below leaves only
- * a sliver. `below` lines the popover's right edge up with the trigger's when
- * the trigger sits on the right half of the window; `beside`
- * opens to the right with the bottoms aligned and grows upwards, as the rail's
- * tools need.
+ * a sliver. Its right edge lines up with the trigger's when the trigger sits on
+ * the right half of the window.
  * @param {DOMRect} anchor - The trigger's box
- * @param {PopoverPlacement} placement - Where to open
  * @returns {CSSProperties} The fixed position and height cap
  */
-function positionOf(
-  anchor: DOMRect,
-  placement: PopoverPlacement,
-): CSSProperties {
+function positionOf(anchor: DOMRect): CSSProperties {
   const gap = remToPx(GAP_REM);
 
-  switch (placement) {
-    case "beside":
-      return {
-        bottom: window.innerHeight - anchor.bottom,
-        left: anchor.right + gap,
-        maxHeight: `min(${MAX_HEIGHT}, ${anchor.bottom - gap * 2}px)`,
+  const { opensUp, room } = fitVertically(anchor, gap, remToPx(MIN_ROOM_REM));
+  const vertical = opensUp
+    ? {
+        bottom: window.innerHeight - anchor.top + gap,
+        maxHeight: `min(${MAX_HEIGHT}, ${room}px)`,
+      }
+    : {
+        maxHeight: `min(${MAX_HEIGHT}, ${room}px)`,
+        top: anchor.bottom + gap,
       };
-    case "below": {
-      const { opensUp, room } = fitVertically(
-        anchor,
-        gap,
-        remToPx(MIN_ROOM_REM),
-      );
-      const vertical = opensUp
-        ? {
-            bottom: window.innerHeight - anchor.top + gap,
-            maxHeight: `min(${MAX_HEIGHT}, ${room}px)`,
-          }
-        : {
-            maxHeight: `min(${MAX_HEIGHT}, ${room}px)`,
-            top: anchor.bottom + gap,
-          };
-      return anchor.left + anchor.width / 2 > window.innerWidth / 2
-        ? { ...vertical, right: window.innerWidth - anchor.right }
-        : { ...vertical, left: anchor.left };
-    }
-  }
+  return anchor.left + anchor.width / 2 > window.innerWidth / 2
+    ? { ...vertical, right: window.innerWidth - anchor.right }
+    : { ...vertical, left: anchor.left };
 }
 
 /**
@@ -102,7 +77,6 @@ function positionOf(
  * @param {DOMRect | null} props.anchor - The trigger's box when open
  * @param {RefObject<HTMLElement | null>} props.triggerRef - The trigger
  * @param {() => void} props.onClose - Closes the popover
- * @param {PopoverPlacement} props.placement - Where it opens
  * @param {string} props.label - The accessible name of the menu
  * @param {string} [props.className] - The owner's block class
  * @param {ReactNode} props.children - The content
@@ -112,7 +86,6 @@ export function Popover({
   anchor,
   triggerRef,
   onClose,
-  placement,
   label,
   className,
   children,
@@ -204,12 +177,12 @@ export function Popover({
         <m.div
           animate="animate"
           aria-label={label}
-          className={classNames("popover", `popover--${placement}`, className)}
+          className={classNames("popover", className)}
           exit="exit"
           initial="initial"
           ref={popoverRef}
           role="dialog"
-          style={positionOf(anchor, placement)}
+          style={positionOf(anchor)}
           variants={menuVariants}
         >
           {children}

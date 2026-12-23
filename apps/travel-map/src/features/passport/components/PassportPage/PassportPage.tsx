@@ -5,6 +5,7 @@ import { CountryFlag } from "@travelmap/ui/components/CountryFlag/CountryFlag";
 import { EmptyState } from "@travelmap/ui/components/EmptyState/EmptyState";
 import { PanelFrame } from "@travelmap/ui/components/PanelFrame/PanelFrame";
 import { useLanguage } from "@travelmap/ui/hooks/useLanguage";
+import { useResponsive } from "@travelmap/ui/hooks/useResponsive";
 import { formatDateRangeShort, formatMonthYear } from "@travelmap/ui/i18n/date";
 import { classNames } from "@travelmap/ui/lib/classNames";
 import { Globe } from "lucide-react";
@@ -26,7 +27,6 @@ import {
   visitedTrips,
 } from "@/data/world";
 import { Tooltip } from "@/shared/components/Tooltip/Tooltip";
-import { useResponsive } from "@/shared/hooks/useResponsive";
 import { useTooltip } from "@/shared/hooks/useTooltip";
 
 import {

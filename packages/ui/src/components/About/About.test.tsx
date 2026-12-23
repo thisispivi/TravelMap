@@ -13,12 +13,12 @@ it("links the version to its release and names the build", () => {
     screen.getAllByRole("link").map((link) => link.getAttribute("href")),
   ).toContain("https://github.com/thisispivi/TravelMap/releases/tag/v1.0.0");
   expect(container.querySelector(".about__build")?.textContent).toBe(
-    "v1.0.0 · abc1234 · Nov 1, 2026",
+    "abc1234 · Nov 1, 2026",
   );
 
   /* A Docker build has no git, so nobody knows the commit. */
   rerender(<About date={date} version="1.0.0" />);
   expect(container.querySelector(".about__build")?.textContent).toBe(
-    "v1.0.0 · Nov 1, 2026",
+    "Nov 1, 2026",
   );
 });

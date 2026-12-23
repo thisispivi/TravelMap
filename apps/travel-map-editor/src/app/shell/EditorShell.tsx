@@ -1,12 +1,15 @@
 import "./EditorShell.scss";
 
+import { useMotionPreference } from "@travelmap/ui/hooks/useMotionPreference";
 import { useThemeDetector } from "@travelmap/ui/hooks/useThemeDetector";
+import { MotionConfig } from "framer-motion";
 import { ReactNode, useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router";
 
 import { EditorMap } from "@/features/map/components/EditorMap/EditorMap";
 import { CommandPalette } from "@/features/palette/components/CommandPalette/CommandPalette";
 import { SaveChip } from "@/shared/components/SaveChip/SaveChip";
+import { isConfigPath } from "@/shared/components/SectionSwitch/SectionSwitch.sections";
 import { useSaveStatus } from "@/shared/context/SaveStatus.context";
 
 import { EditorRoutes } from "../routing/EditorRoutes";
@@ -23,7 +26,8 @@ import { ScreenBoundary } from "./ScreenBoundary";
  * @returns {ReactNode} The local editor UI
  */
 export function EditorShell(): ReactNode {
-  const { isDarkTheme, handleDarkModeSwitch } = useThemeDetector();
+  const { isDarkTheme } = useThemeDetector();
+  const { reducedMotion } = useMotionPreference();
   const { status } = useSaveStatus();
   const { pathname } = useLocation();
   const panelRef = useRef<HTMLElement>(null);
@@ -40,31 +44,28 @@ export function EditorShell(): ReactNode {
   }, []);
 
   return (
-    <div className="editor">
-      <EditorMap insetLeft={insetLeft} isDarkTheme={isDarkTheme} />
-      <EditorNav
-        isDarkTheme={isDarkTheme}
-        onToggleTheme={handleDarkModeSwitch}
-      />
-      <main className="editor__panel" ref={panelRef}>
-        {/* The settings pages edit one draft, so they stay one screen. */}
-        <ScreenBoundary
-          key={pathname.startsWith("/settings") ? "/settings" : pathname}
-        >
-          <EditorRoutes />
-        </ScreenBoundary>
-      </main>
-      {status ? (
-        <div className="editor__status">
-          <SaveChip
-            error={status.error}
-            onRetry={status.retry}
-            savedAt={status.savedAt}
-            state={status.state}
-          />
-        </div>
-      ) : null}
-      <CommandPalette />
-    </div>
+    <MotionConfig reducedMotion={reducedMotion}>
+      <div className="editor">
+        <EditorMap insetLeft={insetLeft} isDarkTheme={isDarkTheme} />
+        <EditorNav />
+        <main className="editor__panel" ref={panelRef}>
+          {/* The configuration's pages edit one draft, so they stay one screen. */}
+          <ScreenBoundary key={isConfigPath(pathname) ? "config" : pathname}>
+            <EditorRoutes />
+          </ScreenBoundary>
+        </main>
+        {status ? (
+          <div className="editor__status">
+            <SaveChip
+              error={status.error}
+              onRetry={status.retry}
+              savedAt={status.savedAt}
+              state={status.state}
+            />
+          </div>
+        ) : null}
+        <CommandPalette />
+      </div>
+    </MotionConfig>
   );
 }

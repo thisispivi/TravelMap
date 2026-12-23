@@ -1,11 +1,10 @@
 import "./TopTripsTile.scss";
 
 import { CountryFlag } from "@travelmap/ui/components/CountryFlag/CountryFlag";
+import { SegmentedControl } from "@travelmap/ui/components/SegmentedControl/SegmentedControl";
 import { useLanguage } from "@travelmap/ui/hooks/useLanguage";
 import { ReactNode, useState } from "react";
 import { Link } from "react-router";
-
-import { SegmentedControl } from "@/shared/components/SegmentedControl/SegmentedControl";
 
 import { TripMeasure } from "../../lib/rankings";
 import { stats } from "../../lib/stats";

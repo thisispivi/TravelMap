@@ -1,5 +1,6 @@
 import { NavRail } from "@travelmap/ui/components/NavRail/NavRail";
 import { useLanguage } from "@travelmap/ui/hooks/useLanguage";
+import { ResponsiveType } from "@travelmap/ui/hooks/useResponsive";
 import {
   BookOpen,
   CalendarRange,
@@ -16,7 +17,6 @@ import { useLocation, useNavigate, useNavigation } from "react-router";
 
 import { NavTabId, useAppRoute } from "@/shared/context/AppRoute.context";
 import { usePanel } from "@/shared/context/Panel.context";
-import { ResponsiveType } from "@/shared/hooks/useResponsive";
 import { groupsJournal, JOURNAL_PAGES } from "@/shared/lib/journal";
 
 /**

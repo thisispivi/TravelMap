@@ -1,14 +1,13 @@
 import "./JournalSwitcher.scss";
 
+import { SegmentedControl } from "@travelmap/ui/components/SegmentedControl/SegmentedControl";
 import { useLanguage } from "@travelmap/ui/hooks/useLanguage";
+import { ResponsiveType } from "@travelmap/ui/hooks/useResponsive";
 import { ReactNode } from "react";
 import { useNavigate, useNavigation } from "react-router";
 
 import { useAppRoute } from "@/shared/context/AppRoute.context";
-import { ResponsiveType } from "@/shared/hooks/useResponsive";
 import { groupsJournal, JOURNAL_PAGES } from "@/shared/lib/journal";
-
-import { SegmentedControl } from "../SegmentedControl/SegmentedControl";
 
 /**
  * Properties accepted by the journal selector.

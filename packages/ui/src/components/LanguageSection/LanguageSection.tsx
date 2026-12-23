@@ -1,34 +1,41 @@
 import "./LanguageSection.scss";
 
-import { CountryFlag } from "@travelmap/ui/components/CountryFlag/CountryFlag";
-import { useLanguage } from "@travelmap/ui/hooks/useLanguage";
-import { LOCALE_FLAGS, nativeName } from "@travelmap/ui/i18n/locale";
-import { classNames } from "@travelmap/ui/lib/classNames";
 import { ReactNode } from "react";
 
-import { siteConfig } from "@/data/world";
-
-import { offeredLocales } from "../../lib/offeredLocales";
+import { useLanguage } from "../../hooks/useLanguage";
+import { LOCALE_FLAGS, nativeName, SupportedLocale } from "../../i18n/locale";
+import { classNames } from "../../lib/classNames";
+import { CountryFlag } from "../CountryFlag/CountryFlag";
 import { SettingsSection } from "../SettingsSection/SettingsSection";
+
+/**
+ * Properties accepted by the LanguageSection component.
+ * @property {readonly SupportedLocale[]} locales - The languages to offer
+ */
+interface LanguageSectionProps {
+  locales: readonly SupportedLocale[];
+}
 
 /**
  * LanguageSection component
  * Every language on offer by its own name, as native radio buttons, so arrow keys
  * and screen readers need nothing extra.
  * @component
+ * @param {LanguageSectionProps} props - The section props
+ * @param {readonly SupportedLocale[]} props.locales - The languages to offer
  * @returns {ReactNode} The language card
  */
-export function LanguageSection(): ReactNode {
-  const { t, currLanguage, changeLanguage } = useLanguage(["home"]);
+export function LanguageSection({ locales }: LanguageSectionProps): ReactNode {
+  const { t, currLanguage, changeLanguage } = useLanguage([]);
 
   return (
-    <SettingsSection title={t("settings.language.title")}>
+    <SettingsSection title={t("common:settings.language.title")}>
       <div
-        aria-label={t("settings.language.title")}
+        aria-label={t("common:settings.language.title")}
         className="language-section"
         role="radiogroup"
       >
-        {offeredLocales(siteConfig?.locales, currLanguage).map((locale) => (
+        {locales.map((locale) => (
           <label
             className={classNames(
               "language-section__option",

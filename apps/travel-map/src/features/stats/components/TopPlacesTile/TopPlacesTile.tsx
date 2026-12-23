@@ -1,8 +1,7 @@
 import { CountryFlag } from "@travelmap/ui/components/CountryFlag/CountryFlag";
+import { SegmentedControl } from "@travelmap/ui/components/SegmentedControl/SegmentedControl";
 import { useLanguage } from "@travelmap/ui/hooks/useLanguage";
 import { ReactNode, useState } from "react";
-
-import { SegmentedControl } from "@/shared/components/SegmentedControl/SegmentedControl";
 
 import { useShowCity } from "../../hooks/useShowCity";
 import { PlaceMeasure } from "../../lib/rankings";

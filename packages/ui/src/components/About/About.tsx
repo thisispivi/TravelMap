@@ -1,5 +1,6 @@
 import "./About.scss";
 
+import { ArrowUpRight, Code, FolderGit2, Globe, UserRound } from "lucide-react";
 import { ReactNode, useId } from "react";
 
 import author from "../../assets/author.png";
@@ -10,10 +11,14 @@ import { formatDateMedium } from "../../i18n/date";
 const REPOSITORY = "https://github.com/thisispivi/TravelMap";
 
 const LINKS = [
-  { href: "https://map.pivi.dev/", id: "liveDemo" },
-  { href: REPOSITORY, id: "source" },
-  { href: "https://github.com/thisispivi", id: "githubProfile" },
-  { href: "https://linktree.pivi.dev/", id: "author" },
+  { href: "https://map.pivi.dev/", Icon: Globe, id: "liveDemo" },
+  { href: REPOSITORY, Icon: Code, id: "source" },
+  {
+    href: "https://github.com/thisispivi",
+    Icon: FolderGit2,
+    id: "githubProfile",
+  },
+  { href: "https://linktree.pivi.dev/", Icon: UserRound, id: "author" },
 ] as const;
 
 /*
@@ -83,31 +88,33 @@ export function About({ version, commit, date }: AboutProps): ReactNode {
 
   return (
     <div className="about">
-      <div className="about__project">
+      <div className="about__hero">
         <img alt="" className="about__logo" src={logo} />
-        <div>
-          <p className="about__name">TravelMap</p>
-          <p className="about__build">
+        <div className="about__identity">
+          <p className="about__name">
+            TravelMap
             <a
               {...external}
               aria-label={t("about.opensInNewTab", { name: `v${version}` })}
-              className="about__link"
+              className="about__version"
               href={`${REPOSITORY}/releases/tag/v${version}`}
             >
               v{version}
             </a>
+          </p>
+          <p className="about__author">
+            <img alt="" className="about__avatar" src={author} />
+            {t("about.madeBy", { name: "Andrea Piras (Pivi)" })}
+          </p>
+          <p className="about__build">
             {[commit, formatDateMedium(date, currLanguage)]
               .filter(Boolean)
-              .map((fact) => ` · ${fact}`)}
+              .join(" · ")}
           </p>
         </div>
       </div>
-      <p className="about__author">
-        <img alt="" className="about__avatar" src={author} />
-        {t("about.madeBy", { name: "Andrea Piras (Pivi)" })}
-      </p>
       <ul className="about__links">
-        {LINKS.map(({ href, id }) => (
+        {LINKS.map(({ href, Icon, id }) => (
           <li key={id}>
             <a
               {...external}
@@ -115,6 +122,7 @@ export function About({ version, commit, date }: AboutProps): ReactNode {
               className="about__link"
               href={href}
             >
+              <Icon aria-hidden="true" />
               {t(`about.${id}`)}
             </a>
           </li>
@@ -125,16 +133,21 @@ export function About({ version, commit, date }: AboutProps): ReactNode {
       </p>
       <ul aria-labelledby={creditsId} className="about__credits">
         {CREDITS.map(({ href, id, name }) => (
-          <li className="about__credit" key={id}>
+          <li key={id}>
             <a
               {...external}
-              aria-label={t("about.opensInNewTab", { name })}
-              className="about__link"
+              aria-label={t("about.opensInNewTab", {
+                name: `${name}: ${t(`about.${id}`)}`,
+              })}
+              className="about__card"
               href={href}
             >
-              {name}
+              <span className="about__credit">
+                <strong>{name}</strong>
+                <small>{t(`about.${id}`)}</small>
+              </span>
+              <ArrowUpRight aria-hidden="true" />
             </a>
-            <span className="about__use">{t(`about.${id}`)}</span>
           </li>
         ))}
       </ul>

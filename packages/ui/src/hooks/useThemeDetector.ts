@@ -13,13 +13,11 @@ export type ThemePreference = (typeof THEME_PREFERENCES)[number];
 /**
  * Theme state returned by `useThemeDetector`.
  * @property {boolean} isDarkTheme - Whether the dark theme is active
- * @property {() => void} handleDarkModeSwitch - Toggles the active theme
  * @property {ThemePreference} themePreference - The reader's choice
  * @property {(next: ThemePreference) => void} setThemePreference - Changes it
  */
 export type ThemeDetector = {
   isDarkTheme: boolean;
-  handleDarkModeSwitch: () => void;
   themePreference: ThemePreference;
   setThemePreference: (next: ThemePreference) => void;
 };
@@ -121,16 +119,8 @@ export function useThemeDetector(): ThemeDetector {
     else commit();
   };
 
-  /**
-   * Toggles between the light and dark application themes.
-   * @returns {void}
-   */
-  const handleDarkModeSwitch = (): void =>
-    setThemePreference(isDarkTheme ? "light" : "dark");
-
   return {
     isDarkTheme,
-    handleDarkModeSwitch,
     themePreference,
     setThemePreference,
   };

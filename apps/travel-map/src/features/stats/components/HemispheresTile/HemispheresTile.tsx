@@ -60,7 +60,6 @@ function QuadrantCities({ label, cities }: QuadrantCitiesProps): ReactNode {
             anchor={anchor}
             label={t("stats.hemispheres.citiesIn", { quarter: label })}
             onClose={() => setAnchor(null)}
-            placement="below"
             triggerRef={triggerRef}
           >
             <ul className="stats-tile__city-list">

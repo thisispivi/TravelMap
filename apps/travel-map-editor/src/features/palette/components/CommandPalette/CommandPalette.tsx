@@ -79,6 +79,11 @@ export function CommandPalette(): ReactNode {
       run: () => void navigate("/"),
     },
     {
+      id: "go:site",
+      label: t("palette.openSite"),
+      run: () => void navigate("/site"),
+    },
+    {
       id: "go:settings",
       label: t("palette.openSettings"),
       run: () => void navigate("/settings"),

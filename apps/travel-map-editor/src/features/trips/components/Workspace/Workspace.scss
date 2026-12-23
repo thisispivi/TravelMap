@@ -16,8 +16,15 @@
     padding: v.$space3 v.$space4 v.$space3;
   }
 
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
   &__back {
     @include m.back-link();
+    align-self: center;
   }
 
   /* The buttons drop below the title when the two do not fit side by side. */

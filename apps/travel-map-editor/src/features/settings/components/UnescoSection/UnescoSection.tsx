@@ -4,7 +4,7 @@ import { findCountry, SiteConfig } from "@travelmap/core";
 import { useLanguage } from "@travelmap/ui/hooks/useLanguage";
 import { Dispatch, ReactNode, SetStateAction, useState } from "react";
 
-import { TextField } from "@/shared/components/Fields/Fields";
+import { SearchField } from "@/shared/components/SearchField/SearchField";
 import { useDataset } from "@/shared/hooks/useDataset";
 
 import catalogue from "../../lib/unescoSites.json";
@@ -39,26 +39,27 @@ export function UnescoSection({
   const { t } = useLanguage(["editor"]);
   const dataset = useDataset();
   const [query, setQuery] = useState("");
-  const countryIds = [
+  const countries = [
     ...new Set([
       ...dataset.cities.map(({ value: city }) => city.countryId),
       ...Object.keys(value.unescoSites ?? {}),
     ]),
-  ].toSorted();
+  ]
+    .map((id) => ({ id, name: findCountry(id)?.name ?? id }))
+    .toSorted((first, second) => first.name.localeCompare(second.name));
 
   return (
-    <section className="editor-panel">
-      <p className="editor-panel__hint">{t("configScreen.unescoSitesHint")}</p>
-      <TextField
+    <div className="unesco-section">
+      <SearchField
         label={t("configScreen.unescoSearch")}
         onChange={setQuery}
         value={query}
       />
-      {countryIds.map((countryId) => (
+      {countries.map(({ id: countryId, name }) => (
         <UnescoCountry
           catalogue={SITES[countryId] ?? []}
           key={countryId}
-          name={findCountry(countryId)?.name ?? countryId}
+          name={name}
           onChange={(sites) =>
             onChange((current) => {
               const unescoSites = { ...(current.unescoSites ?? {}) };
@@ -71,6 +72,6 @@ export function UnescoSection({
           visited={value.unescoSites?.[countryId] ?? []}
         />
       ))}
-    </section>
+    </div>
   );
 }

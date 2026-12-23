@@ -1,5 +1,6 @@
+import { ResponsiveType } from "@travelmap/ui/hooks/useResponsive";
+
 import { NavTabId } from "@/shared/context/AppRoute.context";
-import { ResponsiveType } from "@/shared/hooks/useResponsive";
 
 /*
  * The pages that look back over the whole archive. They have their own tabs when

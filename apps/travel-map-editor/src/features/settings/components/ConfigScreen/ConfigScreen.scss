@@ -1,0 +1,8 @@
+@use "variables" as v;
+
+.config-screen {
+  display: flex;
+  flex-direction: column;
+  gap: v.$space3;
+  padding: 0 v.$space4 v.$space5;
+}

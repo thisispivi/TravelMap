@@ -1,7 +1,7 @@
 @use "variables" as v;
 @use "mixins" as m;
 
-.settings-screen {
+.locales-section {
   &__tags {
     display: flex;
     flex-wrap: wrap;
@@ -17,8 +17,8 @@
     gap: 0.35rem;
     padding: 0.25rem 0.35rem 0.25rem 0.65rem;
     border-radius: 62.4375rem;
-    font-family: ui-monospace, "SFMono-Regular", monospace;
-    font-size: v.$caption;
+    font-size: v.$bodySm;
+    font-weight: 600;
     background-color: v.$cardSunken;
     color: v.$ink;
   }

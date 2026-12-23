@@ -9,12 +9,5 @@
   padding: v.$space1;
   border-radius: v.$radiusMd;
   overscroll-behavior: contain;
-
-  &--below {
-    transform-origin: top center;
-  }
-
-  &--beside {
-    transform-origin: left bottom;
-  }
+  transform-origin: top center;
 }

@@ -400,7 +400,7 @@ function Calendar({
  * @param {string} [props.hint] - Guidance shown under the control
  * @param {string} props.label - Field label
  * @param {(value: string | undefined) => void} props.onChange - Value change callback
- * @param {boolean} [props.withTime=true] - Whether a time-of-day can be set
+ * @param {boolean} [props.withTime=true] - Whether it is an optional moment: a time can be set, and the whole value cleared
  * @param {string} [props.value] - Current YYYY-MM-DD or YYYY-MM-DDTHH:mm value
  * @returns {ReactNode} The date field
  */
@@ -514,34 +514,13 @@ export function DatePicker({
           ref={triggerRef}
           type="button"
         >
-          <svg
-            aria-hidden="true"
-            className="date-picker__icon"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            viewBox="0 0 24 24"
-          >
-            <rect height="16" rx="2.5" width="18" x="3" y="5" />
-            <path d="M3 10h18M8 3v4M16 3v4" strokeLinecap="round" />
-          </svg>
           <span className="date-picker__value">
             {formattedValue || t("datePicker.pickADate")}
           </span>
           {timePart ? (
-            <span className="date-picker__time-badge">{timePart}</span>
+            <span className="date-picker__trigger-time">{timePart}</span>
           ) : null}
         </button>
-        {datePart ? (
-          <button
-            aria-label={t("datePicker.clear", { label })}
-            className="date-picker__clear"
-            onClick={() => onChange(undefined)}
-            type="button"
-          >
-            ×
-          </button>
-        ) : null}
       </div>
       {createPortal(
         <LazyMotion features={domAnimation}>
@@ -578,6 +557,17 @@ export function DatePicker({
                   >
                     {t("datePicker.today")}
                   </Button>
+                  {withTime && datePart ? (
+                    <Button
+                      className="date-picker__reset"
+                      onClick={() => {
+                        onChange(undefined);
+                        setIsOpen(false);
+                      }}
+                    >
+                      {t("datePicker.clear")}
+                    </Button>
+                  ) : null}
                   {withTime ? (
                     <label className="date-picker__time">
                       <span>{t("datePicker.time")}</span>

@@ -4,16 +4,15 @@ import { Dispatch, ReactNode, SetStateAction } from "react";
 
 import { CheckboxField, TextField } from "@/shared/components/Fields/Fields";
 
-const SITE_FIELDS = [
-  ["name", "configScreen.siteName", "configScreen.siteNamePlaceholder"],
-  ["domain", "configScreen.domain", "configScreen.domainPlaceholder"],
-  [
-    "description",
+const SITE_FIELDS = {
+  name: ["configScreen.siteName", "configScreen.siteNamePlaceholder"],
+  domain: ["configScreen.domain", "configScreen.domainPlaceholder"],
+  description: [
     "configScreen.description",
     "configScreen.descriptionPlaceholder",
   ],
-  ["author", "configScreen.author", "configScreen.authorPlaceholder"],
-] as const;
+  author: ["configScreen.author", "configScreen.authorPlaceholder"],
+} as const;
 
 /**
  * Properties accepted by the SiteSection component.
@@ -38,41 +37,52 @@ export function SiteSection({ value, onChange }: SiteSectionProps): ReactNode {
   const { t } = useLanguage(["editor"]);
   const site = value.site ?? {};
 
+  /**
+   * Draws the field of one text setting.
+   * @param {keyof typeof SITE_FIELDS} key - The setting
+   * @returns {ReactNode} The field
+   */
+  const renderField = (key: keyof typeof SITE_FIELDS): ReactNode => (
+    <TextField
+      label={t(SITE_FIELDS[key][0])}
+      onChange={(next) =>
+        onChange((current) => ({
+          ...current,
+          site: { ...(current.site ?? {}), [key]: next },
+        }))
+      }
+      placeholder={t(SITE_FIELDS[key][1])}
+      value={site[key] ?? ""}
+    />
+  );
+
   return (
     <section className="editor-panel">
       <div className="editor-panel__row">
-        {SITE_FIELDS.map(([key, labelKey, placeholder]) => (
-          <TextField
-            key={key}
-            label={t(labelKey)}
-            onChange={(next) =>
-              onChange((current) => ({
-                ...current,
-                site: { ...(current.site ?? {}), [key]: next },
-              }))
-            }
-            placeholder={t(placeholder)}
-            value={site[key] ?? ""}
-          />
-        ))}
+        {renderField("name")}
+        {renderField("domain")}
       </div>
-      <TextField
-        hint={t("configScreen.commaSeparated")}
-        label={t("configScreen.keywords")}
-        onChange={(keywords) =>
-          onChange({
-            ...value,
-            site: {
-              ...site,
-              keywords: keywords
-                .split(",")
-                .map((keyword) => keyword.trim())
-                .filter(Boolean),
-            },
-          })
-        }
-        value={site.keywords?.join(", ") ?? ""}
-      />
+      {renderField("description")}
+      <div className="editor-panel__row">
+        {renderField("author")}
+        <TextField
+          hint={t("configScreen.commaSeparated")}
+          label={t("configScreen.keywords")}
+          onChange={(keywords) =>
+            onChange({
+              ...value,
+              site: {
+                ...site,
+                keywords: keywords
+                  .split(",")
+                  .map((keyword) => keyword.trim())
+                  .filter(Boolean),
+              },
+            })
+          }
+          value={site.keywords?.join(", ") ?? ""}
+        />
+      </div>
       <CheckboxField
         label={t("configScreen.kioskMode")}
         onChange={(kioskMode) => onChange({ ...value, kioskMode })}

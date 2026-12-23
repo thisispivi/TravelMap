@@ -15,6 +15,7 @@ import { Link, useNavigate } from "react-router";
 import { resolveMediaUrl } from "@/data/dataset";
 import { AddPlaceDialog } from "@/shared/components/AddPlaceDialog/AddPlaceDialog";
 import { SearchField } from "@/shared/components/SearchField/SearchField";
+import { SectionSwitch } from "@/shared/components/SectionSwitch/SectionSwitch";
 import { useMapScene } from "@/shared/context/MapScene.context";
 import { useDataset } from "@/shared/hooks/useDataset";
 
@@ -78,9 +79,10 @@ export function PlacesIndex(): ReactNode {
                 .size,
             }),
             t("common:cityCount", { count: dataset.cities.length }),
-          ].join(" · ")}
-          title={t("common:nav.places")}
+          ].join(", ")}
+          title={t("nav.places")}
         >
+          <SectionSwitch current="cities" tab="places" />
           <SearchField
             label={t("library.searchCities")}
             onChange={setQuery}

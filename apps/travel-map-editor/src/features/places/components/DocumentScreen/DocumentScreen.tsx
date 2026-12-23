@@ -7,11 +7,10 @@ import { ArrowLeft, Trash2 } from "lucide-react";
 import { ReactNode, useState } from "react";
 import { Link } from "react-router";
 
+import { useConfirm } from "@/shared/components/ConfirmDialog/ConfirmDialog";
+import { useToast } from "@/shared/components/Toast/Toast";
+import { useAutosave } from "@/shared/hooks/useAutosave";
 import { errorText } from "@/shared/lib/editorError";
-
-import { useAutosave } from "../../hooks/useAutosave";
-import { useConfirm } from "../ConfirmDialog/ConfirmDialog";
-import { useToast } from "../Toast/Toast";
 
 /**
  * DocumentScreen component
@@ -24,12 +23,11 @@ import { useToast } from "../Toast/Toast";
  * refused by the server and stays in the form as unsaved.
  * @component
  * @param {DocumentScreenProps} props
- * @param {string} [props.backLabel] - The back link's text
- * @param {string} [props.backTo] - Where the back link goes, such as the list it came from
+ * @param {string} props.backLabel - The back link's text
+ * @param {string} props.backTo - Where the back link goes, such as the list it came from
  * @param {ReactNode} props.children - Form fields
  * @param {string} [props.deletedMessage] - Toast shown after deletion
  * @param {boolean} props.isDirty - Whether the draft differs from the saved file
- * @param {string} [props.kind] - Document kind shown beside its path; neither shows without it
  * @param {() => Promise<void>} [props.onDelete] - Removes the document when provided
  * @param {() => Promise<void>} props.onSave - Persists the current draft
  * @param {string} props.path - Dataset-relative JSON path
@@ -46,7 +44,6 @@ export function DocumentScreen({
   children,
   deletedMessage,
   isDirty,
-  kind,
   onDelete,
   onSave,
   path,
@@ -87,30 +84,11 @@ export function DocumentScreen({
     <PanelFrame
       header={
         <header className="document-screen__header">
-          {backTo ? (
+          <div className="document-screen__bar">
             <Link className="document-screen__back" to={backTo}>
               <ArrowLeft aria-hidden="true" />
               {backLabel}
             </Link>
-          ) : null}
-          <div className="document-screen__bar">
-            <div className="document-screen__identity">
-              <PageHeading className="document-screen__title" name={title}>
-                {titleIconUrl ? (
-                  <img
-                    alt=""
-                    className="document-screen__title-icon"
-                    src={titleIconUrl}
-                  />
-                ) : null}
-                {title}
-              </PageHeading>
-              {kind ? (
-                <p className="document-screen__path">
-                  {kind} · {path}
-                </p>
-              ) : null}
-            </div>
             {onDelete ? (
               <button
                 aria-label={t("editorForm.delete")}
@@ -131,6 +109,16 @@ export function DocumentScreen({
               </button>
             ) : null}
           </div>
+          <PageHeading className="document-screen__title" name={title}>
+            {titleIconUrl ? (
+              <img
+                alt=""
+                className="document-screen__title-icon"
+                src={titleIconUrl}
+              />
+            ) : null}
+            {title}
+          </PageHeading>
         </header>
       }
     >
@@ -156,12 +144,11 @@ export function DocumentScreen({
 
 /**
  * Props for DocumentScreen.
- * @property {string} [backLabel] - The back link's text
- * @property {string} [backTo] - Where the back link goes, such as the list it came from
+ * @property {string} backLabel - The back link's text
+ * @property {string} backTo - Where the back link goes, such as the list it came from
  * @property {ReactNode} children - Form fields
  * @property {string} [deletedMessage] - Toast shown after deletion
  * @property {boolean} isDirty - Whether the draft differs from the saved file
- * @property {string} [kind] - Document kind shown beside its path; neither shows without it
  * @property {() => Promise<void>} [onDelete] - Removes the document when provided
  * @property {() => Promise<void>} onSave - Persists the current draft
  * @property {string} path - Dataset-relative JSON path
@@ -172,12 +159,11 @@ export function DocumentScreen({
  * @property {unknown} value - The draft, watched so a burst of typing writes once
  */
 interface DocumentScreenProps {
-  backLabel?: string;
-  backTo?: string;
+  backLabel: string;
+  backTo: string;
   children: ReactNode;
   deletedMessage?: string;
   isDirty: boolean;
-  kind?: string;
   onDelete?: () => Promise<void>;
   onSave: () => Promise<void>;
   path: string;

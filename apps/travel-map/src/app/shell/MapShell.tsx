@@ -2,6 +2,7 @@ import "./MapShell.scss";
 
 import { City, Trip } from "@travelmap/core";
 import { useMotionPreference } from "@travelmap/ui/hooks/useMotionPreference";
+import { useResponsive } from "@travelmap/ui/hooks/useResponsive";
 import { useThemeDetector } from "@travelmap/ui/hooks/useThemeDetector";
 import { MotionConfig } from "framer-motion";
 import { ReactNode, useEffect, useReducer, useRef } from "react";
@@ -16,7 +17,6 @@ import {
   PanelContext,
   PanelContextValue,
 } from "@/shared/context/Panel.context";
-import { useResponsive } from "@/shared/hooks/useResponsive";
 import { readNavigationState } from "@/shared/lib/navigationState";
 
 import { useAppLocation } from "../routing/useAppLocation";

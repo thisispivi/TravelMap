@@ -1,14 +1,13 @@
 import "./NavRail.scss";
 
 import { m } from "framer-motion";
-import { LucideIcon, Moon, Settings, Sun } from "lucide-react";
+import { LucideIcon, Settings } from "lucide-react";
 import { MouseEvent, ReactNode } from "react";
 
 import LogoIcon from "../../assets/icons/Logo.svg?react";
 import { useLanguage } from "../../hooks/useLanguage";
 import { classNames } from "../../lib/classNames";
 import { panelSpring } from "../../lib/motion";
-import { LanguageMenu } from "../LanguageMenu/LanguageMenu";
 
 /**
  * One tab of the rail.
@@ -112,85 +111,14 @@ function NavTab({
 }
 
 /**
- * Properties accepted by the NavTools component.
- * @property {boolean} [isDarkTheme] - Whether the dark theme is active
- * @property {() => void} [onToggleTheme] - Switches between light and dark
- * @property {NavRailSettings} [settings] - The way to the settings page, if the app has one
- */
-interface NavToolsProps {
-  isDarkTheme?: boolean;
-  onToggleTheme?: () => void;
-  settings?: NavRailSettings;
-}
-
-/**
- * NavTools component
- * The foot of the rail. An app with a settings page shows only the way to it,
- * since the theme and language live there; otherwise the rail offers them itself.
- * @component
- * @param {NavToolsProps} props - The tools props
- * @param {boolean} [props.isDarkTheme] - Whether the dark theme is active
- * @param {() => void} [props.onToggleTheme] - Switches between light and dark
- * @param {NavRailSettings} [props.settings] - The way to the settings page
- * @returns {ReactNode} The tools
- */
-function NavTools({
-  isDarkTheme,
-  onToggleTheme,
-  settings,
-}: NavToolsProps): ReactNode {
-  const { t } = useLanguage([]);
-
-  return (
-    <div className="nav-rail__tools">
-      {settings ? (
-        <NavTab
-          href={settings.href}
-          icon={Settings}
-          isActive={settings.isActive}
-          label={settings.label}
-          onSelect={settings.onSelect}
-        />
-      ) : (
-        <>
-          <button
-            aria-label={t(
-              isDarkTheme
-                ? "common:theme.switchToLight"
-                : "common:theme.switchToDark",
-            )}
-            className="nav-rail__tool"
-            onClick={onToggleTheme}
-            type="button"
-          >
-            {isDarkTheme ? (
-              <Sun aria-hidden="true" className="nav-rail__tool-icon" />
-            ) : (
-              <Moon aria-hidden="true" className="nav-rail__tool-icon" />
-            )}
-          </button>
-          <LanguageMenu
-            label={t("common:language")}
-            placement="beside"
-            triggerClassName="nav-rail__tool"
-          />
-        </>
-      )}
-    </div>
-  );
-}
-
-/**
  * Properties accepted by the NavRail component.
  * @property {NavRailItem[]} items - The tabs, in order
  * @property {string | undefined} activeId - The tab of the page on screen, if any
  * @property {(id: string) => void} onSelect - Opens a tab
  * @property {string} logoLabel - What pressing the logo does
  * @property {() => void} onLogo - Presses the logo
- * @property {boolean} [isDarkTheme] - Whether the dark theme is active, without settings
- * @property {() => void} [onToggleTheme] - Switches between light and dark, without settings
  * @property {boolean} [isCompact] - Whether the phone layout is active
- * @property {NavRailSettings} [settings] - The way to the settings page, if the app has one
+ * @property {NavRailSettings} settings - The way to the settings page
  */
 interface NavRailProps {
   items: NavRailItem[];
@@ -198,19 +126,16 @@ interface NavRailProps {
   onSelect: (id: string) => void;
   logoLabel: string;
   onLogo: () => void;
-  isDarkTheme?: boolean;
-  onToggleTheme?: () => void;
   isCompact?: boolean;
-  settings?: NavRailSettings;
+  settings: NavRailSettings;
 }
 
 /**
  * NavRail component
  * The primary navigation of both apps: a frosted rail down the left edge with
  * the logo, one tab per section from the top under a highlight that slides
- * between them, and the settings, or the theme and language, at its foot. On a
- * phone it becomes a tab bar along the bottom, without the foot: an app with
- * settings gives them a tab there.
+ * between them, and the settings at its foot. On a phone it becomes a tab bar
+ * along the bottom, without the foot: the app gives the settings a tab there.
  * @component
  * @param {NavRailProps} props - The rail props
  * @param {NavRailItem[]} props.items - The tabs, in order
@@ -218,10 +143,8 @@ interface NavRailProps {
  * @param {(id: string) => void} props.onSelect - Opens a tab
  * @param {string} props.logoLabel - What pressing the logo does
  * @param {() => void} props.onLogo - Presses the logo
- * @param {boolean} [props.isDarkTheme] - Whether the dark theme is active
- * @param {() => void} [props.onToggleTheme] - Switches between light and dark
  * @param {boolean} [props.isCompact=false] - Whether the phone layout is active
- * @param {NavRailSettings} [props.settings] - The way to the settings page
+ * @param {NavRailSettings} props.settings - The way to the settings page
  * @returns {ReactNode} The navigation
  */
 export function NavRail({
@@ -230,8 +153,6 @@ export function NavRail({
   onSelect,
   logoLabel,
   onLogo,
-  isDarkTheme,
-  onToggleTheme,
   isCompact = false,
   settings,
 }: NavRailProps): ReactNode {
@@ -263,11 +184,15 @@ export function NavRail({
         ))}
       </ul>
       {isCompact ? null : (
-        <NavTools
-          isDarkTheme={isDarkTheme}
-          onToggleTheme={onToggleTheme}
-          settings={settings}
-        />
+        <div className="nav-rail__foot">
+          <NavTab
+            href={settings.href}
+            icon={Settings}
+            isActive={settings.isActive}
+            label={settings.label}
+            onSelect={settings.onSelect}
+          />
+        </div>
       )}
     </nav>
   );
