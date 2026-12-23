@@ -239,11 +239,11 @@
       "flights_other": "{{count}} voli"
     },
     "wonders": {
-      "title": "Meraviglie del mondo",
-      "count_one": "{{count}} delle {{total}} nuove sette meraviglie vista",
-      "count_other": "{{count}} delle {{total}} nuove sette meraviglie viste",
+      "count_one": "{{count}} su {{total}} vista",
+      "count_other": "{{count}} su {{total}} viste",
       "seen": "Vista",
-      "ancient": "L'unica meraviglia antica ancora in piedi"
+      "modern": "Meraviglie moderne",
+      "ancient": "Meraviglie antiche"
     }
   },
   "settings": {

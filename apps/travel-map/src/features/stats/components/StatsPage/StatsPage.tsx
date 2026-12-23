@@ -202,7 +202,9 @@ export function StatsPage(): ReactNode {
 
           <LinesTile />
 
-          <WondersTile />
+          <WondersTile isAncient={false} />
+
+          <WondersTile isAncient />
 
           <StatTile area="days" title={t("stats.daysPerYear")}>
             <YearChart

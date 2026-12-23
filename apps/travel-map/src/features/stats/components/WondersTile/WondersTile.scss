@@ -2,16 +2,29 @@
 @use "mixins" as m;
 
 .stats-tile {
-  &__wonders-dots {
+  &__wonders-progress {
     display: flex;
-    gap: v.$space2;
+    align-items: center;
+    gap: v.$space4;
   }
 
-  &__wonders-dot {
-    width: 0.875rem;
-    height: 0.875rem;
-    border: 0.125rem solid v.$green;
-    border-radius: 50%;
+  &__wonders-count {
+    flex: none;
+    font-size: v.$displayLg;
+  }
+
+  &__wonders-steps {
+    display: flex;
+    flex: 1;
+    gap: v.$space1;
+    max-width: 24rem;
+  }
+
+  &__wonders-step {
+    flex: 1;
+    height: 0.5rem;
+    border-radius: v.$radiusPill;
+    background: v.$cardSunken;
 
     &--filled {
       background: v.$green;
@@ -20,71 +33,97 @@
 
   &__wonders {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
-    gap: v.$space3 v.$space2;
+    flex: 1;
+    grid-template-columns: repeat(12, 1fr);
+    gap: v.$space3;
     list-style: none;
-  }
 
-  &__wonders-heading {
-    @include m.eyebrow();
+    @container stats (min-width: 72rem) {
+      grid-template-columns: none;
+      grid-auto-columns: 1fr;
+      grid-auto-flow: column;
+    }
   }
 
   &__wonder {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: v.$space1;
+    padding: v.$space4 v.$space2 v.$space3;
+    border-radius: v.$radiusMd;
+    background: v.$cardSunken;
     color: v.$ink3;
-    font-size: v.$caption;
-    font-weight: 650;
     text-align: center;
+    grid-column: span 6;
+
+    &:last-child {
+      grid-column: span 12;
+    }
+
+    @container stats (min-width: 40rem) {
+      grid-column: span 3;
+
+      &:nth-child(n + 5) {
+        grid-column: span 4;
+      }
+    }
+
+    @container stats (min-width: 72rem) {
+      &:nth-child(n) {
+        grid-column: auto;
+      }
+    }
+
+    /* Alone in its row it stretches to the height of the tile beside it. */
+    &:only-child {
+      justify-content: center;
+    }
 
     &--seen {
+      background: v.$greenSoft;
+      color: v.$greenInk;
+    }
+  }
+
+  &__wonder-drawing {
+    width: 100%;
+    height: 5rem;
+    margin-bottom: v.$space1;
+    background: currentColor;
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+  }
+
+  &__wonder-name {
+    color: v.$ink2;
+    font-size: v.$bodySm;
+    font-weight: 700;
+    line-height: 1.25;
+
+    .stats-tile__wonder--seen & {
       color: v.$ink;
     }
   }
 
-  &__wonder-disc {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 3rem;
-    height: 3rem;
-    font-size: 1.75rem;
-    border-radius: 50%;
-    background: v.$cardSunken;
-
-    img,
-    > span {
-      filter: grayscale(1);
-      opacity: 0.6;
-    }
-
-    .stats-tile__wonder--seen & {
-      background: v.$greenSoft;
-
-      img,
-      > span {
-        filter: none;
-        opacity: 1;
-      }
-    }
+  &__wonder-flag {
+    position: absolute;
+    top: v.$space2;
+    left: v.$space2;
+    font-size: 1.25rem;
   }
 
   &__wonder-check {
     position: absolute;
-    right: 0;
-    bottom: 0;
-    width: 1rem;
-    height: 1rem;
-    padding: 0.125rem;
+    top: v.$space2;
+    right: v.$space2;
+    width: 1.25rem;
+    height: 1.25rem;
+    padding: 0.1875rem;
     border-radius: 50%;
     background: v.$green;
     color: v.$onAccent;
-  }
-
-  &__wonders--ancient {
-    grid-template-columns: 5.5rem;
   }
 }
