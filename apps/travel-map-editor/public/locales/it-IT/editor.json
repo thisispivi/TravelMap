@@ -500,7 +500,7 @@
     "where": "Dove vanno salvati?",
     "local": "Questo computer (cartella media)",
     "bunny": "Bunny CDN",
-    "bunnyMissing": "Bunny CDN (aggiungi la chiave in env/.env)",
+    "bunnyMissing": "Bunny CDN (aggiungi la chiave in .env)",
     "drop": "Trascina qui foto e video, o clicca per sceglierli",
     "hint": "Ogni foto viene salvata in due dimensioni. Dopo aver caricato un video, aggiungi il link YouTube con Importa un elenco.",
     "hintNoVideo": "Ogni foto viene salvata in due dimensioni. Per caricare anche i video, installa ffmpeg.",

@@ -96,6 +96,6 @@ export default defineConfig(
         },
       },
     },
-    envDir: "./env",
+    envDir: "../..",
   }),
 );

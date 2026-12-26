@@ -1,9 +1,11 @@
+name: travel-map
+
 services:
   travel-map:
     build:
-      context: ..
+      context: .
       dockerfile: docker/Dockerfile
     ports:
       - "8080:8080"
     volumes:
-      - ../media:/srv/media:ro
+      - ./media:/srv/media:ro

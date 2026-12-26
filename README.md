@@ -117,7 +117,7 @@ You need [Node.js](https://nodejs.org/) 26 or newer and
 git clone https://github.com/thisispivi/TravelMap.git
 cd TravelMap
 pnpm install
-cp apps/travel-map/env/.env.example apps/travel-map/env/.env
+cp .env.example .env
 pnpm dev
 ```
 
@@ -209,8 +209,7 @@ static hosting service. Travel Map uses hash-based routing, so the server needs
 no route handling.
 
 Photos are hosted separately from the application bundle. Copy
-`apps/travel-map/env/.env.example` to `apps/travel-map/env/.env`, then set
-`VITE_CDN_PATH` to the URL or path that serves your media before building. See
+`.env.example` to `.env`, then set `VITE_CDN_PATH` to the URL or path that serves your media before building. See
 [Choosing where photos are served from](./docs/GUIDE.md#7-choosing-where-photos-are-served-from)
 for local and CDN examples.
 
@@ -234,7 +233,7 @@ before deploying, especially if your map includes photos.
 The included Compose project builds Travel Map and serves it through Nginx:
 
 ```bash
-docker compose -f docker/compose.yml up --build
+docker compose up --build
 ```
 
 Open <http://localhost:8080>. The local `media/` directory is mounted read-only
@@ -293,7 +292,7 @@ See [ARCHITECTURE.md](./ARCHITECTURE.md) for how the pieces fit together.
 │   └── ui/                  Shared components, styles, map and Vite preset
 ├── data/                    Your authored content (gitignored)
 ├── media/                   Your self-hosted media (gitignored)
-├── docker/                  Nginx image and Compose configuration
+├── docker/                  Nginx image
 └── docs/                    User documentation
 ```
 

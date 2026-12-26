@@ -25,7 +25,7 @@ You need Node 26+ and pnpm 12.21+. Video thumbnails also need ffmpeg.
 
 ```bash
 pnpm install
-cp apps/travel-map/env/.env.example apps/travel-map/env/.env
+cp .env.example .env
 ```
 
 That is all the setup the website and the editor need. Photo processing has its
@@ -172,7 +172,7 @@ first build after you are back. To list cities you plan to visit, add them to
 without any dates.
 
 To preview planned and ongoing trips on the dev server, set
-`VITE_SHOW_FUTURE_TRIPS="true"` in `apps/travel-map/env/.env`. It has no effect
+`VITE_SHOW_FUTURE_TRIPS="true"` in `.env`. It has no effect
 on a build.
 
 ## 6. Adding photos
@@ -190,7 +190,7 @@ them, and adds them to that visit's gallery. Videos need
 [ffmpeg](https://ffmpeg.org/) installed. They get a thumbnail, and you add the
 YouTube id afterwards with **Import…**.
 
-To upload to Bunny CDN, put these in `apps/travel-map/env/.env`. Only the
+To upload to Bunny CDN, put these in `.env`. Only the
 editor's server reads them, and they never reach a browser:
 
 ```bash
@@ -203,7 +203,7 @@ CDN_BASE_STORAGE_PATH="Travels"
 ## 7. Choosing where photos are served from
 
 Photos can come from your own machine or from BunnyCDN. One setting in
-`apps/travel-map/env/.env` decides which:
+`.env` decides which:
 
 ```bash
 # Serve from your own media/ folder
@@ -297,7 +297,7 @@ the photos, so keep your own copy of `media/` and your original photos.
 To run the built site on your own machine or server:
 
 ```bash
-docker compose -f docker/compose.yml up --build
+docker compose up --build
 ```
 
 The site is then at <http://localhost:8080>, with your photos served from
@@ -308,7 +308,7 @@ the files in and reload. Changing trips, cities or settings does need a
 rebuild, because that content is compiled into the site:
 
 ```bash
-docker compose -f docker/compose.yml up --build
+docker compose up --build
 ```
 
 ## 13. Publishing to GitHub Pages
@@ -359,13 +359,13 @@ only the site, so `VITE_CDN_PATH` must point at BunnyCDN (or another host). A
 
 Run these from the repository root unless noted.
 
-| Command                                           | What it does                                               |
-| ------------------------------------------------- | ---------------------------------------------------------- |
-| `pnpm install`                                    | Install everything (first time, and after pulling changes) |
-| `pnpm dev`                                        | Start the site and the editor together                     |
-| `pnpm editor`                                     | Start only the editor                                      |
-| `pnpm build`                                      | Build the production site into `apps/travel-map/dist`      |
-| `pnpm check`                                      | Verify the code is healthy; run before committing          |
-| `pnpm --filter travel-map preview`                | Preview the built site locally                             |
-| `pnpm deploy:pages`                               | Publish to GitHub Pages                                    |
-| `docker compose -f docker/compose.yml up --build` | Run the built site plus your photos                        |
+| Command                            | What it does                                               |
+| ---------------------------------- | ---------------------------------------------------------- |
+| `pnpm install`                     | Install everything (first time, and after pulling changes) |
+| `pnpm dev`                         | Start the site and the editor together                     |
+| `pnpm editor`                      | Start only the editor                                      |
+| `pnpm build`                       | Build the production site into `apps/travel-map/dist`      |
+| `pnpm check`                       | Verify the code is healthy; run before committing          |
+| `pnpm --filter travel-map preview` | Preview the built site locally                             |
+| `pnpm deploy:pages`                | Publish to GitHub Pages                                    |
+| `docker compose up --build`        | Run the built site plus your photos                        |

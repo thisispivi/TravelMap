@@ -37,7 +37,7 @@ export type Env = z.infer<typeof EnvSchema>;
  * Parses the build-time environment, naming the offending variable when it is
  * wrong. A raw Zod error thrown from module scope is unreadable in a browser
  * console, and this is the first thing a fork gets wrong after copying
- * `env/.env.example`.
+ * `.env.example`.
  * @returns {Env} The validated environment
  */
 function readEnv(): Env {
@@ -47,9 +47,7 @@ function readEnv(): Env {
   const problems = result.error.issues
     .map((issue) => `${issue.path.join(".")}: ${issue.message}`)
     .join("; ");
-  throw new Error(
-    `Invalid environment in apps/travel-map/env/.env — ${problems}`,
-  );
+  throw new Error(`Invalid environment in .env — ${problems}`);
 }
 
 export const env: Env = readEnv();

@@ -250,9 +250,7 @@ export function readSettings(env: Record<string, string>): UploadSettings {
   const problems = result.error.issues
     .map((issue) => `${issue.path.join(".")}: ${issue.message}`)
     .join("; ");
-  throw new Error(
-    `Invalid upload settings in apps/travel-map/env/.env — ${problems}`,
-  );
+  throw new Error(`Invalid upload settings in .env — ${problems}`);
 }
 
 /**
