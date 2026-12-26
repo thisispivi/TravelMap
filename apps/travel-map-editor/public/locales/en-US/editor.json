@@ -500,7 +500,7 @@
     "where": "Where should they go?",
     "local": "This computer (media folder)",
     "bunny": "Bunny CDN",
-    "bunnyMissing": "Bunny CDN (add its key to env/.env)",
+    "bunnyMissing": "Bunny CDN (add its key to .env)",
     "drop": "Drop photos and videos here, or click to choose",
     "hint": "Each photo is saved in two sizes. After uploading a video, add its YouTube link with Import a list.",
     "hintNoVideo": "Each photo is saved in two sizes. To upload videos too, install ffmpeg.",

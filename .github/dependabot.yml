@@ -45,7 +45,7 @@ updates:
         update-types: [minor, patch]
 
   - package-ecosystem: docker-compose
-    directory: /docker
+    directory: /
     schedule:
       interval: weekly
     cooldown:

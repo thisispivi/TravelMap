@@ -25,7 +25,7 @@ export default defineConfig(
       ),
       snapshots(resolve(import.meta.dirname, "../../.data-snapshots")),
     ],
-    envDir: resolve(import.meta.dirname, "../travel-map/env"),
+    envDir: resolve(import.meta.dirname, "../.."),
     server: { host: "localhost", port: 5174 },
   }),
 );
