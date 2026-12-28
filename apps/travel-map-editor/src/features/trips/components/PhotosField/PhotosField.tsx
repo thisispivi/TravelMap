@@ -125,6 +125,7 @@ export function PhotosField({
       {isUploading ? (
         <UploadPanel
           dataset={dataset}
+          hasDraftRange={Boolean(photoRange)}
           onClose={() => setIsUploading(false)}
           onLink={onChange}
           visit={visit}

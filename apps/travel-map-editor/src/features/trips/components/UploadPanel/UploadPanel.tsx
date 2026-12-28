@@ -1,5 +1,6 @@
 import "./UploadPanel.scss";
 
+import type { Image } from "@travelmap/core";
 import { Button } from "@travelmap/ui/components/Button/Button";
 import { Dialog } from "@travelmap/ui/components/Dialog/Dialog";
 import { useLanguage } from "@travelmap/ui/hooks/useLanguage";
@@ -14,8 +15,10 @@ import {
   useState,
 } from "react";
 
+import { hasPhotoRanges } from "@/data/dataset";
 import { snapshotBeforeChange } from "@/data/snapshots";
 import { applyWrites, DatasetSnapshot, getDataset } from "@/data/store";
+import { CheckboxField } from "@/shared/components/Fields/Fields";
 import { errorText } from "@/shared/lib/editorError";
 
 import {
@@ -36,12 +39,14 @@ import {
 /**
  * Properties accepted by the UploadPanel component.
  * @property {DatasetSnapshot} dataset - The current dataset
+ * @property {boolean} [hasDraftRange] - Protects a range pending autosave
  * @property {PhotoVisit} visit - The visit the photos belong to
  * @property {(photoPath: string) => void} onLink - Points the visit at its gallery
  * @property {() => void} onClose - Dismisses the panel
  */
 interface UploadPanelProps {
   dataset: DatasetSnapshot;
+  hasDraftRange?: boolean;
   visit: PhotoVisit;
   onLink: (photoPath: string) => void;
   onClose: () => void;
@@ -56,6 +61,7 @@ interface UploadPanelProps {
  * @component
  * @param {UploadPanelProps} props - The panel props
  * @param {DatasetSnapshot} props.dataset - The current dataset
+ * @param {boolean} [props.hasDraftRange] - Protects a range pending autosave
  * @param {PhotoVisit} props.visit - The visit the photos belong to
  * @param {(photoPath: string) => void} props.onLink - Points the visit at its gallery
  * @param {() => void} props.onClose - Dismisses the panel
@@ -63,6 +69,7 @@ interface UploadPanelProps {
  */
 export function UploadPanel({
   dataset,
+  hasDraftRange,
   visit,
   onLink,
   onClose,
@@ -70,6 +77,7 @@ export function UploadPanel({
   const { t } = useLanguage(["editor"]);
   const [config, setConfig] = useState<MediaConfig | null>(null);
   const [target, setTarget] = useState<"local" | "bunny">("local");
+  const [replace, setReplace] = useState(false);
   const [items, setItems] = useState<UploadItem[]>([]);
   const [isDragging, setIsDragging] = useState(false);
   const [message, setMessage] = useState("");
@@ -109,7 +117,7 @@ export function UploadPanel({
    * @returns {Promise<void>} Completion once the gallery is written
    */
   async function runQueue(queue: UploadItem[]): Promise<void> {
-    const finished: UploadItem[] = [];
+    const finished: Image[] = [];
     const pending = [...queue];
 
     /**
@@ -123,7 +131,11 @@ export function UploadPanel({
         try {
           const image = await uploadFile(
             item.file,
-            { ...photoFolderFor(dataset, visit.cityId), target },
+            {
+              ...photoFolderFor(dataset, visit.cityId),
+              naming: replace ? "replace" : "hash",
+              target,
+            },
             (progress) =>
               patch(id, {
                 progress,
@@ -131,7 +143,7 @@ export function UploadPanel({
               }),
           );
           patch(id, { image, progress: 1, status: "done" });
-          finished.push({ ...item, image });
+          finished.push(image);
         } catch (error) {
           patch(id, {
             error: errorText(error, t, "upload.status.failed"),
@@ -142,28 +154,28 @@ export function UploadPanel({
     };
 
     await Promise.all(
-      Array.from({ length: UPLOAD_CONCURRENCY }, () => worker()),
+      Array.from({ length: replace ? 1 : UPLOAD_CONCURRENCY }, () => worker()),
     );
     if (finished.length === 0) return;
 
     try {
       await snapshotBeforeChange("before photo upload");
       /* Read now: an earlier batch may have written since this panel rendered. */
+      const current = getDataset();
+      const key = manifestKeyFor(path);
       const existing =
-        getDataset().photos.find((file) => file.path === path)?.value ?? [];
+        current.photos.find((file) => file.path === path)?.value ?? [];
       await applyWrites([
         {
           path,
           value: nextManifest(
             existing,
-            finished.map(({ file, image }) => ({
-              image: image!,
-              takenAt: file.lastModified,
-            })),
+            finished,
+            hasDraftRange || hasPhotoRanges(current, key),
           ),
         },
       ]);
-      onLink(manifestKeyFor(path));
+      onLink(key);
       setMessage(t("upload.saved", { count: finished.length }));
     } catch (error) {
       setMessage(errorText(error, t, "upload.saveFailed"));
@@ -280,6 +292,17 @@ export function UploadPanel({
           <CloudUpload aria-hidden="true" />
           {config?.bunny ? t("upload.bunny") : t("upload.bunnyMissing")}
         </label>
+      </fieldset>
+
+      <fieldset className="upload-panel__targets" disabled={isBusy}>
+        <CheckboxField
+          label={t("upload.replace")}
+          onChange={(checked) => setReplace(Boolean(checked))}
+          value={replace}
+        />
+        <span className="editor-field__hint">
+          {t(replace ? "upload.replaceHint" : "upload.hashHint")}
+        </span>
       </fieldset>
 
       <label

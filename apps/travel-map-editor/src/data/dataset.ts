@@ -1,4 +1,4 @@
-import { mediaUrl } from "@travelmap/core";
+import { mediaUrl, PhotoRange } from "@travelmap/core";
 
 import { isSafeImageUrl } from "./imageUrl";
 import { DatasetSnapshot, getDataset } from "./store";
@@ -20,6 +20,49 @@ function galleryKey(path: string): string {
  */
 export function photoKeys(dataset: DatasetSnapshot): string[] {
   return dataset.photos.map(({ path }) => galleryKey(path));
+}
+
+function* galleryVisits(
+  dataset: DatasetSnapshot,
+): Generator<{ photoPath?: string; photoRange?: PhotoRange }> {
+  for (const { value } of dataset.trips) {
+    for (const step of value.steps) {
+      if (step.type === "move") {
+        yield* step.legs;
+      } else {
+        yield step;
+        for (const outing of step.outings ?? []) yield* outing.legs;
+      }
+    }
+  }
+}
+
+/**
+ * A single range anywhere in the itinerary pins the gallery's positions.
+ * @param dataset - Current editor snapshot
+ * @param key - Gallery key stored on a visit
+ * @returns Whether reordering could move photos between visits
+ */
+export function hasPhotoRanges(dataset: DatasetSnapshot, key: string): boolean {
+  for (const visit of galleryVisits(dataset)) {
+    if (visit.photoPath === key && visit.photoRange) return true;
+  }
+  return false;
+}
+
+/**
+ * Only manifests unlinked from every saved visit can be removed.
+ * @param {DatasetSnapshot} dataset - Current editor snapshot
+ * @returns {string[]} Dataset-relative paths, including the JSON extension
+ */
+export function unusedManifests(dataset: DatasetSnapshot): string[] {
+  const linked = new Set<string>();
+  for (const visit of galleryVisits(dataset)) {
+    if (visit.photoPath) linked.add(visit.photoPath);
+  }
+  return dataset.photos.flatMap(({ path }) =>
+    linked.has(galleryKey(path)) ? [] : [path],
+  );
 }
 
 /**

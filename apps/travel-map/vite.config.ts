@@ -62,6 +62,8 @@ export default defineConfig(
     ],
     base: "/",
     define: buildInfoDefine(import.meta.dirname),
+    /* Prepare the lazy album dependency before the first gallery navigation. */
+    optimizeDeps: { include: ["react-photo-album"] },
     server: { watch: { usePolling: true } },
     build: {
       target: "esnext",

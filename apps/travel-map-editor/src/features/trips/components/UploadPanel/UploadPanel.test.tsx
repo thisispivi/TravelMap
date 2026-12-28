@@ -115,8 +115,21 @@ describe("UploadPanel", () => {
     expect(uploadFile.mock.calls[0][1]).toEqual({
       city: "Monza",
       country: "Italy",
+      naming: "hash",
       target: "local",
     });
+  });
+
+  it("requests stable names when replacement is selected", async () => {
+    uploadFile.mockImplementation((file) => Promise.resolve(entry(file)));
+    const input = openPanel();
+    await userEvent.click(
+      screen.getByRole("checkbox", { name: "upload.replace" }),
+    );
+    await userEvent.upload(input, first);
+    await waitFor(() =>
+      expect(uploadFile.mock.calls[0]?.[1].naming).toBe("replace"),
+    );
   });
 
   it("adds a failed photo once its retry succeeds", async () => {

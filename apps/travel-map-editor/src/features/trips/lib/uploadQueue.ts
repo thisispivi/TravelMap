@@ -32,11 +32,13 @@ export interface UploadItem {
  * Where uploads for one visit go.
  * @property {string} country - The visit's country id
  * @property {string} city - The visit's city id
+ * @property {"hash" | "replace"} naming - How to handle changed files
  * @property {"local" | "bunny"} target - Local media folder or Bunny Storage
  */
 export interface UploadDestination {
   country: string;
   city: string;
+  naming: "hash" | "replace";
   target: "local" | "bunny";
 }
 
@@ -112,33 +114,45 @@ export function uploadFile(
   });
 }
 
+const fileOrder = new Intl.Collator("en", { numeric: true });
+
+function fileName(image: Image): string {
+  /* The generated thumbnail suffix would put ABt.webp before At.webp. */
+  return image.thumbnail
+    .slice(image.thumbnail.lastIndexOf("/") + 1)
+    .replace(/t\.webp$/i, "");
+}
+
+function compareFiles(first: Image, second: Image): number {
+  return (
+    fileOrder.compare(fileName(first), fileName(second)) ||
+    fileOrder.compare(first.thumbnail, second.thumbnail)
+  );
+}
+
 /**
- * Adds freshly uploaded entries to a gallery. New entries are ordered by when
- * each photo was taken, as far as the browser knows; an entry replacing one
- * with the same thumbnail keeps its old place, so re-uploading a photo fixes
- * it instead of duplicating it.
- * @param {Image[]} existing - The gallery as it is
- * @param {{ image: Image; takenAt: number }[]} added - New entries and their file times
- * @returns {Image[]} The gallery to write
+ * Sorts the merged gallery by filename unless numbered visits pin existing
+ * positions. In that case only the newly appended photos can be sorted.
+ * @param existing - Current gallery
+ * @param added - Successful uploads in write order
+ * @param preservePositions - Whether a visit references a photo range
+ * @returns The gallery to write
  */
 export function nextManifest(
   existing: Image[],
-  added: { image: Image; takenAt: number }[],
+  added: Image[],
+  preservePositions: boolean,
 ): Image[] {
-  const byThumbnail = new Map(
-    added.map(({ image }) => [image.thumbnail, image]),
-  );
-  const kept = existing.map(
-    (image) => byThumbnail.get(image.thumbnail) ?? image,
-  );
-  const known = new Set(existing.map((image) => image.thumbnail));
-  const fresh = new Map(
-    added
-      .filter(({ image }) => !known.has(image.thumbnail))
-      .toSorted((first, second) => first.takenAt - second.takenAt)
-      .map(({ image }) => [image.thumbnail, image]),
-  );
-  return [...kept, ...fresh.values()];
+  const byThumbnail = new Map(added.map((image) => [image.thumbnail, image]));
+  const kept = existing.map((image) => {
+    const replacement = byThumbnail.get(image.thumbnail);
+    return replacement ? { ...image, ...replacement } : image;
+  });
+  for (const image of existing) byThumbnail.delete(image.thumbnail);
+  const fresh = [...byThumbnail.values()];
+  return preservePositions
+    ? [...kept, ...fresh.sort(compareFiles)]
+    : [...kept, ...fresh].sort(compareFiles);
 }
 
 /**

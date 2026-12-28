@@ -1,5 +1,12 @@
 import { readFileSync } from "node:fs";
-import { mkdir, mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
+import {
+  mkdir,
+  mkdtemp,
+  readdir,
+  readFile,
+  rm,
+  writeFile,
+} from "node:fs/promises";
 import { createServer, type Server } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -229,16 +236,17 @@ describe("upload endpoint", () => {
   /**
    * Uploads a generated JPEG of one colour to the local media folder.
    * @param {string} colour - The photo's fill
+   * @param {string} [query] - Extra upload options
    * @returns {Promise<Response>} The endpoint's answer
    */
-  async function uploadPhoto(colour: string): Promise<Response> {
+  async function uploadPhoto(colour: string, query = ""): Promise<Response> {
     const photo = await sharp({
       create: { background: colour, channels: 3, height: 300, width: 400 },
     })
       .jpeg()
       .toBuffer();
     return fetch(
-      `${origin}/__media/upload?country=Italy&city=Rome&target=local&name=IMG_1.jpg`,
+      `${origin}/__media/upload?country=Italy&city=Rome&target=local&name=IMG_1.jpg${query}`,
       { body: new Uint8Array(photo), method: "POST" },
     );
   }
@@ -278,6 +286,24 @@ describe("upload endpoint", () => {
     expect(again).toEqual(first);
     expect(changed.original).not.toBe(first.original);
     expect(files).toHaveLength(4);
+  });
+
+  it("replaces both files under stable names only when requested", async () => {
+    const first = await (
+      await uploadPhoto("#cc6633", "&naming=replace")
+    ).json();
+    const folder = join(root, "media", "Travels", "Italy", "Rome");
+    const names = ["IMG_1c.webp", "IMG_1t.webp"];
+    const before = await Promise.all(
+      names.map((name) => readFile(join(folder, name))),
+    );
+    const changed = await (
+      await uploadPhoto("#3366cc", "&naming=replace")
+    ).json();
+    expect(changed).toEqual(first);
+    expect((await readdir(folder)).toSorted()).toEqual(names);
+    for (const [index, name] of names.entries())
+      expect(await readFile(join(folder, name))).not.toEqual(before[index]);
   });
 
   it("turns away uploads beyond the conversions it runs at once and frees them on cancel", async () => {
