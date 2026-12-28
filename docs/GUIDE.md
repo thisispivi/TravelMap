@@ -369,3 +369,7 @@ Run these from the repository root unless noted.
 | `pnpm --filter travel-map preview` | Preview the built site locally                             |
 | `pnpm deploy:pages`                | Publish to GitHub Pages                                    |
 | `docker compose up --build`        | Run the built site plus your photos                        |
+
+## Registry deployment
+
+Follow the [GHCR installation and rollback instructions](../README.md#install-from-ghcr) for prebuilt images.

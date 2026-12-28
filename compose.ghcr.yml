@@ -1,0 +1,13 @@
+name: travel-map
+
+services:
+  travel-map:
+    image: ghcr.io/thisispivi/travelmap:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    environment:
+      VITE_CDN_PATH: ${VITE_CDN_PATH:-/media}
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/app/data:ro
+      - ./media:/srv/media:ro
