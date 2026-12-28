@@ -328,7 +328,7 @@ See [ARCHITECTURE.md](./ARCHITECTURE.md) for how the pieces fit together.
 Back up your data and read the [release notes](https://github.com/thisispivi/TravelMap/releases)
 before updating. Run `docker compose pull` then `docker compose up -d` in the
 same directory. Keep your settings and storage. To pin a version, set
-`IMAGE_TAG=v3.0.0` in `.env`. To roll back, select an earlier image tag and
+`IMAGE_TAG=v3.0.1` in `.env`. To roll back, select an earlier image tag and
 repeat both commands.
 
 ## Credits
