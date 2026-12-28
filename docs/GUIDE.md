@@ -373,3 +373,17 @@ Run these from the repository root unless noted.
 ## Registry deployment
 
 Follow the [GHCR installation and rollback instructions](../README.md#install-from-ghcr) for prebuilt images.
+
+## Maintaining registry releases
+
+Use Arcane's digest checks on `latest` and open release notes from the
+GitHub source label.
+
+After CI passes on main, Release publishes both architectures and attaches the
+install files from the tagged commit. Actions needs write access to contents
+and packages. Grant the repository write access to any existing package. For
+anonymous pulls, make the package public in GitHub Package settings.
+
+If publishing stops partway through, rerun **all jobs** on the original
+Release run. The same tag must still point to that commit. The workflow skips
+existing files and reuses a published commit image.

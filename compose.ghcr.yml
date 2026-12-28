@@ -7,7 +7,7 @@ services:
     environment:
       VITE_CDN_PATH: ${VITE_CDN_PATH:-/media}
     ports:
-      - "8080:8080"
+      - "${TRAVEL_MAP_PORT:-127.0.0.1:8080}:8080"
     volumes:
       - ./data:/app/data:ro
       - ./media:/srv/media:ro
