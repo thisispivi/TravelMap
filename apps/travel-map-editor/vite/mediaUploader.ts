@@ -138,6 +138,7 @@ const UploadQuerySchema = z.strictObject({
   city: SegmentSchema,
   country: SegmentSchema,
   name: z.string().trim().min(1).max(200),
+  naming: z.enum(["hash", "replace"]).default("hash"),
   target: z.enum(["local", "bunny"]),
 });
 
@@ -314,7 +315,7 @@ async function hasFfmpeg(): Promise<boolean> {
 /**
  * Turns an upload into its gallery files and its manifest entry: a photo
  * becomes a full-size and a thumbnail WEBP; a video becomes a thumbnail of its
- * first frame and an entry waiting for its YouTube id. The file names carry a
+ * first frame and an entry waiting for its YouTube id. By default names carry a
  * hash of what they hold, so a new version never overwrites the pair the
  * manifest still points to: if one write fails, the old pair stays whole, and
  * the manifest moves to the new one only once the author saves the entry this
@@ -322,6 +323,7 @@ async function hasFfmpeg(): Promise<boolean> {
  * @param {string} file - The received temporary file
  * @param {string} name - The original file name
  * @param {UploadSettings} settings - Encoding settings
+ * @param {"hash" | "replace"} naming - Stable names allow overwriting existing files
  * @param {AbortSignal} signal - Aborted when the author cancels the upload
  * @returns {Promise<{ files: { name: string; content: Buffer }[]; ratio: { width: number; height: number }; isVideo: boolean }>} Files to store, the reduced ratio, and whether it was a video
  */
@@ -329,6 +331,7 @@ async function processUpload(
   file: string,
   name: string,
   settings: UploadSettings,
+  naming: "hash" | "replace",
   signal: AbortSignal,
 ): Promise<{
   files: { name: string; content: Buffer }[];
@@ -341,9 +344,11 @@ async function processUpload(
   /**
    * Names a set of outputs after their combined content.
    * @param {Buffer[]} contents - The encoded outputs, in a fixed order
-   * @returns {string} The stem with a short content hash
+   * @returns {string} The stem with an optional content hash
    */
   const versioned = (contents: Buffer[]): string => {
+    /* A video and photo can share a camera basename and must not share a thumbnail. */
+    if (naming === "replace" && IMAGE_EXTENSIONS.has(extension)) return stem;
     const hash = createHash("sha256");
     for (const content of contents) hash.update(content);
     return `${stem}-${hash.digest("hex").slice(0, 8)}`;
@@ -516,6 +521,7 @@ export function mediaUploader(repoRoot: string, dataRoot: string): Plugin {
             file,
             query.name,
             settings,
+            query.naming,
             cancelled.signal,
           );
           cancelled.signal.throwIfAborted();

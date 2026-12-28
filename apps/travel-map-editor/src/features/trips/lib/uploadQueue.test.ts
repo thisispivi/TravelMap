@@ -21,36 +21,43 @@ function entry(
 }
 
 describe("nextManifest", () => {
-  it("appends new photos in the order they were taken", () => {
+  it("sorts old and new names naturally regardless of upload completion order", () => {
     expect(
       nextManifest(
-        [entry("a")],
-        [
-          { image: entry("c"), takenAt: 30 },
-          { image: entry("b"), takenAt: 20 },
-        ],
+        [entry("10"), entry("1")],
+        [entry("3-abcd1234"), entry("2")],
+        false,
       ),
-    ).toEqual([entry("a"), entry("b"), entry("c")]);
+    ).toEqual([entry("1"), entry("2"), entry("3-abcd1234"), entry("10")]);
   });
 
-  it("replaces a re-uploaded photo where it already was instead of duplicating it", () => {
-    expect(
-      nextManifest(
-        [entry("a"), entry("b")],
-        [{ image: entry("a", 16), takenAt: 99 }],
-      ),
-    ).toEqual([entry("a", 16), entry("b")]);
+  it("ignores the generated thumbnail suffix when comparing name prefixes", () => {
+    expect(nextManifest([], [entry("AB"), entry("A")], false)).toEqual([
+      entry("A"),
+      entry("AB"),
+    ]);
   });
 
-  it("keeps one entry when the same file was dropped twice in one batch", () => {
+  it("preserves numbered positions and sorts only new files for shared ranges", () => {
     expect(
       nextManifest(
-        [],
-        [
-          { image: entry("a"), takenAt: 1 },
-          { image: entry("a"), takenAt: 1 },
-        ],
+        [entry("d"), entry("b")],
+        [entry("c"), entry("d", 16), entry("a")],
+        true,
       ),
-    ).toEqual([entry("a")]);
+    ).toEqual([entry("d", 16), entry("b"), entry("a"), entry("c")]);
+  });
+
+  it("keeps the last write and the authored alt text without duplicating photos", () => {
+    expect(
+      nextManifest(
+        [{ ...entry("a"), alt: "Rome" }],
+        [entry("a"), entry("a", 16)],
+        false,
+      ),
+    ).toEqual([{ ...entry("a", 16), alt: "Rome" }]);
+    expect(nextManifest([], [entry("a"), entry("a", 16)], false)).toEqual([
+      entry("a", 16),
+    ]);
   });
 });

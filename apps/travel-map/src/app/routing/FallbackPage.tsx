@@ -2,18 +2,11 @@ import "./FallbackPage.scss";
 
 import { Button } from "@travelmap/ui/components/Button/Button";
 import { PageHeading } from "@travelmap/ui/components/PageHeading/PageHeading";
-import { getWithExpiry, setWithExpiry } from "@travelmap/ui/lib/storage";
 import { ReactNode, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { isRouteErrorResponse, useNavigate, useRouteError } from "react-router";
 
-/*
- * Long enough that a single stale-chunk reload settles, short enough that a
- * genuinely broken deploy is retried on the viewer's next visit.
- */
-const CHUNK_RELOAD_COOLDOWN_MS = 10_000;
-const CHUNK_LOAD_FAILURE_PATTERN =
-  /Failed to fetch dynamically imported module|Importing a module script failed|ChunkLoadError|Loading chunk \d+ failed/i;
+import { claimChunkRetry } from "./FallbackPage.retry";
 
 /**
  * FallbackPage component
@@ -36,25 +29,12 @@ export function FallbackPage(): ReactNode {
       ? routerError.error
       : routerError;
 
-  const error = rawError instanceof Error ? rawError : null;
-
   /* The reader gets a plain message; the details are for whoever opens the console. */
   useEffect(() => {
-    if (!isHttpError) console.error(rawError);
+    if (isHttpError) return;
+    console.error(rawError);
+    if (claimChunkRetry(rawError)) window.location.reload();
   }, [isHttpError, rawError]);
-
-  useEffect(() => {
-    if (
-      isHttpError ||
-      !error ||
-      !CHUNK_LOAD_FAILURE_PATTERN.test(error.message)
-    )
-      return;
-    if (!getWithExpiry("chunk_failed")) {
-      setWithExpiry("chunk_failed", true, CHUNK_RELOAD_COOLDOWN_MS);
-      window.location.reload();
-    }
-  }, [error, isHttpError]);
 
   const is404 = isHttpError && routerError.status === 404;
   const message = is404 ? "notFound" : "details";
