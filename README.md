@@ -110,6 +110,10 @@ content is in files on disk.
 
 ## Getting Started
 
+**[Install TravelMap from GHCR](#install-from-ghcr)** with Docker Compose.
+The [published image](https://github.com/thisispivi/TravelMap/pkgs/container/travelmap)
+generates the site from your mounted data at startup. The steps below build from source.
+
 You need [Node.js](https://nodejs.org/) 26 or newer and
 [pnpm](https://pnpm.io/) 12.21 or newer.
 
