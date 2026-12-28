@@ -33,8 +33,14 @@ jobs:
         with:
           persist-credentials: false
       - run: docker compose config --quiet
+      - run: docker compose -f compose.ghcr.yml config --quiet
       - run: docker build --file docker/Dockerfile --tag travel-map .
       - name: Open the site in the container
         run: |
           docker run --detach --name site --publish 8080:8080 travel-map
           curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-delay 1 http://localhost:8080/ | grep -q '<div id="root">'
+      - name: Smoke test the registry image without author data
+        run: |
+          docker build --target portable --file docker/Dockerfile --tag travel-map:portable .
+          docker run --detach --name portable --publish 8081:8080 travel-map:portable
+          curl --fail --silent --show-error --retry 30 --retry-all-errors --retry-delay 2 http://localhost:8081/ | grep -q '<div id="root">'

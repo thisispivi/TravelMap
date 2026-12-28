@@ -330,3 +330,46 @@ Made by [Andrea Piras (Pivi)](https://linktree.pivi.dev/) · [GitHub](https://gi
 
 [MIT](./LICENSE). Country flags keep their own CC BY 4.0 license and the
 UNESCO site list its CC BY-SA 4.0 license, as [Credits](#credits) describes.
+
+## Install from GHCR
+
+Use Docker Compose in an empty directory on AMD64 or ARM64. The image is
+`ghcr.io/thisispivi/travelmap:latest`. Download the deployment files
+from the same release. Review them before starting the services.
+
+```sh
+base=https://raw.githubusercontent.com/thisispivi/TravelMap/v2.1.0
+mkdir -p data media
+curl -fsSLo compose.yaml "$base/compose.ghcr.yml"
+
+```
+
+Put your editor export in data/ and public media in media/. Both mounts
+are read-only. Never mount a private .env there. The image includes the
+compiler and dependencies. At startup it generates static files from your
+dataset with the normal publication filters before Nginx listens on port 8080. Allow time for this step. Set VITE_CDN_PATH in .env to override
+/media. After editing data run `docker compose up -d --force-recreate`.
+The original source build still produces a static Nginx image.
+
+Run `docker compose pull` and `docker compose up -d`. Check
+`docker compose ps` and the logs. When switching from a checkout, use the
+same project directory, project name, settings and storage paths. Use
+`docker compose -f compose.ghcr.yml` there to select the registry stack.
+Keep the original Compose file for source builds.
+
+### Updates and rollback
+
+Use Arcane's digest checks on `latest` and open release notes from the
+GitHub source label. Review migrations and back up persistent data before
+upgrading. Compare the new release's deployment files with yours, then run
+`docker compose pull` and `docker compose up -d` again. Keep your .env and
+volumes. To pin a release set `IMAGE_TAG=v2.1.0` in `.env` or use
+`sha-<full commit SHA>`. To roll back, select the previous published tag,
+restore a compatible backup if migrations require it, and repeat both
+commands.
+
+After CI passes on main, Release publishes both architectures with the
+built-in token. Allow Actions to write packages and grant the repository
+write access to any pre-existing package. After the first push, set the
+GHCR package visibility to Public for anonymous pulls. Re-run the failed
+Release jobs for the original commit to retry a partial publication.

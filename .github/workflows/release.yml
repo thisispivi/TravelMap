@@ -63,11 +63,12 @@ jobs:
 
   release:
     name: Publish release
-    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-latest
     permissions:
       contents: write
     outputs:
+      image: ${{ steps.publish.outputs.image }}
       released: ${{ steps.publish.outputs.released }}
       version: ${{ steps.publish.outputs.version }}
       sha: ${{ steps.publish.outputs.sha }}
@@ -88,9 +89,13 @@ jobs:
           sha=$(git rev-parse HEAD)
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          [[ "$(jq -r .version "$VERSION_FILE")" == "$version" ]] || exit 1
           tag="v$version"
           if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
-            echo "::notice::$tag is already released. Bump the version in $VERSION_FILE to publish a new release."
+            if [[ "$(git rev-list -1 "$tag")" == "$sha" ]]; then
+              gh release view "$tag" --json isDraft,isPrerelease --jq '(.isDraft or .isPrerelease) | not' | grep -qx true
+              echo "image=true" >> "$GITHUB_OUTPUT"
+            fi
             exit 0
           fi
           latest=$(git tag --list 'v*' --sort=-version:refname | head -n1)
@@ -99,4 +104,77 @@ jobs:
             exit 1
           fi
           gh release create "$tag" --target "$sha" --title "$tag" --generate-notes
+          echo "image=true" >> "$GITHUB_OUTPUT"
           echo "released=true" >> "$GITHUB_OUTPUT"
+
+  image:
+    name: Publish container
+    needs: release
+    if: needs.release.outputs.image == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    env:
+      VERSION: ${{ needs.release.outputs.version }}
+      SHA: ${{ needs.release.outputs.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.release.outputs.sha }}
+          persist-credentials: false
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1
+        with:
+          platforms: arm64
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - name: Check for an existing commit image
+        id: registry
+        run: |
+          echo "created=$(date -u +%FT%TZ)" >> "$GITHUB_OUTPUT"
+          image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          echo "image=$image" >> "$GITHUB_OUTPUT"
+          if docker buildx imagetools inspect "$image:sha-$SHA" 2> "$RUNNER_TEMP/lookup.log"; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            grep -Ei 'not found|manifest unknown' "$RUNNER_TEMP/lookup.log" || { cat "$RUNNER_TEMP/lookup.log" && exit 1; }
+          fi
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc
+        if: steps.registry.outputs.exists != 'true'
+        with:
+          context: .
+          file: docker/Dockerfile
+          target: portable
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.registry.outputs.image }}:sha-${{ env.SHA }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=min,ignore-error=true
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.url=${{ github.server_url }}/${{ github.repository }}/releases/tag/v${{ env.VERSION }}
+            org.opencontainers.image.version=v${{ env.VERSION }}
+            org.opencontainers.image.revision=${{ env.SHA }}
+            org.opencontainers.image.created=${{ steps.registry.outputs.created }}
+            org.opencontainers.image.description=Self-hosted travel map
+            org.opencontainers.image.licenses=MIT
+          annotations: |
+            index:org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            index:org.opencontainers.image.version=v${{ env.VERSION }}
+      - name: Tag the published index
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IMAGE: ${{ steps.registry.outputs.image }}
+        run: |
+          docker buildx imagetools inspect --raw "$IMAGE:sha-$SHA" |
+            jq -e '[.manifests[].platform | select(.os == "linux") | .architecture] | contains(["amd64", "arm64"])'
+          tags=(-t "$IMAGE:v$VERSION" -t "$IMAGE:$VERSION")
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
+          if [[ "$latest" == "v$VERSION" ]]; then
+            tags+=(-t "$IMAGE:latest")
+          fi
+          docker buildx imagetools create "${tags[@]}" "$IMAGE:sha-$SHA"

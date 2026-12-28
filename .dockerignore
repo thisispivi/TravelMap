@@ -10,3 +10,7 @@ media
 **/.env.*
 !**/.env.example
 coverage
+**/.env*
+**/.sentry-auth-token*
+**/*.pem
+**/*.key
