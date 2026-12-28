@@ -12,7 +12,7 @@ ENV VITE_CDN_PATH=$VITE_CDN_PATH
 RUN pnpm install --frozen-lockfile
 
 FROM workspace AS portable
-RUN apk add --no-cache nginx && mkdir -p /usr/share/nginx/html && chown node /usr/share/nginx/html /app/apps/travel-map
+RUN apk upgrade --no-cache && apk add --no-cache nginx && rm -r /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx && mkdir -p /usr/share/nginx/html && chown node /usr/share/nginx/html /app/apps/travel-map
 COPY docker/security-headers.conf /etc/nginx/security-headers.conf
 COPY docker/nginx.conf /etc/nginx/http.d/default.conf
 COPY docker/portable.conf /etc/nginx/nginx.conf
