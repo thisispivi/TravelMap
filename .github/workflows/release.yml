@@ -106,6 +106,17 @@ jobs:
           gh release create "$tag" --target "$sha" --title "$tag" --generate-notes
           echo "image=true" >> "$GITHUB_OUTPUT"
           echo "released=true" >> "$GITHUB_OUTPUT"
+      - name: Attach the install files from the release commit
+        if: steps.publish.outputs.image == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v${{ steps.publish.outputs.version }}
+        run: |
+          assets=$(gh release view "$TAG" --json assets --jq '.assets[].name')
+          if ! grep -Fxq compose.yaml <<< "$assets"; then
+            git show HEAD:compose.ghcr.yml > "$RUNNER_TEMP/compose.yaml"
+            gh release upload "$TAG" "$RUNNER_TEMP/compose.yaml"
+          fi
 
   image:
     name: Publish container

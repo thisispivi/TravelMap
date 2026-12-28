@@ -300,6 +300,37 @@ See [ARCHITECTURE.md](./ARCHITECTURE.md) for how the pieces fit together.
 └── docs/                    User documentation
 ```
 
+## Install from GHCR
+
+1. In a new directory, download the latest TravelMap release files for
+   Docker Compose on Linux AMD64 or ARM64.
+
+   ```sh
+   base=https://github.com/thisispivi/TravelMap/releases/latest/download
+   curl -fsSLo compose.yaml "$base/compose.yaml"
+   mkdir -p data media
+   ```
+
+2. Run `docker compose up -d`. The container generates the site before it
+   starts serving requests. Open <http://127.0.0.1:8080> once it is ready.
+   Both Compose files bind to loopback by default. To allow other machines,
+   set `TRAVEL_MAP_PORT=0.0.0.0:8080` in `.env` or bind to a specific LAN address.
+   Restart with `docker compose up -d` after changing the binding.
+
+3. Create trips with the [TravelMap editor](./docs/GUIDE.md), which currently requires
+   a source checkout. Copy the editor's data into `data/` and public files into
+   `media/`. Run `docker compose up -d --force-recreate` after edits. Only put
+   public media in `media/` because Nginx serves it directly. For a separate
+   media host, set `VITE_CDN_PATH` in `.env`.
+
+### Update or roll back
+
+Back up your data and read the [release notes](https://github.com/thisispivi/TravelMap/releases)
+before updating. Run `docker compose pull` then `docker compose up -d` in the
+same directory. Keep your settings and storage. To pin a version, set
+`IMAGE_TAG=v3.0.0` in `.env`. To roll back, select an earlier image tag and
+repeat both commands.
+
 ## Credits
 
 Made by [Andrea Piras (Pivi)](https://linktree.pivi.dev/) · [GitHub](https://github.com/thisispivi)
@@ -334,46 +365,3 @@ Made by [Andrea Piras (Pivi)](https://linktree.pivi.dev/) · [GitHub](https://gi
 
 [MIT](./LICENSE). Country flags keep their own CC BY 4.0 license and the
 UNESCO site list its CC BY-SA 4.0 license, as [Credits](#credits) describes.
-
-## Install from GHCR
-
-Use Docker Compose in an empty directory on AMD64 or ARM64. The image is
-`ghcr.io/thisispivi/travelmap:latest`. Download the deployment files
-from the same release. Review them before starting the services.
-
-```sh
-base=https://raw.githubusercontent.com/thisispivi/TravelMap/v2.1.0
-mkdir -p data media
-curl -fsSLo compose.yaml "$base/compose.ghcr.yml"
-
-```
-
-Put your editor export in data/ and public media in media/. Both mounts
-are read-only. Never mount a private .env there. The image includes the
-compiler and dependencies. At startup it generates static files from your
-dataset with the normal publication filters before Nginx listens on port 8080. Allow time for this step. Set VITE_CDN_PATH in .env to override
-/media. After editing data run `docker compose up -d --force-recreate`.
-The original source build still produces a static Nginx image.
-
-Run `docker compose pull` and `docker compose up -d`. Check
-`docker compose ps` and the logs. When switching from a checkout, use the
-same project directory, project name, settings and storage paths. Use
-`docker compose -f compose.ghcr.yml` there to select the registry stack.
-Keep the original Compose file for source builds.
-
-### Updates and rollback
-
-Use Arcane's digest checks on `latest` and open release notes from the
-GitHub source label. Review migrations and back up persistent data before
-upgrading. Compare the new release's deployment files with yours, then run
-`docker compose pull` and `docker compose up -d` again. Keep your .env and
-volumes. To pin a release set `IMAGE_TAG=v2.1.0` in `.env` or use
-`sha-<full commit SHA>`. To roll back, select the previous published tag,
-restore a compatible backup if migrations require it, and repeat both
-commands.
-
-After CI passes on main, Release publishes both architectures with the
-built-in token. Allow Actions to write packages and grant the repository
-write access to any pre-existing package. After the first push, set the
-GHCR package visibility to Public for anonymous pulls. Re-run the failed
-Release jobs for the original commit to retry a partial publication.
