@@ -260,6 +260,24 @@ describe("local editor endpoints", () => {
       expect((await fetch(`${origin}/__cities${query}`)).status).toBe(400);
   });
 
+  it("keeps manual snapshots alongside the newest 30 automatic ones", async () => {
+    const createdAt = "2026-01-01T00:00:00.000Z";
+    for (let index = 0; index <= 31; index++) {
+      const reason = index === 0 ? "manual" : "before restore";
+      const name = `${String(index).padStart(2, "0")}-${reason.replace(" ", "-")}.json`;
+      const response = await post(`/__snapshots?name=${name}`, {
+        createdAt,
+        documents: [],
+        reason,
+      });
+      expect(response.status).toBe(200);
+    }
+    const names = await readdir(join(root, "snapshots"));
+    expect(names).toContain("00-manual.json");
+    expect(names).not.toContain("01-before-restore.json");
+    expect(names).toHaveLength(31);
+  });
+
   it("validates snapshot documents and rejects duplicate paths", async () => {
     const document = { path: "site.config.json", value: {} };
     const bundle = {

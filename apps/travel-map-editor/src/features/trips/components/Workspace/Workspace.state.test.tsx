@@ -58,6 +58,30 @@ afterEach(() => {
 });
 
 describe("useTripWorkspace", () => {
+  it("keeps a recovered draft across remounts until it is discarded", () => {
+    const path = "trips/romania.json";
+    const key = `travelmap-editor:draft:${path}`;
+    const draft = {
+      savedAt: "2026-03-26T14:00:00.000Z",
+      value: { ...trip, title: "Recovered" },
+    };
+    localStorage.setItem(key, JSON.stringify(draft));
+    const first = renderHook(() => useTripWorkspace({ path, value: trip }), {
+      wrapper: Providers,
+    });
+    expect(first.result.current.recovered).toEqual(draft);
+    first.unmount();
+    const { result } = renderHook(
+      () => useTripWorkspace({ path, value: trip }),
+      {
+        wrapper: Providers,
+      },
+    );
+    expect(result.current.recovered).toEqual(draft);
+    act(() => result.current.discardRecovered());
+    expect(localStorage.getItem(key)).toBeNull();
+  });
+
   it("keeps editing and warns once when the browser refuses the draft backup", () => {
     vi.stubGlobal("localStorage", {
       getItem: () => null,

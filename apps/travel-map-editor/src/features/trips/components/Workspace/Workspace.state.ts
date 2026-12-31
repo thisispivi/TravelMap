@@ -155,6 +155,7 @@ export function useTripWorkspace(
   );
 
   useEffect(() => {
+    if (recovered) return;
     if (!isDirty) {
       removeStoredItem(`${RECOVERY_PREFIX}${file.path}`);
       return;
@@ -168,7 +169,7 @@ export function useTripWorkspace(
       hasWarnedBackup.current = true;
       showToast(t("workspace.draftBackupFailed"), "error");
     }
-  }, [file.path, isDirty, showToast, t, trip]);
+  }, [file.path, isDirty, recovered, showToast, t, trip]);
 
   /**
    * Records an edit and, unless it merges, gives it its own undo step.

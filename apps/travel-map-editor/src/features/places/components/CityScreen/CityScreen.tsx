@@ -44,6 +44,23 @@ export function CityScreen({ file }: CityScreenProps): ReactNode {
    * the route keys this screen by file, so opening another file starts fresh.
    */
   const [value, setValue] = useState(() => file.value);
+  const [incomplete, setIncomplete] = useState<
+    [number | undefined, number | undefined] | null
+  >(null);
+  const [longitude, latitude] = incomplete ?? value.coordinates;
+
+  function changeCoordinates(
+    lon: number | undefined,
+    lat: number | undefined,
+  ): void {
+    if (lon === undefined || lat === undefined) {
+      setIncomplete([lon, lat]);
+      return;
+    }
+    setIncomplete(null);
+    setValue((current) => ({ ...current, coordinates: [lon, lat] }));
+  }
+
   const isDirty = isUnsaved(file.path, value, file.value);
   const dependents = dataset.trips.filter(
     ({ value: trip }) =>
@@ -83,14 +100,8 @@ export function CityScreen({ file }: CityScreenProps): ReactNode {
       selectedId: file.value.id,
     },
     {
-      onPick: (coordinates) =>
-        setValue((current) => ({
-          ...current,
-          coordinates: [
-            Number(coordinates[0].toFixed(5)),
-            Number(coordinates[1].toFixed(5)),
-          ],
-        })),
+      onPick: ([lon, lat]) =>
+        changeCoordinates(Number(lon.toFixed(5)), Number(lat.toFixed(5))),
       onSelect: (id) =>
         id === file.value.id
           ? undefined
@@ -98,6 +109,7 @@ export function CityScreen({ file }: CityScreenProps): ReactNode {
     },
   );
   const problems = [
+    ...(incomplete ? [t("cityScreen.coordinatesRequired")] : []),
     ...(value.name.trim() ? [] : [t("cityScreen.nameRequired")]),
     ...(value.timeZone.trim() ? [] : [t("cityScreen.timezoneRequired")]),
   ];
@@ -137,12 +149,7 @@ export function CityScreen({ file }: CityScreenProps): ReactNode {
       <section className="editor-panel">
         <h2 className="editor-panel__legend">{t("cityScreen.position")}</h2>
         <PlaceImport
-          onImport={(place) =>
-            setValue((current) => ({
-              ...current,
-              coordinates: place.coordinates,
-            }))
-          }
+          onImport={(place) => changeCoordinates(...place.coordinates)}
         />
         <p className="editor-panel__hint editor__map-hint">
           {t("cityScreen.pickOnMap")}
@@ -150,25 +157,15 @@ export function CityScreen({ file }: CityScreenProps): ReactNode {
         <div className="editor-panel__row">
           <NumberField
             label={t("cityScreen.longitude")}
-            onChange={(longitude) =>
-              setValue({
-                ...value,
-                coordinates: [longitude ?? 0, value.coordinates[1]],
-              })
-            }
+            onChange={(next) => changeCoordinates(next, latitude)}
             step="any"
-            value={value.coordinates[0]}
+            value={longitude}
           />
           <NumberField
             label={t("cityScreen.latitude")}
-            onChange={(latitude) =>
-              setValue({
-                ...value,
-                coordinates: [value.coordinates[0], latitude ?? 0],
-              })
-            }
+            onChange={(next) => changeCoordinates(longitude, next)}
             step="any"
-            value={value.coordinates[1]}
+            value={latitude}
           />
         </div>
       </section>

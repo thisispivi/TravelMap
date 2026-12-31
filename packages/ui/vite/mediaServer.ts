@@ -58,10 +58,7 @@ export function mediaServer(mediaRoot: string): Plugin {
             if (!response.headersSent) response.writeHead(404);
             response.end();
           });
-          response.setHeader(
-            "Cache-Control",
-            "public, max-age=31536000, immutable",
-          );
+          response.setHeader("Cache-Control", "public, no-cache");
           response.setHeader("Content-Type", contentType);
           stream.pipe(response);
         } catch {

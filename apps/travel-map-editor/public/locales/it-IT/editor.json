@@ -107,6 +107,7 @@
     "remove": "Rimuovi logo"
   },
   "cityScreen": {
+    "coordinatesRequired": "Inserisci longitudine e latitudine. Fino ad allora restano valide le ultime coordinate.",
     "position": "Posizione",
     "longitude": "Longitudine",
     "latitude": "Latitudine",
