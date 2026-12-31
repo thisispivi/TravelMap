@@ -43,14 +43,22 @@ jobs:
       - run: docker compose config --quiet
       - run: docker compose -f compose.ghcr.yml config --quiet
       - run: docker build --file docker/Dockerfile --tag travel-map .
-      - name: Open the site in the container
+      - run: docker build --target portable --file docker/Dockerfile --tag travel-map:portable .
+      - name: Wait for both sites to serve the application
         run: |
           docker run --detach --name site --publish 8080:8080 travel-map
-          curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-delay 1 http://localhost:8080/ -o "$RUNNER_TEMP/site.html"
-          grep -q '<div id="root">' "$RUNNER_TEMP/site.html"
-      - name: Smoke test the registry image without author data
-        run: |
-          docker build --target portable --file docker/Dockerfile --tag travel-map:portable .
           docker run --detach --name portable --publish 8081:8080 travel-map:portable
-          curl --fail --silent --show-error --retry 30 --retry-all-errors --retry-delay 2 http://localhost:8081/ -o "$RUNNER_TEMP/portable.html"
-          grep -q '<div id="root">' "$RUNNER_TEMP/portable.html"
+          for container in site portable; do
+            deadline=$((SECONDS + 150))
+            until [[ "$(docker inspect --format '{{.State.Health.Status}}' "$container")" == healthy ]]; do
+              if (( SECONDS >= deadline )); then
+                docker logs "$container"
+                exit 1
+              fi
+              sleep 2
+            done
+          done
+          for port in 8080 8081; do
+            curl --fail --silent --show-error "http://localhost:$port/" -o "$RUNNER_TEMP/$port.html"
+            grep -q '<div id="root">' "$RUNNER_TEMP/$port.html"
+          done
