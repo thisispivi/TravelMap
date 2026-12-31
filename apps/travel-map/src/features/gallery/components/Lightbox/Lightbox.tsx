@@ -1,6 +1,6 @@
 import "./Lightbox.scss";
 
-import { mediaUrl, PublishedImage } from "@travelmap/core";
+import { mediaUrl, PublishedImage, youtubeId } from "@travelmap/core";
 import { CountryFlag } from "@travelmap/ui/components/CountryFlag/CountryFlag";
 import { useLanguage } from "@travelmap/ui/hooks/useLanguage";
 import { formatDateRangeShort } from "@travelmap/ui/i18n/date";
@@ -37,18 +37,6 @@ const STRIP_REACH = 30;
 const DECODE_REACH = [-2, -1, 1, 2];
 
 /**
- * Normalizes an absolute or configured YouTube embed source.
- * @param {string} original - The media's stored URL or video identifier
- * @returns {string} The complete YouTube embed URL
- */
-function youtubeEmbedSrc(original: string): string {
-  /* Repairs a scheme that lost a slash, without touching a correct one. */
-  const normalized = original.replace(/^https:\/(?!\/)/, "https://");
-  if (/^https?:\/\//.test(normalized)) return normalized;
-  return `${env.VITE_YOUTUBE_PATH}${normalized}`;
-}
-
-/**
  * Properties accepted by the Slide component.
  * @property {boolean} isPlayable - Whether a video may load its player
  * @property {PublishedImage} photo - The photo or video
@@ -73,7 +61,9 @@ interface SlideProps {
 function Slide({ isPlayable, photo }: SlideProps): ReactNode {
   const { t } = useLanguage(["home"]);
 
-  if (photo.youtube && !isPlayable)
+  const videoId =
+    photo.youtube && isPlayable ? youtubeId(photo.original) : null;
+  if (photo.youtube && !videoId)
     return (
       <img
         alt={photo.alt ?? ""}
@@ -84,14 +74,14 @@ function Slide({ isPlayable, photo }: SlideProps): ReactNode {
       />
     );
 
-  if (photo.youtube)
+  if (videoId)
     return (
       <iframe
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         allowFullScreen
         className="lightbox__video"
         sandbox="allow-scripts allow-same-origin allow-presentation"
-        src={youtubeEmbedSrc(photo.original)}
+        src={`${env.VITE_YOUTUBE_PATH}${videoId}`}
         title={t("gallery.video")}
       />
     );

@@ -1,9 +1,7 @@
 import type { Image } from "@travelmap/core";
-import { findCountry, ImageSchema, toId } from "@travelmap/core";
+import { findCountry, ImageSchema, toId, youtubeId } from "@travelmap/core";
 
 import type { DatasetSnapshot } from "@/data/store";
-
-import { youtubeId } from "./youtubeId";
 
 /** A problem found while reading a photo manifest. */
 type PhotoManifestProblemCode =

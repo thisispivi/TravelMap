@@ -353,10 +353,11 @@ Made by [Andrea Piras (Pivi)](https://linktree.pivi.dev/) · [GitHub](https://gi
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - Time zones are resolved with [tz-lookup](https://github.com/darkskyapp/tz-lookup-oss).
 - The map is rendered with [MapLibre GL JS](https://maplibre.org/).
+- The public build includes library notices in `third-party-licenses.md`.
 - Icons are from [Lucide](https://lucide.dev/), licensed under the
   [ISC License](https://lucide.dev/license).
 - The interface font is [Google Sans Flex](https://fonts.google.com/specimen/Google+Sans+Flex),
-  served by Google Fonts under the
+  served locally by both apps under the
   [SIL Open Font License](https://openfontlicense.org/).
 - Airline and transport company logos you add to `data/` remain the
   trademarks of their owners.

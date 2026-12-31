@@ -7,6 +7,8 @@ import { z } from "zod";
  * silently never appears. `VITE_CDN_PATH` is deliberately absent — media paths
  * are resolved by `mediaUrl` in @travelmap/core, which both apps share.
  */
+const PRIVATE_PLAYER = "https://www.youtube-nocookie.com/embed/";
+
 const EnvSchema = z.object({
   DEV: z.boolean(),
   VITE_BUILD_COMMIT: z
@@ -19,7 +21,14 @@ const EnvSchema = z.object({
     .enum(["true", "false"])
     .default("false")
     .transform((value) => value === "true"),
-  VITE_YOUTUBE_PATH: z.url().default("https://www.youtube.com/embed/"),
+  VITE_YOUTUBE_PATH: z
+    .url()
+    .default(PRIVATE_PLAYER)
+    .transform((path) =>
+      /^(?:www\.|m\.)?youtube(?:-nocookie)?\.com$/.test(new URL(path).hostname)
+        ? PRIVATE_PLAYER
+        : path,
+    ),
 });
 
 /**
