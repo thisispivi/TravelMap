@@ -356,7 +356,7 @@ Made by [Andrea Piras (Pivi)](https://linktree.pivi.dev/) · [GitHub](https://gi
 - Icons are from [Lucide](https://lucide.dev/), licensed under the
   [ISC License](https://lucide.dev/license).
 - The interface font is [Google Sans Flex](https://fonts.google.com/specimen/Google+Sans+Flex),
-  served by Google Fonts under the
+  served locally by both apps under the
   [SIL Open Font License](https://openfontlicense.org/).
 - Airline and transport company logos you add to `data/` remain the
   trademarks of their owners.
