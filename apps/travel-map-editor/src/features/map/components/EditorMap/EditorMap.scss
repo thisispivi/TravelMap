@@ -10,10 +10,11 @@
   &__pin {
     @include m.bare-button();
     @include m.transition(transform, v.$durationFast);
-    @include m.hit-area();
     position: relative;
     display: grid;
     place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
     border-radius: 50%;
     filter: drop-shadow(
       0 0.0625rem 0.1875rem color-mix(in srgb, var(--c-shade) 35%, transparent)
@@ -37,24 +38,26 @@
       font-weight: 800;
     }
 
-    &--stop {
+    &--stop::before {
+      content: "";
+      box-sizing: border-box;
       width: 0.875rem;
       height: 0.875rem;
+      border-radius: 50%;
       border: 0.125rem solid var(--c-on-accent);
       background: var(--marker-future);
     }
 
     /* The site's teardrop pin, for a place shown on its own. */
     &--place {
-      width: 0.964rem;
-      height: 1.377rem;
+      align-items: end;
       border-radius: 0;
       color: var(--marker-visited);
       transform-origin: 50% 100%;
 
       svg {
-        width: 100%;
-        height: 100%;
+        width: 0.964rem;
+        height: 1.377rem;
         overflow: visible;
       }
 
@@ -69,16 +72,25 @@
 
     /* A known place offered as a destination: quiet until pointed at. */
     &--candidate {
-      width: 0.625rem;
-      height: 0.625rem;
-      border: 0.125rem solid v.$ink3;
-      background: v.$card;
       opacity: 0.8;
 
+      &::before {
+        content: "";
+        box-sizing: border-box;
+        width: 0.625rem;
+        height: 0.625rem;
+        border-radius: 50%;
+        border: 0.125rem solid v.$ink3;
+        background: v.$card;
+      }
+
       @include m.hover() {
-        border-color: v.$accent;
         opacity: 1;
         transform: scale(1.4);
+
+        &::before {
+          border-color: v.$accent;
+        }
       }
     }
 
