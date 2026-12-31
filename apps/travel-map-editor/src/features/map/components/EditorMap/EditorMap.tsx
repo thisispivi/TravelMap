@@ -161,7 +161,11 @@ export function EditorMap({
             longitude={pin.coordinates[0]}
           >
             <button
-              aria-label={pin.label}
+              aria-label={
+                pin.number === undefined
+                  ? pin.label
+                  : `${pin.number} ${pin.label}`
+              }
               className={classNames(
                 "editor-map__pin",
                 `editor-map__pin--${pin.tone}`,

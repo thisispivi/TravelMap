@@ -74,7 +74,7 @@ function CityCard({ city, filter, onFocus }: CityCardProps): ReactNode {
   return (
     <li className="city-card">
       <button
-        aria-label={t("places.showOnMap", { city: name })}
+        aria-description={t("places.showOnMap", { city: name })}
         className="city-card__main"
         onClick={() => onFocus(city)}
         onMouseEnter={() => setHoveredCity(city)}
@@ -99,7 +99,7 @@ function CityCard({ city, filter, onFocus }: CityCardProps): ReactNode {
       </button>
       {photoCount > 0 ? (
         <button
-          aria-label={t("places.openPhotos", { city: name })}
+          aria-label={`${photoCount} ${t("places.openPhotos", { city: name })}`}
           className="city-card__photos"
           onClick={() =>
             navigate(`/gallery/place/${encodeURIComponent(city.id)}`, {

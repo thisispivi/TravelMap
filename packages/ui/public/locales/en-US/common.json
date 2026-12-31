@@ -55,6 +55,7 @@
     "creditMapLibre": "Map rendering",
     "creditLucide": "Icons, ISC License",
     "creditGoogleSans": "Font, SIL Open Font License",
+    "newTabHint": "Opens in a new tab",
     "opensInNewTab": "{{name}} (opens in a new tab)",
     "githubProfile": "GitHub profile",
     "author": "Author",
