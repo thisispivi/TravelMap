@@ -1,6 +1,7 @@
 import "./PhotoImportDialog.scss";
 
 import type { Image } from "@travelmap/core";
+import { youtubeId } from "@travelmap/core";
 import { Button } from "@travelmap/ui/components/Button/Button";
 import { Dialog } from "@travelmap/ui/components/Dialog/Dialog";
 import { useLanguage } from "@travelmap/ui/hooks/useLanguage";
@@ -20,7 +21,6 @@ import {
   parseManifest,
   PhotoVisit,
 } from "../../lib/photoManifest";
-import { youtubeId } from "../../lib/youtubeId";
 
 /** Which stage of the photo import the author is reviewing. */
 type Stage = "input" | "review" | "done";

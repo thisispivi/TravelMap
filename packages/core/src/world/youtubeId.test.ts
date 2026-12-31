@@ -13,6 +13,7 @@ describe("youtubeId", () => {
     "https://www.youtube.com/live/dQw4w9WgXcQ",
     "https:/www.youtube.com/embed/dQw4w9WgXcQ",
     "youtube.com/embed/dQw4w9WgXcQ?si=abc",
+    "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ",
   ])("reads the id from %s", (value) => {
     expect(youtubeId(value)).toBe("dQw4w9WgXcQ");
   });
