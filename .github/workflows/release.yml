@@ -134,6 +134,9 @@ jobs:
         with:
           ref: ${{ needs.release.outputs.sha }}
           persist-credentials: false
+      - uses: docker/setup-docker-action@73d4724fbf5a35e09681793722cf06186c27f833 # v5.8.0
+        with:
+          daemon-config: '{"features":{"containerd-snapshotter":true}}'
       - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1
         with:
           platforms: arm64
@@ -161,7 +164,7 @@ jobs:
           file: docker/Dockerfile
           target: portable
           platforms: linux/amd64,linux/arm64
-          push: true
+          load: true
           tags: ${{ steps.registry.outputs.image }}:sha-${{ env.SHA }}
           cache-from: type=gha
           cache-to: type=gha,mode=min,ignore-error=true
@@ -176,6 +179,20 @@ jobs:
           annotations: |
             index:org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
             index:org.opencontainers.image.version=v${{ env.VERSION }}
+      - name: Scan both platforms before pushing the image
+        if: steps.registry.outputs.exists != 'true'
+        env:
+          IMAGE: ${{ steps.registry.outputs.image }}
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz -o trivy.tar.gz
+          echo 'c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6  trivy.tar.gz' | sha256sum --check
+          tar -xzf trivy.tar.gz trivy
+          for arch in amd64 arm64; do
+            docker image save --platform "linux/$arch" -o image.tar "$IMAGE:sha-$SHA"
+            ./trivy image --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --input image.tar
+          done
+          docker push "$IMAGE:sha-$SHA"
       - name: Tag the published index
         env:
           GH_TOKEN: ${{ github.token }}
