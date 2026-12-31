@@ -25,8 +25,8 @@ overrides:
   # eslint-plugin-react still declares an ESLint peer below 10; it works with 10.
   "eslint-plugin-react>eslint:peer": ">=9"
   "terser@>=5.0.0 <5.51.3": ^5.51.3
-  # Security floor for ESLint's minimatch (dev tooling). It applies only to the
-  # vulnerable range; drop it once no consumer asks for one.
-  "minimatch@>=7 <11.0.1": ^11.0.1
+  # GHSA-p9q2-3w37-w9wr and GHSA-69rp-mmxg-f33g: remove once ESLint and
+  # its plugins require a patched minimatch.
+  "minimatch@>=7 <11.0.25": ^11.0.25
   # GHSA-ghv9-86vm-4v8m: ESLint still asks for cross-spawn 7.0.
   "cross-spawn@>=7.0.0 <7.1.0": ^7.1.2
