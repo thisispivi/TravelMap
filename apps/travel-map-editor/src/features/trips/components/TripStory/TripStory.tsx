@@ -307,11 +307,11 @@ function NextStep({
 
   return (
     <section className="trip-story__next">
-      <h3 className="trip-story__next-title">
+      <h2 className="trip-story__next-title">
         {isHome
           ? t("story.backHome", { city: here })
           : t("story.whatNext", { city: here })}
-      </h3>
+      </h2>
       {isHome ? null : (
         <p className="trip-story__next-hint editor__map-hint">
           {t("story.drawHint")}

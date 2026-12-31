@@ -7,6 +7,7 @@
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm knip && pnpm react:doctor && pnpm security:audit",
     "dev": "pnpm -r --parallel --filter travel-map --filter travel-map-editor dev",
     "editor": "pnpm --filter travel-map-editor dev",
+    "e2e": "playwright test",
     "format": "prettier . --write",
     "format:check": "prettier . --check",
     "knip": "knip",
@@ -20,7 +21,9 @@
     "deploy:pages": "pnpm --filter travel-map deploy:pages"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
     "@typescript-eslint/eslint-plugin": "^8.77.0",
     "@typescript-eslint/parser": "^8.76.0",
     "eslint": "^10.17.0",
@@ -34,6 +37,7 @@
     "husky": "^9.1.7",
     "knip": "^6.57.0",
     "lint-staged": "^17.7.1",
-    "prettier": "3.10.3"
+    "prettier": "3.10.3",
+    "vite": "8.4.5"
   }
 }

@@ -176,7 +176,14 @@ pnpm build
 `pnpm check` runs type checking, linting, formatting, unit tests, and dead-code
 analysis (knip) across every workspace project, plus React Doctor for both apps
 and the dependency vulnerability audit. Git hooks run staged-file checks before
-commits and the full suite before pushes, and CI repeats the same checks.
+commits and types and tests before pushes. CI also runs Playwright and axe
+against temporary copies of both apps with a fictional trip. To run these
+checks in the Amman and Rome time zones locally, use
+
+```bash
+pnpm exec playwright install --only-shell chromium
+pnpm e2e
+```
 
 ### Runtime validation
 
