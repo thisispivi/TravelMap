@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import {
   addDays,
@@ -38,6 +38,24 @@ describe("parseLocalDate", () => {
 });
 
 describe("formatLocalDate", () => {
+  it.each([
+    ["Asia/Amman", "2022-02-25"],
+    ["Africa/Cairo", "2024-04-26"],
+    ["Europe/Rome", "2024-03-31T02:30"],
+    ["Pacific/Apia", "2011-12-30"],
+  ])("preserves a skipped wall clock in %s", (zone, value) => {
+    vi.stubEnv("TZ", zone);
+    try {
+      const date = parseLocalDate(value);
+      expect(formatLocalDate(date)).toBe(value);
+      date.setFullYear(2026, 4, 1);
+      date.setHours(14, 30);
+      expect(formatLocalDate(date)).toBe("2026-05-01T14:30");
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
   it("round-trips an authored date through the local calendar", () => {
     for (const value of ["2026-05-01", "2026-05-01T14:30", "2026-12-31"])
       expect(formatLocalDate(parseLocalDate(value))).toBe(value);
