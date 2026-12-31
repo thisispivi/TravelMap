@@ -7,6 +7,7 @@ import jsdoc from "eslint-plugin-jsdoc";
 import noUnsanitized from "eslint-plugin-no-unsanitized";
 import react from "eslint-plugin-react";
 import reactHooks from "eslint-plugin-react-hooks";
+import regexp from "eslint-plugin-regexp";
 import simpleImportSort from "eslint-plugin-simple-import-sort";
 import globals from "globals";
 
@@ -135,6 +136,7 @@ export default [
       jsdoc,
       documentation: documentationSpacing,
       react,
+      regexp,
       nounsanitized: noUnsanitized,
       "simple-import-sort": simpleImportSort,
     },
@@ -168,6 +170,7 @@ export default [
     },
 
     rules: {
+      "regexp/no-super-linear-backtracking": "error",
       "react-hooks/rules-of-hooks": "error",
       "react-hooks/exhaustive-deps": "warn",
       "react/jsx-pascal-case": "error",

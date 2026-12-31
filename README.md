@@ -173,10 +173,12 @@ pnpm check
 pnpm build
 ```
 
-`pnpm check` runs type checking, linting, formatting, unit tests, and dead-code
-analysis (knip) across every workspace project, plus React Doctor for both apps
-and the dependency vulnerability audit. Git hooks run staged-file checks before
-commits and types and tests before pushes. CI also runs Playwright and axe
+`pnpm check` runs type checking, linting, formatting, unit tests and dead-code
+analysis (knip) across the workspace, plus React Doctor and the dependency
+audit. ESLint checks regex backtracking and Stylelint checks SCSS. Core tests
+report coverage and enforce the floors in `packages/core/vitest.config.ts`.
+Git hooks check staged files before commits and run type checks and tests
+before pushes. CI also runs Playwright and axe
 against temporary copies of both apps with a fictional trip. To run these
 checks in the Amman and Rome time zones locally, use
 
