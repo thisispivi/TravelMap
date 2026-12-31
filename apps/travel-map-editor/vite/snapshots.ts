@@ -27,13 +27,13 @@ function isSafeName(name: string): boolean {
 }
 
 /**
- * Deletes the oldest snapshots once the directory outgrows its cap.
+ * Caps automatic snapshots while preserving every manual backup.
  * @param {string} directory - Absolute snapshot directory
  * @returns {Promise<void>} Completion once pruning is done
  */
 async function prune(directory: string): Promise<void> {
-  const names = (await readdir(directory)).filter((name) =>
-    name.endsWith(".json"),
+  const names = (await readdir(directory)).filter(
+    (name) => name.endsWith(".json") && !name.endsWith("-manual.json"),
   );
   /* Names begin with an ISO timestamp, so lexical order is chronological. */
   for (const name of names.toSorted().slice(0, -SNAPSHOT_LIMIT))

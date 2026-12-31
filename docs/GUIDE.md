@@ -281,8 +281,8 @@ open the ride and change where it was going.
 ## 11. Backups
 
 Because `data/` is not in git, the editor keeps its own backups. Every risky
-action writes a full snapshot to `.data-snapshots/`, and the editor keeps the
-last 30.
+action writes a full snapshot to `.data-snapshots/`. The editor keeps the
+last 30 automatic backups and all manual backups.
 
 Open **Settings → Backups** to take one by hand or restore an earlier one.
 Snapshots cover everything you have authored (trips, cities, countries,
