@@ -125,12 +125,12 @@
     height: 1.75rem;
     padding: 0 v.$space2;
     border-radius: v.$radiusPill;
-    @include m.over-media(color-mix(in srgb, var(--c-scrim) 45%, transparent));
+    @include m.over-media(color-mix(in srgb, var(--c-scrim) 70%, transparent));
     font-size: v.$caption;
     font-weight: 700;
 
     @include m.hover() {
-      background: color-mix(in srgb, var(--c-scrim) 65%, transparent);
+      background: var(--c-scrim);
     }
   }
 

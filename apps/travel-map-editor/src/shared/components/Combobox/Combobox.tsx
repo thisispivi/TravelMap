@@ -457,7 +457,7 @@ export function MultiCombobox({
                 onClick={() => handleRemove(option)}
                 type="button"
               >
-                ×
+                <span aria-hidden="true">×</span>
               </button>
             </li>
           ))}

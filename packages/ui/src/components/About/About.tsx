@@ -136,15 +136,12 @@ export function About({ version, commit, date }: AboutProps): ReactNode {
           <li key={id}>
             <a
               {...external}
-              aria-label={t("about.opensInNewTab", {
-                name: `${name}: ${t(`about.${id}`)}`,
-              })}
+              aria-description={t("about.newTabHint")}
               className="about__card"
               href={href}
             >
               <span className="about__credit">
-                <strong>{name}</strong>
-                <small>{t(`about.${id}`)}</small>
+                <strong>{name}</strong> <small>{t(`about.${id}`)}</small>
               </span>
               <ArrowUpRight aria-hidden="true" />
             </a>
