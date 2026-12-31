@@ -303,9 +303,15 @@ docker compose up --build
 The site is then at <http://localhost:8080>, with your photos served from
 `media/`.
 
-`media/` is mounted live, so adding or replacing photos needs no rebuild: drop
-the files in and reload. Changing trips, cities or settings does need a
-rebuild, because that content is compiled into the site:
+`media/` is mounted live. Drop in a new or replacement photo and reload.
+The development server and Docker revalidate `/media/` on each visit.
+If you use an external CDN, configure it to revalidate paths you reuse and
+purge cached copies after replacing a file. Browsers can still have copies
+cached under the previous policy. Use hashed filenames for an immediate
+change in that case.
+
+Changing trips, cities or settings requires rebuilding the site because
+that content is compiled into it.
 
 ```bash
 docker compose up --build
