@@ -66,6 +66,7 @@ export default defineConfig(
     optimizeDeps: { include: ["react-photo-album"] },
     server: { watch: { usePolling: true } },
     build: {
+      license: { fileName: "third-party-licenses.md" },
       target: "esnext",
       chunkSizeWarningLimit: 800,
       minify: "oxc",
