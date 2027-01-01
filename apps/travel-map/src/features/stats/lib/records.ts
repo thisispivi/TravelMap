@@ -80,16 +80,17 @@ function recordOf(
 }
 
 /**
- * Lists every wait between two rides of one move, read through each city's own
- * clock. Rides without times, and a next ride timed before the last one landed,
- * say nothing about a wait.
+ * Lists every wait between two flights of one move, read through each city's own
+ * clock. Flights without times, and a next flight timed before the last one
+ * landed, say nothing about a wait.
  * @param {Trip} trip - The trip
  * @returns {RecordHolder[]} The layovers
  */
 function layoversOf(trip: Trip): RecordHolder[] {
   return trip.moves.flatMap(({ legs }) =>
     legs.slice(1).flatMap((next, index) => {
-      const { arrive, to } = legs[index];
+      const { arrive, mode, to } = legs[index];
+      if (mode !== "plane" || next.mode !== "plane") return [];
       if (!hasTime(arrive) || !hasTime(next.depart)) return [];
       const value =
         (zonedInstant(next.depart, next.from.timeZone) -

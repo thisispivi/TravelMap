@@ -64,6 +64,26 @@ describe("getRecords", () => {
     });
   });
 
+  it("counts no layover between a flight and a bus", () => {
+    const { trips: mixed } = buildFixture([
+      tripJson("mixed", "2024-01-01", "2024-01-01", [
+        moveJson(
+          {
+            arrive: "2024-01-01T10:00",
+            depart: "2024-01-01T08:00",
+            mode: "plane",
+            toId: "oslo",
+          },
+          { depart: "2024-01-01T12:00", mode: "bus", toId: "lisbon" },
+        ),
+      ]),
+    ]);
+    const ids = getRecords({ home: null, lived: [], trips: mixed }).map(
+      ({ id }) => id,
+    );
+    expect(ids).not.toContain("longestLayover");
+  });
+
   it("picks the longest overland ride by duration", () => {
     expect(record("longestOverland")?.best.value).toBe(900);
   });
