@@ -1,0 +1,1 @@
+.popover{background:var(--c-glass);backdrop-filter:blur(1.25rem)saturate(1.4);border:.0625rem solid var(--c-glass-border);box-shadow:var(--c-glass-shadow);z-index:40;overscroll-behavior:contain;transform-origin:top;border-radius:1.125rem;padding:.25rem;position:fixed;overflow-y:auto}

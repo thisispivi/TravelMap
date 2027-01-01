@@ -1,0 +1,1 @@
+function e(e,t,n,r=`below`){let i=window.innerHeight-e.bottom-t*2,a=e.top-t*2,o=r===`below`?i<n&&a>i:a>=n||a>=i;return{opensUp:o,room:Math.max(0,o?a:i)}}export{e as t};

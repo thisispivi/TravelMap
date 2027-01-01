@@ -1,0 +1,1 @@
+var e={type:`spring`,stiffness:520,damping:46,mass:.9},t={duration:.24,ease:[.22,1,.36,1]},n={initial:{opacity:0,scale:.96,y:-4},animate:{opacity:1,scale:1,transition:t,y:0},exit:{opacity:0,scale:.96,transition:t,y:-4}},r={hidden:{opacity:0},visible:{opacity:1,transition:t}};export{e as i,r as n,n as r,t};
