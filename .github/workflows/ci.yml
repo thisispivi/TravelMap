@@ -40,24 +40,17 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: docker compose config --quiet
-      - run: docker compose -f compose.ghcr.yml config --quiet
-      - run: docker build --file docker/Dockerfile --tag travel-map .
-      - run: docker build --target portable --file docker/Dockerfile --tag travel-map:portable .
+      - name: Check both Compose configurations
+        run: |
+          for file in docker-compose.yml compose.ghcr.yml; do
+            docker compose -f "$file" config --format json |
+              jq -e '.services["travel-map"] | .cap_drop == ["ALL"] and (.security_opt | index("no-new-privileges:true") != null)'
+          done
+      - run: docker build --target portable --file docker/Dockerfile --tag ghcr.io/thisispivi/travelmap:ci .
       - name: Wait for both sites to serve the application
         run: |
-          docker run --detach --name site --publish 8080:8080 travel-map
-          docker run --detach --name portable --publish 8081:8080 travel-map:portable
-          for container in site portable; do
-            deadline=$((SECONDS + 150))
-            until [[ "$(docker inspect --format '{{.State.Health.Status}}' "$container")" == healthy ]]; do
-              if (( SECONDS >= deadline )); then
-                docker logs "$container"
-                exit 1
-              fi
-              sleep 2
-            done
-          done
+          docker compose -p site up --build --wait --wait-timeout 150
+          IMAGE_TAG=ci TRAVEL_MAP_PORT=127.0.0.1:8081 docker compose -p portable -f compose.ghcr.yml up --pull never --wait --wait-timeout 150
           for port in 8080 8081; do
             curl --fail --silent --show-error "http://localhost:$port/" -o "$RUNNER_TEMP/$port.html"
             grep -q '<div id="root">' "$RUNNER_TEMP/$port.html"
