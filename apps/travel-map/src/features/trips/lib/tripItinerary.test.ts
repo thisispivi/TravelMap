@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import { buildItinerary, daysLater, timeOf, totalsOf } from "./tripItinerary";
 
-const [trip] = buildWorld({
+const [trip, busTrip] = buildWorld({
   cities: [
     ["cagliari", 9.11, 39.22],
     ["bergamo", 9.67, 45.69],
@@ -71,6 +71,27 @@ const [trip] = buildWorld({
       ],
       title: "Romania",
     },
+    {
+      eDate: "2026-11-05",
+      id: "bus-after-flight",
+      originCityId: "cagliari",
+      sDate: "2026-11-05",
+      steps: [
+        {
+          legs: [
+            {
+              arrive: "2026-11-05T16:55",
+              depart: "2026-11-05T15:25",
+              mode: "plane",
+              toId: "bergamo",
+            },
+            { depart: "2026-11-05T18:15", mode: "bus", toId: "sinaia" },
+          ],
+          type: "move",
+        },
+      ],
+      title: "Bus after flight",
+    },
   ],
 }).trips;
 
@@ -104,6 +125,13 @@ describe("buildItinerary", () => {
     expect(
       home?.kind === "move" ? home.legs[0]?.connection?.city.id : undefined,
     ).toBe("bergamo");
+  });
+
+  it("mentions no connection for a wait between a flight and a bus", () => {
+    const move = buildItinerary(busTrip).find((item) => item.kind === "move");
+
+    expect(move?.legs).toHaveLength(2);
+    expect(move?.legs[0]?.connection).toBeUndefined();
   });
 
   it("gives the last ride of a move no connection", () => {

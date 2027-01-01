@@ -232,7 +232,7 @@ interface ConnectionRowProps extends CityFocusProps {
 /**
  * ConnectionRow component
  * The pause between two rides: a place seen on the way gets its own row with
- * its picture; a change of plane or train is a quiet line with how long it
+ * its picture; a change of plane is a quiet line with how long it
  * took, and a night spent waiting is marked with a moon.
  * @component
  * @param {ConnectionRowProps} props - The row props

@@ -7,8 +7,8 @@ import {
 } from "@travelmap/core";
 
 /**
- * What happened where one ride ended and the next began: a change of plane
- * or train, a night spent waiting, or a place actually seen on the way.
+ * What happened where one ride ended and the next began: a change of plane,
+ * a night spent waiting, or a place actually seen on the way.
  * @property {City} city - Where the connection was
  * @property {number} [minutes] - How long it lasted, when both clocks are known
  * @property {boolean} isOvernight - Whether a night passed there
@@ -94,12 +94,13 @@ function minutesBetween(from?: string, to?: string): number | undefined {
  * Describes the connection between two consecutive rides. It is a night when
  * the next ride leaves on a later date, or when the traveller landed in the
  * small hours and left in the morning: a 00:30 arrival and a 06:30 departure
- * share a date but not a bed.
+ * share a date but not a bed. Only a change between two flights is a layover:
+ * any other short wait, such as one for a bus, goes unmentioned.
  * @param {TripLeg} leg - The ride that arrived
  * @param {TripLeg} next - The ride that left
- * @returns {Connection} The connection
+ * @returns {Connection | undefined} The connection, when there is one to mention
  */
-function connectionOf(leg: TripLeg, next: TripLeg): Connection {
+function connectionOf(leg: TripLeg, next: TripLeg): Connection | undefined {
   const arrived = leg.arrive ?? leg.date;
   const leaves = next.depart;
   const arrivedAt = timeOf(arrived);
@@ -111,11 +112,14 @@ function connectionOf(leg: TripLeg, next: TripLeg): Connection {
         leavesAt !== undefined &&
         arrivedAt < EARLY_MORNING &&
         leavesAt > arrivedAt));
+  const isVisited = leg.visited || Boolean(leg.gallery?.count);
+  const isLayover = leg.mode === "plane" && next.mode === "plane";
+  if (!isLayover && !isOvernight && !isVisited) return undefined;
 
   return {
     city: leg.to,
     isOvernight,
-    isVisited: leg.visited || Boolean(leg.gallery?.count),
+    isVisited,
     minutes: minutesBetween(arrived, leaves),
   };
 }
