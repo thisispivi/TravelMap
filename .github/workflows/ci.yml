@@ -16,6 +16,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Lint workflows
+        run: |
+          curl -fsSL --retry 3 https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz -o "$RUNNER_TEMP/actionlint.tar.gz"
+          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  $RUNNER_TEMP/actionlint.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/actionlint.tar.gz" -C "$RUNNER_TEMP" actionlint
+          "$RUNNER_TEMP/actionlint"
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -24,6 +30,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
       - run: pnpm build
+      - run: pnpm exec playwright install --with-deps --only-shell chromium
+      - run: pnpm e2e
 
   docker:
     runs-on: ubuntu-latest
@@ -35,12 +43,22 @@ jobs:
       - run: docker compose config --quiet
       - run: docker compose -f compose.ghcr.yml config --quiet
       - run: docker build --file docker/Dockerfile --tag travel-map .
-      - name: Open the site in the container
+      - run: docker build --target portable --file docker/Dockerfile --tag travel-map:portable .
+      - name: Wait for both sites to serve the application
         run: |
           docker run --detach --name site --publish 8080:8080 travel-map
-          curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-delay 1 http://localhost:8080/ | grep -q '<div id="root">'
-      - name: Smoke test the registry image without author data
-        run: |
-          docker build --target portable --file docker/Dockerfile --tag travel-map:portable .
           docker run --detach --name portable --publish 8081:8080 travel-map:portable
-          curl --fail --silent --show-error --retry 30 --retry-all-errors --retry-delay 2 http://localhost:8081/ | grep -q '<div id="root">'
+          for container in site portable; do
+            deadline=$((SECONDS + 150))
+            until [[ "$(docker inspect --format '{{.State.Health.Status}}' "$container")" == healthy ]]; do
+              if (( SECONDS >= deadline )); then
+                docker logs "$container"
+                exit 1
+              fi
+              sleep 2
+            done
+          done
+          for port in 8080 8081; do
+            curl --fail --silent --show-error "http://localhost:$port/" -o "$RUNNER_TEMP/$port.html"
+            grep -q '<div id="root">' "$RUNNER_TEMP/$port.html"
+          done

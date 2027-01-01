@@ -331,7 +331,7 @@ export function PlacesPanel(): ReactNode {
               className="places-panel__country"
               key={`${filter}-${country.id}`}
             >
-              <h3 className="places-panel__country-title">
+              <h2 className="places-panel__country-title">
                 <CountryFlag
                   className="places-panel__country-flag"
                   countryId={country.id}
@@ -340,7 +340,7 @@ export function PlacesPanel(): ReactNode {
                 <span className="places-panel__country-count">
                   {cities.length}
                 </span>
-              </h3>
+              </h2>
               <m.ul
                 animate="visible"
                 className="places-panel__grid"

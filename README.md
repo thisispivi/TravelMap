@@ -173,10 +173,19 @@ pnpm check
 pnpm build
 ```
 
-`pnpm check` runs type checking, linting, formatting, unit tests, and dead-code
-analysis (knip) across every workspace project, plus React Doctor for both apps
-and the dependency vulnerability audit. Git hooks run staged-file checks before
-commits and the full suite before pushes, and CI repeats the same checks.
+`pnpm check` runs type checking, linting, formatting, unit tests and dead-code
+analysis (knip) across the workspace, plus React Doctor and the dependency
+audit. ESLint checks regex backtracking and Stylelint checks SCSS. Core tests
+report coverage and enforce the floors in `packages/core/vitest.config.ts`.
+Git hooks check staged files before commits and run type checks and tests
+before pushes. CI also runs Playwright and axe
+against temporary copies of both apps with a fictional trip. To run these
+checks in the Amman and Rome time zones locally, use
+
+```bash
+pnpm exec playwright install --only-shell chromium
+pnpm e2e
+```
 
 ### Runtime validation
 
@@ -312,7 +321,8 @@ See [ARCHITECTURE.md](./ARCHITECTURE.md) for how the pieces fit together.
    ```
 
 2. Run `docker compose up -d`. The container generates the site before it
-   starts serving requests. Open <http://127.0.0.1:8080> once it is ready.
+   starts serving requests. When `docker compose ps` shows `healthy`, open
+   <http://127.0.0.1:8080>. Docker checks that the page contains the app root.
    Both Compose files bind to loopback by default. To allow other machines,
    set `TRAVEL_MAP_PORT=0.0.0.0:8080` in `.env` or bind to a specific LAN address.
    Restart with `docker compose up -d` after changing the binding.

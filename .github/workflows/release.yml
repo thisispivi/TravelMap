@@ -50,8 +50,7 @@ jobs:
           if ! grep -qE '^chore\(deps\)' <<< "$TITLE" && grep -qE '^(docs|test|ci|style|build|chore)(\([^)]*\))?:' <<< "$TITLE"; then
             echo "\"$TITLE\" needs no release."; exit 0
           fi
-          # Reads the first version-like line, which is the project version in every manifest used here.
-          version() { git show "$1:$VERSION_FILE" | grep -m1 -E '^\s*"?(__)?version(__)?"?\s*[:=]' | grep -oE '[0-9]+(\.[0-9]+){2,3}' | head -n1; }
+          version() { git show "$1:$VERSION_FILE" | jq -er '.version | select(test("^[0-9]+[.][0-9]+[.][0-9]+$"))'; }
           code=$(git diff --name-only "$BASE" HEAD | grep -vE '(\.md$|^docs/|^\.github/|^\.claude/|^\.agents/|^LICENSE$)' || true)
           if [ -z "$code" ]; then echo "Only docs, CI, or agent files changed: no bump needed."; exit 0; fi
           base=$(version "$BASE"); head=$(version HEAD)
@@ -84,16 +83,15 @@ jobs:
           GH_TOKEN: ${{ secrets.RELEASE_TOKEN || github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          version=$(grep -m1 -E '^\s*"?(__)?version(__)?"?\s*[:=]' "$VERSION_FILE" | grep -oE '[0-9]+(\.[0-9]+){2,3}' | head -n1)
-          if [ -z "$version" ]; then echo "::error file=$VERSION_FILE::No version found"; exit 1; fi
+          version=$(jq -er '.version | select(test("^[0-9]+[.][0-9]+[.][0-9]+$"))' "$VERSION_FILE")
           sha=$(git rev-parse HEAD)
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
-          [[ "$(jq -r .version "$VERSION_FILE")" == "$version" ]] || exit 1
           tag="v$version"
           if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
             if [[ "$(git rev-list -1 "$tag")" == "$sha" ]]; then
-              gh release view "$tag" --json isDraft,isPrerelease --jq '(.isDraft or .isPrerelease) | not' | grep -qx true
+              public=$(gh release view "$tag" --json isDraft,isPrerelease --jq '(.isDraft or .isPrerelease) | not')
+              [[ "$public" == true ]]
               echo "image=true" >> "$GITHUB_OUTPUT"
             fi
             exit 0
@@ -134,6 +132,9 @@ jobs:
         with:
           ref: ${{ needs.release.outputs.sha }}
           persist-credentials: false
+      - uses: docker/setup-docker-action@73d4724fbf5a35e09681793722cf06186c27f833 # v5.8.0
+        with:
+          daemon-config: '{"features":{"containerd-snapshotter":true}}'
       - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1
         with:
           platforms: arm64
@@ -161,7 +162,7 @@ jobs:
           file: docker/Dockerfile
           target: portable
           platforms: linux/amd64,linux/arm64
-          push: true
+          load: true
           tags: ${{ steps.registry.outputs.image }}:sha-${{ env.SHA }}
           cache-from: type=gha
           cache-to: type=gha,mode=min,ignore-error=true
@@ -176,6 +177,20 @@ jobs:
           annotations: |
             index:org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
             index:org.opencontainers.image.version=v${{ env.VERSION }}
+      - name: Scan both platforms before pushing the image
+        if: steps.registry.outputs.exists != 'true'
+        env:
+          IMAGE: ${{ steps.registry.outputs.image }}
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz -o trivy.tar.gz
+          echo 'c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6  trivy.tar.gz' | sha256sum --check
+          tar -xzf trivy.tar.gz trivy
+          for arch in amd64 arm64; do
+            docker image save --platform "linux/$arch" -o image.tar "$IMAGE:sha-$SHA"
+            ./trivy image --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --input image.tar
+          done
+          docker push "$IMAGE:sha-$SHA"
       - name: Tag the published index
         env:
           GH_TOKEN: ${{ github.token }}

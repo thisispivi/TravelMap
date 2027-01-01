@@ -7,10 +7,11 @@
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm knip && pnpm react:doctor && pnpm security:audit",
     "dev": "pnpm -r --parallel --filter travel-map --filter travel-map-editor dev",
     "editor": "pnpm --filter travel-map-editor dev",
+    "e2e": "playwright test",
     "format": "prettier . --write",
     "format:check": "prettier . --check",
     "knip": "knip",
-    "lint": "pnpm -r --if-present lint",
+    "lint": "pnpm -r --if-present lint && stylelint \"{apps,packages}/*/src/**/*.scss\"",
     "lint:fix": "pnpm -r --if-present lint:fix",
     "prepare": "husky",
     "react:doctor": "pnpm -r --if-present react:doctor",
@@ -20,7 +21,9 @@
     "deploy:pages": "pnpm --filter travel-map deploy:pages"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
     "@typescript-eslint/eslint-plugin": "^8.77.0",
     "@typescript-eslint/parser": "^8.76.0",
     "eslint": "^10.17.0",
@@ -29,11 +32,15 @@
     "eslint-plugin-no-unsanitized": "^4.1.5",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-regexp": "^3.3.3",
     "eslint-plugin-simple-import-sort": "^14.0.0",
     "globals": "^17.15.1",
     "husky": "^9.1.7",
     "knip": "^6.57.0",
     "lint-staged": "^17.7.1",
-    "prettier": "3.10.3"
+    "postcss-scss": "^4.0.9",
+    "prettier": "3.10.3",
+    "stylelint": "^18.3.0",
+    "vite": "8.4.5"
   }
 }
