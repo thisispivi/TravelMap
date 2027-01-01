@@ -98,32 +98,27 @@ continent, currency, map colour and passport stamp. A few disputed territories
 without an ISO code use an `X` code, such as `XK` for Kosovo. A city names its
 country by that code, and the editor fills it in for you.
 
-To add a city, open a trip and click **Add place**. You can either:
+To add a city, open **Places** and click **Add place**.
 
-- search a worldwide city database by name, or
-- paste a Google Maps link and let the editor read the coordinates out of it
-  (short `goo.gl` links work too).
+- Use **Search the world** to find a city by name.
+- Under **Add a place by hand**, enter the coordinates or paste a Google Maps
+  link and click **Use**. Check the name and country, then click **Add here**.
 
-Coordinates and time zone come from the database. Population is optional and
-only affects how prominently the map labels the city.
-
-To find a place you already have, use the **Places** card on the editor home
-page. Its search box is fuzzy and ignores filler words, so `the city of rome`,
+To find an existing place, open **Places** and use **Search cities**. The
+search accepts typos and ignores filler words, so `the city of rome`,
 `roma` and even the typo `rme` all find Rome. It also matches on country, so
 `japan` lists every Japanese city.
 
 ### Choosing a city's Places background
 
-Open **Places**, choose the city, then go to **Background images**. The editor
-shows every photo manifest attached to a stay in that city. Click a thumbnail
-to make it the city's card background in the public **Places** tab, then save
-the city.
+Open **Places**, choose the city, then scroll to **Photos**. Under **Choose
+from trip photos**, click a thumbnail to use it on the city's card in the
+public **Places** tab. The editor saves the change automatically.
 
-The order matters: the first image is the Places background, the second is used
-for the city's second visit, and so on. When there are more visits than images,
-the list starts again from the first image. You can edit that order directly
-under **Image order (advanced)**. If the city has no attached gallery, enter a
-CDN-relative full-size image path there instead.
+The first photo also appears on the first visit, the second on the next visit,
+and so on. When the photos run out, the list starts again. To reorder photos
+or add one without a trip gallery, edit **Photo paths, in order**. Enter one
+full-size image path per line, relative to your photo storage.
 
 ## 5. Creating a trip
 
@@ -262,9 +257,10 @@ The editor's **Settings** screen holds every global setting, one page per group:
 
 ## 10. Fixing validation problems
 
-The editor checks your content continuously. Every trip shows a badge, and the
-**Validation** tab at the bottom of a trip lists the details, with a one-click
-fix where one exists.
+The editor checks your content as you work. Open a trip to see its status.
+Problems with the whole trip appear above the trip details. Problems with
+a journey or stay appear beside that step. When the editor can fix a problem,
+a button next to the message describes the change it will make.
 
 There are three levels:
 
@@ -285,8 +281,8 @@ action writes a full snapshot to `.data-snapshots/`. The editor keeps the
 last 30 automatic backups and all manual backups.
 
 Open **Settings → Backups** to take one by hand or restore an earlier one.
-Snapshots cover everything you have authored (trips, cities, countries,
-settings, photo lists) but not the image files themselves.
+Snapshots include trips, cities, site settings and photo lists. Keep a
+separate copy of the image files.
 
 **Download everything as a zip** saves the whole `data/` folder, transport
 logos included, as one file you can keep somewhere else. It still leaves out

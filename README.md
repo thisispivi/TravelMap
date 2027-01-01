@@ -33,8 +33,8 @@ Taken from the live demo.
   for photo encoding, and continuous dataset validation.
 - **Shared model**: TypeScript domain classes, schemas, parsing, and validation
   in the `@travelmap/core` workspace package.
-- **Data**: Portable JSON documents for settings, countries, cities, trips,
-  photo manifests, and transport companies.
+- **Data**: JSON files store cities, trips, photo manifests, and site settings,
+  including transport companies. Countries are built into `@travelmap/core`.
 - **Styling**: SCSS, PostCSS, shared design tokens, responsive layouts, and
   light/dark themes.
 - **Internationalization**: i18next and react-i18next with English and Italian
@@ -190,9 +190,9 @@ pnpm e2e
 ### Runtime validation
 
 Authored JSON is untrusted. `@travelmap/core` owns the Zod schemas for
-countries, cities, trips, photo manifests, and site configuration, and
-`buildWorld()` is the one place the dataset is parsed. A malformed document
-fails the build and names the field, instead of showing up as a blank panel.
+cities, trips, photo manifests, and site configuration. The build parses the
+dataset with `buildWorld()`. If a document is malformed, the build stops and
+reports the field that failed validation.
 The other validated boundaries are route parameters and router history state,
 the editor's local endpoints (request bodies, query strings, and its upload
 settings in `.env`), the responses the editor reads back, `localStorage`, and
