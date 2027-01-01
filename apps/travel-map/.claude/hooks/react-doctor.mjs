@@ -49,55 +49,27 @@ const shouldScan = (input) => {
   return !toolName || EDIT_TOOL_NAMES.has(toolName);
 };
 
-/**
- * Runs React Doctor with the first available local or package runner.
- * @param {string} outputPath - The temporary diagnostic output path
- * @returns {number | null} The process exit status
- */
 const runReactDoctor = (outputPath) => {
-  /*
-   * Each candidate is a single shell command string (not an args array):
-   * `shell: true` is required to run the Windows `.cmd` shims, and an args
-   * array with `shell: true` trips Node's DEP0190. A missing command exits
-   * 127 via a POSIX shell (no ENOENT error) and 9009 via cmd.exe, so fall
-   * through on those. The local bin is probed with existsSync (its `./`
-   * prefix form is not runnable by cmd.exe at all). With no runner found,
-   * exit 0 silently — stdout is parsed as the hook's JSON.
-   */
   const localBin =
     process.platform === "win32"
       ? "node_modules\\.bin\\react-doctor.cmd"
       : "./node_modules/.bin/react-doctor";
-  const commands = [
-    ...(existsSync(localBin)
-      ? [localBin + " --verbose --scope changed --blocking warning --no-score"]
-      : []),
-    "react-doctor --verbose --scope changed --blocking warning --no-score",
-    "pnpm dlx react-doctor@latest --verbose --scope changed --blocking warning --no-score",
-    "npx --yes react-doctor@latest --verbose --scope changed --blocking warning --no-score",
-  ];
+  if (!existsSync(localBin)) return 0;
 
-  for (const command of commands) {
-    const result = spawnSync(command, {
+  const result = spawnSync(
+    localBin + " --verbose --scope changed --blocking warning --no-score",
+    {
       encoding: "utf8",
       shell: true,
       maxBuffer: SPAWN_MAX_BUFFER_BYTES,
-    });
-    if (
-      result.error?.code === "ENOENT" ||
-      result.status === 127 ||
-      result.status === 9009
-    )
-      continue;
-    try {
-      writeFileSync(outputPath, (result.stdout || "") + (result.stderr || ""));
-    } catch {
-      /* Best-effort diagnostic output; hook status remains authoritative. */
-    }
-    return result.status;
+    },
+  );
+  try {
+    writeFileSync(outputPath, (result.stdout || "") + (result.stderr || ""));
+  } catch {
+    /* Best-effort diagnostic output; hook status remains authoritative. */
   }
-
-  return 0;
+  return result.status;
 };
 
 /**

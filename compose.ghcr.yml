@@ -6,6 +6,9 @@ services:
     restart: unless-stopped
     environment:
       VITE_CDN_PATH: ${VITE_CDN_PATH:-/media}
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
     ports:
       - "${TRAVEL_MAP_PORT:-127.0.0.1:8080}:8080"
     volumes:
